@@ -988,80 +988,24 @@ def fig_pipeline():
     assert (run2, U(PV + 'wasInformedBy'), run1) in g or (run2, U(PV + 'wasInformedBy'), None) in g
     assert 'Stage 1' in lab(acts['stage1_literature']) and 'Stage 2' in lab(acts['stage2_geo']) and 'Stage 3' in lab(acts['stage3_merge'])
     nF = len(list(g.subjects(RDFNS.type, U('http://w3id.org/bb5kbc/ont/Fundstelle')))); assert nF == 540
-    f = Fig('z4_bb5kbc_pipeline', 1150)
-    def title(x, y, tag, text):
-        f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000"/>'); f.text(x + 20, y + 30, tag, 28, 500, '#fff'); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
-    def frame(y0, y1): f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
-    # nodes: (kind, lines); kind: e = entity (grey), a = activity (white), x = external resource (white, dashed)
-    N = {
-      'in1': ('e', [fn('fst_wgs84_comma_csv'), f'{nF} findspots', 'original table']),
-      'in2': ('e', ['fst_standortanalysen_', 'ref.csv', 'reference table']),
-      's1': ('a', ['Stage 1', 'enrich_qids.py', 'bibliography QIDs']),
-      's2': ('a', ['Stage 2', 'wikidata_map.py', 'administrative levels']),
-      'm1': ('e', ['fst_wgs84_lit_', 'enriched.csv', 'literature QIDs']),
-      'm2': ('e', ['fst_standortanalysen_', 'ref_mapped.csv', 'Wikidata identifiers']),
-      's3': ('a', ['Stage 3', 'enrich_fst.py', 'merge of both']),
-      'out': ('e', [fn('fst_wgs84_csv'), 'LOD-ready']),
-      'wd': ('x', ['Wikidata SPARQL', 'endpoint']),
-      'lod': ('a', ['CSV to RDF', 'bb5kbc_lod_', 'pipeline.py']),
-      'ttl': ('e', ['bb5kbc-data.ttl', 'CIDOC CRM,', 'GeoSPARQL']),
-      'shc': ('a', ['SHACL shapes', 'one hard rule,', 'rest warnings']),
-      'val': ('a', ['validate_lod.py', 'end-to-end', 'consistency check']),
-      'bun': ('e', ['bb5kbc-bundle.ttl', 'data and ontology', 'in one file']),
-      'r1': ('a', ['Enrichment run', 'csv_enrichment.py']),
-      'r2': ('a', ['CSV-to-RDF run', 'bb5kbc_lod_pipeline.py']),
-    }
-    SIZE = MIN_TYPE
-    colw = [0] * 5
-    COL = {'in1': 0, 'in2': 0, 's1': 1, 's2': 1, 'm1': 2, 'm2': 2, 's3': 3, 'out': 4, 'wd': 1, 'lod': 4, 'ttl': 3, 'shc': 2, 'val': 1, 'bun': 0, 'r1': 1, 'r2': 3}
-    for k, (kind, ls) in N.items(): colw[COL[k]] = max(colw[COL[k]], max(tw(l, SIZE, 500 if i == 0 else 400) for i, l in enumerate(ls)) + 44)
-    gap = (1620 - sum(colw)) / 4; assert gap >= 44, gap
-    cx = []; x = 40
-    for w in colw: cx.append(x + w / 2); x += w + gap
-    pos = {}
-    def put(k, row_y, h=None):
-        kind, ls = N[k]; c = COL[k]; w = colw[c]; h = h or (len(ls) * 32 + 28)
-        fill = INST if kind == 'e' else '#fff'
-        f.box(cx[c] - w / 2, row_y, w, h, fill, ls, '#000', 2, 14 if kind != 'a' else 30, INK, SIZE, dash=(kind == 'x'))
-        pos[k] = (cx[c], row_y, w, h)
-    def R(k): x, y, w, h = pos[k]; return x + w / 2, y + h / 2
-    def arr(a, b, via=None):
-        (xa, ya, wa, ha), (xb, yb, wb, hb) = pos[a], pos[b]
-        if abs((ya + ha / 2) - (yb + hb / 2)) < 1:                    # same row
-            if xa < xb: f.arrow(xa + wa / 2, ya + ha / 2, xb - wb / 2, yb + hb / 2)
-            else: f.arrow(xa - wa / 2, ya + ha / 2, xb + wb / 2, yb + hb / 2)
-        elif abs(xa - xb) < 1:                                          # same column
-            if ya < yb: f.arrow(xa, ya + ha, xb, yb)
-            else: f.arrow(xa, ya, xb, yb + hb)
-    # ---- A
-    frame(20, 590); title(44, 36, 'A', 'Enrichment of the CSV source in three stages')
-    y1, y2, y3 = 110, 290, 470
-    put('in1', y1); put('s1', y1); put('m1', y1); put('s3', y1); put('out', y1)
-    put('in2', y2); put('s2', y2); put('m2', y2); put('wd', y3, 90)
-    for a, b in (('in1', 's1'), ('s1', 'm1'), ('m1', 's3'), ('s3', 'out'), ('in2', 's2'), ('s2', 'm2'), ('wd', 's2')): arr(a, b)
-    xm, ym = R('m2'); f.o.append(f'<line x1="{pos["m2"][0] + pos["m2"][2] / 2:.1f}" y1="{ym:.1f}" x2="{cx[3]:.1f}" y2="{ym:.1f}" stroke="#000" stroke-width="2.5"/>')
-    f.arrow(cx[3], ym, cx[3], pos['s3'][1] + pos['s3'][3])
-    f.text(cx[3] + 20, ym - 14, 'match: exact, fuzzy, override, transitive', MIN_TYPE, 400, MUT, 'start', maxw=520) if False else None
-    # ---- B
-    frame(610, 850); title(44, 626, 'B', 'Transformation to RDF and validation')
-    yb = 700
-    put('lod', yb); put('ttl', yb); put('shc', yb); put('val', yb); put('bun', yb)
-    for a, b in (('lod', 'ttl'), ('ttl', 'shc'), ('shc', 'val'), ('val', 'bun')): arr(a, b)
-    f.arrow(cx[4], pos['out'][1] + pos['out'][3], cx[4], 0) if False else None
-    # ---- C
-    frame(870, 1080); title(44, 886, 'C', 'Run records in PROV-O, shipped with the data')
-    yc = 950
-    put('r2', yc, 100); put('r1', yc, 100)
-    xa, ya, wa, ha = pos['r2']; xb, yb2, wb, hb = pos['r1']
-    f.arrow(xa - wa / 2, yc + 50, xb + wb / 2, yc + 50)
-    f.chip((xa - wa / 2 + xb + wb / 2) / 2, yc + 50, 'prov:wasInformedBy')
-    # legend + link from A to B
-    f.arrow(cx[4], pos['out'][1] + pos['out'][3], cx[4], pos['lod'][1])
-    f.h = 1150
-    ly = 1118
-    f.o.append(f'<rect x="40" y="{ly - 22}" width="60" height="40" rx="8" fill="{INST}" stroke="#000" stroke-width="2"/>'); f.text(112, ly + 8, 'data file (prov:Entity)', MIN_TYPE, 400, INK, 'start')
-    f.o.append(f'<rect x="520" y="{ly - 22}" width="60" height="40" rx="20" fill="#fff" stroke="#000" stroke-width="2"/>'); f.text(592, ly + 8, 'process (prov:Activity)', MIN_TYPE, 400, INK, 'start')
-    f.o.append(f'<rect x="1000" y="{ly - 22}" width="60" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="10 6"/>'); f.text(1072, ly + 8, 'external resource', MIN_TYPE, 400, INK, 'start')
+    f = Fig('z4_bb5kbc_pipeline', 590)
+    N = [('e', ['Source table', f'{nF} findspots']), ('a', ['Enrich', 'Wikidata IDs']), ('a', ['Transform', 'CSV to RDF']),
+         ('a', ['Validate', 'SHACL shapes']), ('e', ['RDF graph', 'CIDOC CRM'])]
+    w, gap = 270, (1620 - 5 * 270) / 4; h = 110
+    cx = [40 + w / 2 + i * (w + gap) for i in range(5)]
+    y1 = 190
+    def node(cxx, y, kind, ls, hh=h, ww=w):
+        f.box(cxx - ww / 2, y, ww, hh, INST if kind == 'e' else '#fff', ls, '#000', 2, 14 if kind != 'a' else 30, INK, MIN_TYPE, dash=(kind == 'x'))
+    for i, (k, ls) in enumerate(N): node(cx[i], y1, k, ls)
+    for i in range(4): f.arrow(cx[i] + w / 2, y1 + h / 2, cx[i + 1] - w / 2, y1 + h / 2)
+    node(cx[1], 40, 'x', ['Wikidata'], 70); f.arrow(cx[1], 110, cx[1], y1)
+    y2 = 390
+    node(cx[1], y2, 'a', ['Run record', 'Enrich'], 100); node(cx[3], y2, 'a', ['Run record', 'Transform'], 100)
+    f.arrow(cx[3] - w / 2, y2 + 50, cx[1] + w / 2, y2 + 50)
+    f.chip((cx[3] - w / 2 + cx[1] + w / 2) / 2, y2 + 50, 'prov:wasInformedBy')
+    ly = 550
+    for x0, fill, da, t in ((40, INST, '', 'data (prov:Entity)'), (520, '#fff', '', 'process (prov:Activity)'), (1000, '#fff', ' stroke-dasharray="10 6"', 'external resource')):
+        f.o.append(f'<rect x="{x0}" y="{ly - 22}" width="60" height="40" rx="8" fill="{fill}" stroke="#000" stroke-width="2"{da}/>'); f.text(x0 + 72, ly + 8, t, MIN_TYPE, 400, INK, 'start')
     f.done()
 
 if __name__ == '__main__':
