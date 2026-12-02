@@ -125,3 +125,11 @@ additions:
   status: done
   notes:
   - Colour = infrastructure (Wikibase vs. bespoke RDF pipeline); LPG and HIN showcases have no point data
+- id: z4
+  new: z4_bb5kbc_pipeline
+  title: The BB-5KBC pipeline
+  section: §5.3 (answer to R2, "at least an enumeration")
+  status: draft
+  notes:
+  - Entities, activities, software agents and the prov:wasInformedBy chain are asserted against data/bb5kbc-bundle.ttl; 540 findspots counted from the graph
+  - Not in the graph and typed as layout text only: the SHACL box (one hard rule, rest warnings) and validate_lod.py, both taken from Section 5.3

@@ -114,3 +114,14 @@ fig2_ogham_ciic81:
     corrected. Licence: Florian Thiery, CC BY 4.0; (A) Florian Thiery, CC BY-NC-SA 4.0; (B) (c) O Riordain and Ryan
     [OR41, Fig. 2; p. 80]; Wikidata statements: Wikidata Community, CC0; fuzzy-sl statements: Research Squirrel Engineers
     Network, CC BY 4.0.
+
+z4_bb5kbc_pipeline:
+  replaces: new (Section 5.3)
+  caption: >-
+    The BB-5KBC pipeline from the CSV source to the validated RDF graph. (A) Three enrichment stages turn the original
+    table of 540 findspots into the LOD-ready table fst_wgs84.csv: bibliographic identifiers are added (Stage 1),
+    administrative levels are mapped to Wikidata (Stage 2), and both results are merged (Stage 3). (B) The table is
+    transformed to RDF and checked with SHACL shapes and a separate consistency check; the result is delivered as one
+    bundle of data and ontology. (C) Each of the two runs writes a PROV-O record; the record of the RDF transformation
+    points to the enrichment record with prov:wasInformedBy. Grey: data files; white: processes; dashed: external
+    resource; amber: property. Data: BB-5KBC bundle (commit c2e989b). Licence: Florian Thiery & Sophie C. Schmidt, CC BY 4.0.
