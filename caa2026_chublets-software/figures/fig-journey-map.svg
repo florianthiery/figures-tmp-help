@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1542" height="471.45" viewBox="0 0 1542 471.45"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>Florian Thiery</dc:creator><dc:rights>CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</dc:rights></metadata><style>@font-face { font-family: "Fira Sans"; src: url("../fonts/FiraSans-Regular.ttf"); font-weight: 400; } @font-face { font-family: "Fira Sans"; src: url("../fonts/FiraSans-Bold.ttf"); font-weight: 700; }</style><g transform="translate(36,-134.28)"><path d="M90 330 C125.83 343.33 233.33 410 305 410 C376.67 410 448.33 330 520 330 C591.67 330 663.33 410 735 410 C806.67 410 878.33 330 950 330 C1021.67 330 1129.17 396.67 1165 410" fill="none" stroke="#94a3b8" stroke-width="54" stroke-linecap="round"/>
+<path d="M90 330 C125.83 343.33 233.33 410 305 410 C376.67 410 448.33 330 520 330 C591.67 330 663.33 410 735 410 C806.67 410 878.33 330 950 330 C1021.67 330 1129.17 396.67 1165 410" fill="none" stroke="#e2e8f0" stroke-width="48" stroke-linecap="round"/>
+<path d="M90 330 C125.83 343.33 233.33 410 305 410 C376.67 410 448.33 330 520 330 C591.67 330 663.33 410 735 410 C806.67 410 878.33 330 950 330 C1021.67 330 1129.17 396.67 1165 410" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round"/>
+<path d="M1165 410 C1200.83 396.67 1344.17 343.33 1380 330" fill="none" stroke="#5B5568" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+<path d="M28,336 L28,278" fill="none" stroke="#1E1425" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 278 L62 290 L28 302 Z" fill="#0E7A6E"/>
+<rect x="-26" y="144.28" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#0E7A6E" stroke-width="2.4"/>
+<text x="-10" y="172.28" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#0E7A6E" text-anchor="start">A row</text>
+<text x="-10" y="196.28" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">open-archaeo lists Alligator</text>
+<text x="-10" y="215.85" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">among 562 entries, with two</text>
+<text x="-10" y="235.42" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">subjects.</text>
+<path d="M90,272 L90,308" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="90" cy="330" r="21" fill="#0E7A6E" stroke="#1E1425" stroke-width="2.4"/>
+<text x="90" y="336" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="189" y="468" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.4"/>
+<text x="205" y="496" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#3B1F4A" text-anchor="start">An item</text>
+<text x="205" y="520" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Wikidata gives it the identif‌ier</text>
+<text x="205" y="539.58" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Q74004218, with developers,</text>
+<text x="205" y="559.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">licence and versions.</text>
+<path d="M305,432 L305,468" fill="none" stroke="#3B1F4A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="305" cy="410" r="21" fill="#3B1F4A" stroke="#1E1425" stroke-width="2.4"/>
+<text x="305" y="416" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="404" y="144.28" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#B8862E" stroke-width="2.4"/>
+<text x="420" y="172.28" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="start">A chublet</text>
+<text x="420" y="196.28" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">The federation Wikibase merges</text>
+<text x="420" y="215.85" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">both sources and adds a third</text>
+<text x="420" y="235.42" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">subject.</text>
+<path d="M520,272 L520,308" fill="none" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="520" cy="330" r="21" fill="#B8862E" stroke="#1E1425" stroke-width="2.4"/>
+<text x="520" y="336" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="619" y="468" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#B8862E" stroke-width="2.4"/>
+<text x="635" y="496" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="start">A static page</text>
+<text x="635" y="520" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">The static copy shows the same</text>
+<text x="635" y="539.58" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">item and can be read without a</text>
+<text x="635" y="559.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">server.</text>
+<path d="M735,432 L735,468" fill="none" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="735" cy="410" r="21" fill="#B8862E" stroke="#1E1425" stroke-width="2.4"/>
+<text x="735" y="416" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="834" y="144.28" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#2A5F8A" stroke-width="2.4"/>
+<text x="850" y="172.28" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#2A5F8A" text-anchor="start">Found by task</text>
+<text x="850" y="196.28" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">A query for statistical analysis</text>
+<text x="850" y="215.85" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">returns 51 tools, Alligator among</text>
+<text x="850" y="235.42" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">them.</text>
+<path d="M950,272 L950,308" fill="none" stroke="#2A5F8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="950" cy="330" r="21" fill="#2A5F8A" stroke="#1E1425" stroke-width="2.4"/>
+<text x="950" y="336" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<rect x="1049" y="468" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#0E7A6E" stroke-width="2.4"/>
+<text x="1065" y="496" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#0E7A6E" text-anchor="start">Kept current</text>
+<text x="1065" y="520" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">CoMET-RS extracts repository</text>
+<text x="1065" y="539.58" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">metadata, and a person reviews</text>
+<text x="1065" y="559.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">what the export produces.</text>
+<path d="M1165,432 L1165,468" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="1165" cy="410" r="21" fill="#0E7A6E" stroke="#1E1425" stroke-width="2.4"/>
+<text x="1165" y="416" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect stroke-dasharray="7 6" x="1264" y="144.28" width="232" height="127.72" rx="12" fill="#ffffff" stroke="#5B5568" stroke-width="2.4"/>
+<text x="1280" y="172.28" font-family="Fira Sans, sans-serif" font-size="15" font-weight="700" fill="#5B5568" text-anchor="start">Next stop: f‌ind.software</text>
+<text x="1280" y="196.28" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Planned: the records reach a</text>
+<text x="1280" y="215.85" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">discovery layer beyond the</text>
+<text x="1280" y="235.42" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">community.</text>
+<path d="M1380,272 L1380,308" fill="none" stroke="#5B5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="1380" cy="330" r="21" fill="#ffffff" stroke="#1E1425" stroke-width="2.4"/>
+<text x="1380" y="336" font-family="Fira Sans, sans-serif" font-size="17" font-weight="700" fill="#1E1425" text-anchor="middle">7</text></g></svg>
