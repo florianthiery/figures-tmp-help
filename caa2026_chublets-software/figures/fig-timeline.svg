@@ -61,11 +61,12 @@
 <text x="411.37" y="411.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">workf‌low, alligator-ca.</text>
 <path d="M450.37,250 L450.37,320" fill="none" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
 <circle cx="450.37" cy="250" r="9" fill="#B8862E"/>
-<rect x="900" y="320" width="250" height="127.72" rx="12" fill="#ffffff" stroke="#B8862E" stroke-width="2.4"/>
+<rect x="900" y="320" width="250" height="147.3" rx="12" fill="#ffffff" stroke="#B8862E" stroke-width="2.4"/>
 <text x="916" y="348" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="start">2026: Python and four forms</text>
-<text x="916" y="372" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Alligator is ported to Python in the</text>
-<text x="916" y="391.57" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Alpaka framework, and its records</text>
-<text x="916" y="411.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">exist in four forms.</text>
+<text x="916" y="372" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Alligator lives on in the Alligator</text>
+<text x="916" y="391.57" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">Research Framework (Alpaka),</text>
+<text x="916" y="411.15" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">ported to Python, and its records</text>
+<text x="916" y="430.72" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">exist in four forms.</text>
 <path d="M1099.63,250 L1099.63,320" fill="none" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
 <circle cx="1099.63" cy="250" r="9" fill="#B8862E"/>
 <path d="M346,383.86 L379.37,383.86" fill="none" stroke="#B8862E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M389.37,383.86 L376.37,389.71 L376.37,378.01 z" fill="#B8862E"/>
