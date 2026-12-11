@@ -229,7 +229,9 @@ def legend_box(f, x0, y0, w, rows, step=50):
     f.o.insert(idx, f'<rect x="{x0}" y="{y0}" width="{w}" height="{bot - y0:.1f}" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>')
     return bot
 
-def area_label(f, x, y, t, fill, anchor='middle'): f.o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Fira Sans" font-size="30" font-style="italic" letter-spacing="6" fill="{fill}" text-anchor="{anchor}">{G.esc(t)}</text>')
+def area_label(f, x, y, t, fill, anchor='middle', halo_c=None, ls=6):
+    st = f' stroke="{halo_c}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"' if halo_c else ''
+    f.o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Fira Sans" font-size="30" font-style="italic" letter-spacing="{ls}" fill="{fill}" text-anchor="{anchor}"{st}>{G.esc(t)}</text>')
 
 def _ci_common():
     g, S = G.load_ci(); by = {s['id']: s for s in S}
@@ -270,7 +272,7 @@ def ci_campania():
     v = [v for v in D['volcanoes'] if v['n'] == 'Vesuvio'][0]; halo(f, X(v['x']) + 16, Y(v['y']) + 8, 'Vesuvio', 'start', INK)
     endmap(f, mxA, myA, mwA, mh); ticks(f, X, Y, mxA, myA, mwA, mh, *lonA, *latA, 0.5, 0.5)
     credit_chip(f, mxA + 10, myA + mh - 14, 'Map data: OpenStreetMap contributors', 'start')
-    yl = legend_box(f, 20, myA + mh + 70, 1130, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', 'tephra findspot'), ('arch', 'archaeological site'), ('vol', 'volcano (OSM)'), ('ring', 'distance from the eruption point')])])
+    yl = legend_box(f, 330, myA + mh + 70, 1040, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', 'tephra findspot'), ('arch', 'archaeological site'), ('vol', 'volcano (OSM)'), ('ring', 'distance from the eruption point')])])
     y2 = yl + 70
     title(20, y2, 'B', 'Castelcivita Cave in the graph')
     bot, nb, tb = site_graph(f, g, cc, 20, y2 + 100, 285, 700, 880, [G.short(cc['iri']), 'Castelcivita Cave'])
@@ -328,8 +330,10 @@ def closeup(f, g, site_pts, mx, my, mw, lon, lat, data, cid, label, extra=(), ge
     """OSM close-up (land use, roads, water) with callouts for the cores and a few villages; returns (X, Y, height)."""
     X, Y, mh, ky = mapview(f, mx, my, mw, *lon, *lat, cid, '#f3f0e7')
     if geo:
-        for key, src, op in (('sed', 0, .55), ('bed', 0, .55), ('preq', 0, .55), ('eff', 1, .8), ('pyro', 1, .8)):
-            for poly in geo[src][key]: f.o.append(f'<path d="{" ".join(P(X, Y, r) + "Z" for r in poly)}" fill="{GEO_COL[key][0]}" fill-opacity="{op}" fill-rule="evenodd" stroke="none"/>')
+        f.o.append('<defs><filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="10"/></filter></defs><g filter="url(#soft)" opacity="0.6">')
+        for key in ('eff', 'pyro'):
+            for poly in geo[1][key]: f.o.append(f'<path d="{" ".join(P(X, Y, r) + "Z" for r in poly)}" fill="{GEO_COL[key][0]}" fill-rule="evenodd" stroke="none"/>')
+        f.o.append('</g>')
     fillc = {'forest': FOREST, 'wood': FOREST, 'scrub': '#e8e6d0', 'residential': '#e4e2dc', 'cemetery': '#e4e2dc', 'farmyard': '#e4e2dc', 'water': SEA, 'reservoir': SEA}
     for k in ['forest', 'wood', 'scrub', 'residential', 'cemetery', 'farmyard', 'water', 'reservoir']:
         for a_ in data['area']:
@@ -373,9 +377,9 @@ def ci_eifel():
     for px, py, lbl, dxo, dyo in ((ax_, ay_, 'E1', 0, -105), (ax_, ay_, 'E2', 62, -70), (dx_, dy_, 'E3', -45, -75)):
         f.o.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px + dxo:.1f}" y2="{py + dyo:.1f}" stroke="#000" stroke-width="2"/>'); mark(f, px + dxo, py + dyo, lbl, '#166534')
     f.o.append(f'<circle cx="{ax_:.1f}" cy="{ay_:.1f}" r="4.5" fill="#000"/><circle cx="{dx_:.1f}" cy="{dy_:.1f}" r="4.5" fill="#000"/>')
-    for t_, (lo_, la_), fc_ in (('Eifel', (6.98, 50.335), '#5a431c'), ('Germany', (6.50, 50.455), '#5a431c')): area_label(f, X(lo_), Y(la_), t_, fc_)
-    area_label(f, X(7.13), Y(50.075), 'Mosel', '#4f7a96')
-    TOWNS = {'Hillesheim': (6.80, 50.43), 'Gerolstein': (6.50, 50.03), 'Daun': (6.88, 50.03), 'Prüm': (6.33, 50.12), 'Mayen': (7.10, 50.44)}
+    for t_, (lo_, la_), fc_, an_ in (('Eifel', (6.98, 50.335), '#3b2a0e', 'middle'), ('Germany', (6.62, 50.465), '#3b2a0e', 'middle'), ('Belgium', (6.215, 50.465), '#3b2a0e', 'start')): area_label(f, X(lo_), Y(la_), t_, fc_, an_, halo_c='#fff')
+    area_label(f, X(7.09), Y(50.025), 'Mosel', '#174a6b', 'middle', halo_c='#fff', ls=2)
+    TOWNS = {'Hillesheim': (6.93, 50.41), 'Gerolstein': (6.50, 50.03), 'Daun': (6.88, 50.03), 'Prüm': (6.33, 50.12), 'Mayen': (7.10, 50.44)}
     for c in E_['places']:
         if c['n'] in TOWNS: callout(f, X(c['x']), Y(c['y']), X(TOWNS[c['n']][0]), Y(TOWNS[c['n']][1]), c['n'])
     endmap(f, mxB, myB, mwB, mhB); ticks(f, X, Y, mxB, myB, mwB, mhB, *lonB, *latB, 0.5, 0.1)
@@ -396,7 +400,7 @@ def ci_eifel():
     f.o.append(f'<circle cx="{px3:.1f}" cy="{py3:.1f}" r="4" fill="#000"/><circle cx="{px4:.1f}" cy="{py4:.1f}" r="4" fill="#000"/><circle cx="{qx:.1f}" cy="{qy:.1f}" r="4" fill="#000"/>')
     halo(f, X1(6.5876) - 14, Y1(50.2828) + 8, 'Auel', 'end', INK); icon(f, 'town', X1(6.5876), Y1(50.2828))
     callout(f, qx, qy, qx - 150, qy + 90, 'Dehner Maar', True); callout(f, (px3 + px4) / 2, (py3 + py4) / 2, (px3 + px4) / 2 + 40, (py3 + py4) / 2 - 130, 'Auel Maar', True)
-    endmap(f, mxC, myC, mwC, h1); credit_chip(f, mxC + 200, myC + h1 - 14, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, Hannover, 2026, modified', 'start')
+    endmap(f, mxC, myC, mwC, h1); credit_chip(f, mxC + 200, myC + h1 - 14, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, Hannover, 2026, modified and blurred', 'start')
     y4 = myC + h1 + 80
     title(20, y4, 'D', 'Auel Maar AU3 (E1) in the graph')
     bot, nb, tb = site_graph(f, g, au3, 20, y4 + 100, 285, 700, 980, [G.short(au3['iri']), 'Auel Maar AU3'])
