@@ -269,6 +269,34 @@ def basemap(f, mx, my, mw, lon0, lon1, lat0, lat1, latc, clip_id, stroke=1.2, gr
             f.text(mx - 12, Y(la) + 8, fmt(la, 'N', 'S'), MIN_TYPE, 400, MUT, 'end')
     return X, Y, mh
 
+def basemap_osm(f, mx, my, mw, lon0, lon1, lat0, lat1, latc, clip_id, datafile, towns=(), grid=None):
+    """Basemap from OpenStreetMap data prepared by prep_osm_bb.py: land, borders (admin_level 2), rivers and place callouts. towns: {name: (dx, dy)} callout offsets in px."""
+    kx = mw / (lon1 - lon0); ky = kx / math.cos(math.radians(latc)); mh = (lat1 - lat0) * ky
+    X = lambda lon: mx + (lon - lon0) * kx
+    Y = lambda lat: my + (lat1 - lat) * ky
+    D = json.load(open(os.path.join(HERE, datafile), encoding='utf8'))
+    P = lambda c: ' '.join(('M' if i == 0 else 'L') + f'{X(p[0]):.1f},{Y(p[1]):.1f}' for i, p in enumerate(c))
+    f.o.append(f'<clipPath id="{clip_id}"><rect x="{mx}" y="{my}" width="{mw}" height="{mh:.1f}"/></clipPath>')
+    f.o.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh:.1f}" fill="{SEA}"/><g clip-path="url(#{clip_id})">')
+    for ring in D['land']: f.o.append(f'<path d="{P(ring)}Z" fill="{LAND}" stroke="{COAST}" stroke-width="1.2"/>')
+    for l in D['rivers']: f.o.append(f'<path d="{P(l)}" fill="none" stroke="#8fb4cf" stroke-width="1.8" stroke-linejoin="round"/>')
+    for l in D['borders']: f.o.append(f'<path d="{P(l)}" fill="none" stroke="#8a877d" stroke-width="1.6" stroke-dasharray="7 4"/>')
+    if grid:
+        for lo in range(math.ceil(lon0 / grid[0]) * grid[0], int(lon1) + 1, grid[0]): f.o.append(f'<line x1="{X(lo):.1f}" y1="{my}" x2="{X(lo):.1f}" y2="{my + mh:.1f}" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 6" opacity="0.95"/>')
+        for la in range(math.ceil(lat0 / grid[1]) * grid[1], int(lat1) + 1, grid[1]): f.o.append(f'<line x1="{mx}" y1="{Y(la):.1f}" x2="{mx + mw}" y2="{Y(la):.1f}" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 6" opacity="0.95"/>')
+    late = []
+    for c in D['places']:
+        if c['n'] in towns:
+            px_, py_ = X(c['x']), Y(c['y']); dx, dy = towns[c['n']]; txt = {'Wrocław': 'Wroclaw'}.get(c['n'], c['n'])
+            w_ = tw(txt, MIN_TYPE) + 18; bx_, by_ = px_ + dx - w_ / 2, py_ + dy - 17
+            late.append(f'<line x1="{px_:.1f}" y1="{py_:.1f}" x2="{bx_ + w_ / 2:.1f}" y2="{by_ + 17:.1f}" stroke="{MUT}" stroke-width="1.5"/>')
+            late.append(f'<rect x="{bx_:.1f}" y="{by_:.1f}" width="{w_:.1f}" height="34" rx="8" fill="#fff" fill-opacity="0.92" stroke="{MUT}" stroke-width="1.5"/>')
+            late.append(f'<text x="{bx_ + w_ / 2:.1f}" y="{by_ + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">{esc(txt)}</text>')
+            late.append(f'<rect x="{px_ - 5:.1f}" y="{py_ - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
+    f.o.append('</g>')
+    f.o.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh:.1f}" fill="none" stroke="#000" stroke-width="2"/>')
+    return X, Y, mh, late
+
 def z3():
     f = Fig('z3_showcase_map', 900)
     f.o.append(f'<rect x="0" y="0" width="{W}" height="900" fill="#fff"/>')
@@ -867,7 +895,7 @@ def fig10():
     f.done()
 
 # ---------------------------------------------------------------- Fig. 5: spatial model of BB-5KBC
-def fig5():
+def fig5(osm=False):
     """Redraw of bb-5kbc-ontology.jpg with a spatial focus: (A) the classes and properties around the place of a findspot, (B) one findspot as an instance.
     Everything is read from data/bb5kbc-bundle.ttl (Research-Squirrel-Engineers/bb-5kbc-public, rdf/bb5kbc-bundle.ttl): labels, CRM super classes,
     the properties that the 540 findspots and their georeferencing activities really use, and the values of the example findspot."""
@@ -904,7 +932,7 @@ def fig5():
         if r: return str(r[0]).split('#')[-1]
         lit = next(o for o in g.objects(None, U(prop)) if isinstance(o, Literal))
         return str(lit.datatype).split('#')[-1] if lit.datatype else 'string'
-    f = Fig('fig5_bb5kbc_spatial', 1900)
+    f = Fig('fig5_bb5kbc_spatial_osm' if osm else 'fig5_bb5kbc_spatial', 1900)
     def frame(y0, y1): f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
     def title(x, y, tag, text):
         f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000"/>'); f.text(x + 20, y + 30, tag, 28, 500, '#fff'); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
@@ -967,11 +995,26 @@ def fig5():
             ('inGemeinde', L(g.value(S, U(B + 'inGemeinde'))), 'inst'), ('wurdeGeoreferenziertDurch', L(act), 'inst')]
     # map of the 540 findspots
     mx, my, mw = 100, y0 + 100, 620
-    X, Y, mh = basemap(f, mx, my, mw, 10, 22, 49.5, 55, 52.3, 'bb', 1.0, grid=(2, 1), labels=True, detail=(5, True))
+    if osm:
+        TW = {'Berlin': (-92, -110), 'Szczecin': (30, -50), 'Poznań': (0, -102), 'Wrocław': (44, 54), 'Dresden': (-34, 42), 'Warszawa': (-44, 92)}
+        X, Y, mh, late = basemap_osm(f, mx, my, mw, 10, 22, 49.5, 55, 52.3, 'bb', 'data/osm_bb.json', towns=TW, grid=(2, 1))
+        for k_, t_ in enumerate(('Map data', '\u00a9 OpenStreetMap contributors')): f.o.append(f'<text x="{mx + 10}" y="{my + mh - 38 + 22 * k_:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">{t_}</text>')
+        for lo in range(10, 23, 2):
+            f.o.append(f'<line x1="{X(lo):.1f}" y1="{my + mh:.1f}" x2="{X(lo):.1f}" y2="{my + mh + 8:.1f}" stroke="#000" stroke-width="2"/>'); f.text(X(lo), my + mh + 34, f'{lo}\u00b0E', MIN_TYPE, 400, MUT)
+        for la in range(50, 56): f.o.append(f'<line x1="{mx - 8}" y1="{Y(la):.1f}" x2="{mx}" y2="{Y(la):.1f}" stroke="#000" stroke-width="2"/>'); f.text(mx - 12, Y(la) + 8, f'{la}\u00b0N', MIN_TYPE, 400, MUT, 'end')
+    else: X, Y, mh = basemap(f, mx, my, mw, 10, 22, 49.5, 55, 52.3, 'bb', 1.0, grid=(2, 1), labels=True, detail=(5, True))
     f.o.append('<g clip-path="url(#bb)">')
     for lo_, la_, _l in pts('bb5kbc'): f.o.append(f'<circle cx="{X(lo_):.1f}" cy="{Y(la_):.1f}" r="3.4" fill="{CLS}" fill-opacity="0.85" stroke="#fff" stroke-width="0.8"/>')
     f.o.append('</g>')
+    if osm: f.o.append('<g clip-path="url(#bb)">' + ''.join(late) + '</g>')
     f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="17" fill="none" stroke="{RED}" stroke-width="4"/>')
+    if osm:                                                         # callout for the findspot, like the coordinate callout in Fig. 2
+        cxs, cys = X(lon), Y(lat); w_ = tw('Seelow 20', MIN_TYPE) + 22; bx_, by_ = cxs + 62, cys + 10
+        cyn = my + mh / 2                                           # centre of the instance node (see below): two dashed lines from the circle to the node, like a zoom
+        for dy_, ty_ in ((-12, cyn - 50), (12, cyn + 50)): f.o.append(f'<line x1="{cxs + 12:.1f}" y1="{cys + dy_:.1f}" x2="780" y2="{ty_:.1f}" stroke="{RED}" stroke-width="2.5" stroke-dasharray="9 6"/>')
+        f.o.append(f'<line x1="{cxs + 17:.1f}" y1="{cys + 3:.1f}" x2="{bx_:.1f}" y2="{by_ + 17:.1f}" stroke="{RED}" stroke-width="3"/>')
+        f.o.append(f'<rect x="{bx_:.1f}" y="{by_:.1f}" width="{w_:.1f}" height="38" rx="9" fill="#fff" stroke="{RED}" stroke-width="3"/>')
+        f.o.append(f'<text x="{bx_ + w_ / 2:.1f}" y="{by_ + 27:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">Seelow 20</text>')
     # instance card
     BX, ix = 1000, 780
     n = len(rows); pitch = 74; top = my + (mh - (n - 1) * pitch) / 2; cyc = top + (n - 1) * pitch / 2
@@ -1174,6 +1217,7 @@ if __name__ == '__main__':
     if 'fig4' in want: fig4()
     if 'fig3' in want: fig3()
     if 'fig5' in want: fig5()
+    if 'fig5_osm' in want: fig5(osm=True)
     if 'fig9' in want: fig9()
     if 'fig2' in want: fig2()
     if 'pipeline' in want: fig_pipeline()
