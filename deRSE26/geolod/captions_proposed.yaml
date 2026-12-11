@@ -5,11 +5,12 @@ mis_model:
     Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.
 ci_campania:
   caption: >-
-    Source region of the Campanian Ignimbrite and the nearest archaeological site. (A) Campania with the Phlegraean Fields (star), the 34 tephra findspots of the region (white dots) and the distance from the source; the nearest archaeological site is Castelcivita Cave (1), 98 km to the south-east.
-    (B) That site as a node of the graph: it is at once a tephra findspot and an archaeological site (CIArchaeologicalSite, a CRMarchaeo stratigraphic volume unit), with its spatial type, two literature references (Fedele et al., 2008; Giaccio et al., 2008), links to Wikidata and OpenStreetMap, and its provenance.
+    Source region of the Campanian Ignimbrite and the nearest archaeological site. (A) Campania with the Phlegraean Fields (star), the 34 tephra findspots of the region (white dots) and distance rings; the nearest archaeological site is Castelcivita Cave, 98 km to the south-east.
+    (B) That site as a node of the graph: at once a tephra findspot and an archaeological site, with its geometry as a declarative place, certainty, spatial type, two literature references, links, licence and creators.
+    (C) The class chain behind its type: through geolod:CIFindspot it reaches crm:E27_Site, and through CRMarchaeo it is a stratigraphic volume unit.
     Map data © OpenStreetMap contributors (ODbL). Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.
 ci_eifel:
   caption: >-
-    Campanian Ignimbrite findspots in the West Eifel. (A) The West Eifel Volcanic Field with its Quaternary pyroclastic and lava units (BGR GÜK250, classified by Schenk), volcanoes and maar lakes as mapped in OpenStreetMap, and the three cores E1 to E3.
-    (B) The cores AU3, AU4 and DE3 as schematic columns with the depth of the tephra (green: green clinopyroxenes; dashed: distorted grains), after Schenk et al. (2024), Fig. 3. (C) Auel Maar, where E1 and E2 are 45 m apart. (D) E1 (AU3) as a node of the graph.
+    Campanian Ignimbrite findspots in the West Eifel. (A) The Eifel on the classified geological map GÜK250; the frame marks (B), the West Eifel Volcanic Field with its water-filled maars, dry maars and volcanoes as mapped in OpenStreetMap, and the three cores E1 to E3.
+    (C) The cores AU3, AU4 and DE3 as schematic columns with the depth of the tephra (green: green clinopyroxenes; dashed: distorted grains), after Schenk et al. (2024), Fig. 3. (D) Auel Maar, where E1 and E2 are 45 m apart. (E) E1 (AU3) as a node of the graph.
     Geology: GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL). Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.

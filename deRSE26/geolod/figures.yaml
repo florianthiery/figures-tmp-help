@@ -132,16 +132,16 @@ proposals:
   section: "§5 Use cases, additional figure before the eruption figure (v2 Fig. 13)"
   new: ci_campania
   notes:
-  - 'Additional figure (the paper gets one figure more). (A) OSM map of Campania with the Phlegraean Fields, the 34 Campanian tephra findspots and distance rings as in the CI map (v2 Fig. 12); none of them is archaeological, the nearest archaeological site is Castelcivita Cave, number 1 in the CI map, 98 km away. (B) That site in the graph: geology and archaeology meet in one node (CIArchaeologicalSite and CIFindspot, CRMarchaeo stratigraphic volume unit, spatial type cave, two literature references, Wikidata and OSM links, provenance)'
-  - 'All values are read from data/ci_findspots.ttl and data/osm_campania.json; literature in the node: Fedele et al., 2008 and Giaccio et al., 2008 (both are in the graph as literals, neither is in references.bib of v2 yet, so both must be added if the figure is cited in the caption)'
+  - 'Additional figure (the paper gets one figure more). (A) OSM map with coast, the Phlegraean Fields, the 34 Campanian tephra findspots, distance rings and callouts; none of the findspots is archaeological, the nearest archaeological site is Castelcivita Cave, 98 km away. (B) That site in the graph, linked from the map by an orthogonal arrow: geology and archaeology in one node (types, geometry as crmgeo:SP6, certainty, spatial type, literature, links, licence, creators). (C) Class chain of its type to crm:E27_Site and crmarchaeo:A2, read from data/ci_class_chain.ttl (extract of the geo-lod ontology)'
+  - 'Literature in the node: Fedele et al., 2008 and Giaccio et al., 2008 (literals in the graph; neither is in references.bib of v2 yet)'
 - id: p-ci-eifel
-  title: "Campanian Ignimbrite in the West Eifel: three cores and the graph of one of them"
+  title: "Campanian Ignimbrite in the West Eifel: geology, maars, three cores and the graph of one of them"
   section: "§5 Use cases, additional figure after the Campania figure"
   new: ci_eifel
   notes:
-  - 'Additional figure, replaces the role of the old poster map (Fig. 11). (A) West Eifel Volcanic Field on OSM with the Quaternary volcanic units of the BGR GÜK250 (classification of Fiona Schenk, petrography-classification), volcanoes and maar lakes as mapped in OSM, cores E1 to E3. (B) Schematic cores AU3, AU4, DE3 with the depth of the CI tephra (green: green clinopyroxenes; dashed: distorted grains) after Schenk et al. (2024), Fig. 3. (C) Auel Maar, E1 and E2 only 45 m apart. (D) E1 (AU3) in the graph'
-  - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); the dashed intervals were read off Fig. 3 of that paper and are approximate, to be checked against the paper'
-  - 'Required credit on the figure: geology GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL)'
+  - 'Additional figure, replaces the role of the old poster map (Fig. 11). (A) Whole Eifel on the classified BGR GÜK250 (Fiona Schenk, petrography-classification) with the frame of (B); (B) West Eifel Volcanic Field with water-filled maars, dry maars (OSM) and volcanoes, callouts, cores E1 to E3; (C) schematic cores with the CI tephra after Schenk et al. (2024), Fig. 3, aligned to the map; (D) Auel Maar close-up with callouts and dashed lines to the node; (E) AU3 in the graph'
+  - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); the dashed intervals were read off Fig. 3 of that paper and are approximate, to be checked'
+  - 'Required credit: geology GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL)'
 reserve:
 - id: r-mis
   title: "Marine isotope stages (appendix, art): depth table and modelling figure"

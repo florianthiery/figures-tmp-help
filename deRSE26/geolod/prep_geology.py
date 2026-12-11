@@ -16,3 +16,12 @@ for cls, key in (('Pyroclastic', 'pyro'), ('Effusive', 'eff')):
     out[key] = polys
 json.dump(out, open(os.path.join(HERE, 'data/wevf_geology.json'), 'w'), separators=(',', ':'))
 print({k: len(v) for k, v in out.items()}, os.path.getsize(os.path.join(HERE, 'data/wevf_geology.json')) // 1024, 'KB')
+# whole Eifel, all classes, strongly simplified (overview map)
+frame = box(6.10, 49.70, 7.62, 50.70); allc = {}
+for cls, key in (('Unconsolidated sediment', 'sed'), ('Sedimentary bedrock', 'bed'), ('Pre-Quaternary volcanics', 'preq'), ('Effusive', 'eff'), ('Pyroclastic', 'pyro')):
+    geom = g[g.map_class == cls].geometry.union_all().intersection(frame).simplify(0.004); polys = []
+    for p in (geom.geoms if hasattr(geom, 'geoms') else [geom]):
+        if p.geom_type == 'Polygon' and not p.is_empty and p.area > 2e-5: polys.append([[[round(x, 3), round(y, 3)] for x, y in r.coords] for r in [p.exterior, *p.interiors]])
+    allc[key] = polys
+json.dump(allc, open(os.path.join(HERE, 'data/eifel_geology.json'), 'w'), separators=(',', ':'))
+print({k: len(v) for k, v in allc.items()}, os.path.getsize(os.path.join(HERE, 'data/eifel_geology.json')) // 1024, 'KB')
