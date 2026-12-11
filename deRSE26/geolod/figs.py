@@ -481,7 +481,7 @@ def wd1_core():
     f.text(zx + zw + 20, (Z(86.13) + Z(86.43)) / 2 + 8, 'HBT', MIN_TYPE, 700, CLS, 'start'); f.text(zx + zw + 20, Z(86.75) + 8, 'WDT', MIN_TYPE, 700, CLS, 'start')
     # B: Harris matrix of the units 85.5 to 87 m (later above earlier; edge label as in the trench-section figure of the geo-lod docu)
     bx, bw_, bh, bg = 1060, 440, 60, 62
-    title(940, 16, 'B', 'Harris matrix, 85.5 to 87 m')
+    title(940, 16, 'B', 'Harris Matrix, 85.5 to 87 m')
     f.text(940 + 56, 90, 'later at the top, earlier below', MIN_TYPE, 400, MUT, 'start')
     units = [(a, b, t) for a, b, t in rows if b > 85.5 and a < 87]
     by0 = 125; ctr = bx + bw_ / 2
@@ -495,36 +495,48 @@ def wd1_core():
         f.o.append(f'<rect x="{bx}" y="{y}" width="{bw_}" height="{bh}" rx="8" fill="{fill}" stroke="#000" stroke-width="2"/>'); f.text(ctr, y + bh / 2 + 8, lab, MIN_TYPE, 700 if fc == 'tephra' else 500, tc)
         if k: f.chip(ctr, y - bg / 2, 'above')
     yend = by0 + len(units) * bh + (len(units) - 1) * bg
-    ly = max(yend, zy + 1.5 * zs, Y(87)) + 80
-    items = [(FILL['gyttja'], 'Gyttja'), (FILL['sapropel'], 'Sapropel'), (FILL['silt'], 'Silt–clay lamination'), (FILL['rubble'], 'Rubble'), (FILL['landslide'], 'Landslide'), (FILL['calcite'], 'Calcite'), (FILL['other'], 'Other'), (FILL['none'], 'Not described'),
-             (CLS, 'Marker tephra'), ('#1f1f1d', 'Primary tephra'), ('#8a8a84', 'Reworked tephra'), ('#5c6f82', 'Tephra, not classified')]
-    x = 30; y = ly
-    for c, t in items:
-        need = 56 + tw(t, MIN_TYPE) + 36
-        if x + need > 1680: x = 30; y += 50
-        f.o.append(f'<rect x="{x}" y="{y - 17}" width="40" height="34" rx="5" fill="{c}" stroke="#000" stroke-width="1.5"/>'); f.text(x + 52, y + 8, t, MIN_TYPE, 400, INK, 'start'); x += need
-    yb = y + 70
-    title(20, yb, 'C', 'Units and events in the CRMarchaeo reading')
-    nh, gap = 130, 110
-    lx0, lw, rx0, rw = 30, 560, 1110, 560
-    r_ = [yb + 90 + nh / 2 + k * (nh + gap) for k in range(4)]
-    def nd(x, c, lines): f.box(x, c - nh / 2, lw, nh, INST, lines, dash=True)
-    nd(lx0, r_[0], ['wd1:unit_gyttja', 'a strat:LithologicalUnit, subclass of A2', '86.00–86.13 m'])
-    nd(lx0, r_[1], ['wd1:boundary_86.13', 'a strat:Boundary, subclass of A3', 'at 86.13 m'])
-    nd(lx0, r_[2], ['wd1:unit_HBT', 'a strat:TephraLayer, subclass of A2', '86.13–86.43 m'])
-    nd(lx0, r_[3], ['wd1:unit_WDT', 'a strat:TephraLayer, subclass of A2', '86.72–86.78 m'])
-    nd(rx0, r_[2], ['wd1:eruption_HBT', 'a strat:Eruption, subclass of E5'])
-    nd(rx0, r_[3], ['wd1:eruption_WDT', 'a strat:Eruption, subclass of E5'])
+    yb = max(yend, zy + 1.5 * zs, Y(87)) + 60
+    title(20, yb, 'C', 'Units and events in the graph')
+    nh, gp = 100, 70; lx0, lw, bus, rx0, rw = 30, 520, 610, 960, 710
+    r0 = yb + 80 + 235 + nh / 2
+    rc = [r0 + k * (nh + gp) for k in range(5)]
+    cu = (rc[0] + rc[3]) / 2; cb = cu - 235; cg = cb - 235; cw = rc[4]
+    def nd(x, w, c, fill, lines, tc=INK): f.box(x, c - nh / 2, w, nh, fill, lines, tc=tc)
+    nd(lx0, lw, cg, INST, ['wd1:unit_gyttja', 'a strat:LithologicalUnit, 86.00–86.13 m'])
+    nd(lx0, lw, cb, INST, ['wd1:boundary_86.13', 'a strat:Boundary, at 86.13 m'])
+    nd(lx0, lw, cu, INST, ['wd1:unit_HBT', 'a strat:TephraLayer, 86.13–86.43 m'])
+    nd(lx0, lw, cw, INST, ['wd1:unit_WDT', 'a strat:TephraLayer, 86.72–86.78 m'])
     cxl = lx0 + lw / 2
-    f.arrow(cxl, r_[1] - nh / 2, cxl, r_[0] + nh / 2); f.chip(cxl, (r_[0] + r_[1]) / 2, 'crmarchaeo:AP12_confines')
-    f.arrow(cxl, r_[1] + nh / 2, cxl, r_[2] - nh / 2); f.chip(cxl, (r_[1] + r_[2]) / 2, 'crmarchaeo:AP12_confines')
-    for k in (2, 3):
-        f.arrow(rx0, r_[k], lx0 + lw, r_[k]); f.chip((lx0 + lw + rx0) / 2, r_[k], 'crmarchaeo:AP7_produced')
-    cxr = rx0 + lw / 2
-    f.arrow(cxr, r_[2] + nh / 2, cxr, r_[3] - nh / 2); f.chip(cxr, (r_[2] + r_[3]) / 2, 'crmarchaeo:AP13_has_stratigraphic_relation_to')
-    ky = r_[3] + nh / 2 + 56; kx = 30
-    f.o.append(f'<rect x="{kx}" y="{ky - 17}" width="40" height="34" rx="5" fill="{INST}" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>'); f.text(kx + 52, ky + 8, 'Illustrative instance', MIN_TYPE, 400, INK, 'start')
-    f.h = int(ky + 40); f.done(); print('wd1_core h', f.h)
+    f.arrow(cxl, cb - nh / 2, cxl, cg + nh / 2); f.chip(cxl, (cb + cg) / 2, 'crmarchaeo:AP12_confines')
+    f.arrow(cxl, cb + nh / 2, cxl, cu - nh / 2); f.chip(cxl, (cb + cu) / 2, 'crmarchaeo:AP12_confines')
+    f.o.append(f'<line x1="{lx0 + lw}" y1="{cu:.1f}" x2="{bus}" y2="{cu:.1f}" stroke="#000" stroke-width="2.5"/><line x1="{bus}" y1="{rc[0]:.1f}" x2="{bus}" y2="{rc[3]:.1f}" stroke="#000" stroke-width="2.5"/>')
+    specs = [('crm:P46i_forms_part_of', ['wd1:WD1', 'a strat:Core, 87 m'], '#166534', '#fff', False), ('crm:P2_has_type', ['HBT', 'Hüttenberg Tephra, marker concept'], TERM, '#fff', False),
+             ('crmsci:O3_sampled_from', ['samples 36 to 38', 'an:Specimen, leucite detected'], INST, INK, True), ('crmarchaeo:AP7_produced', ['wd1:eruption_HBT', 'a strat:Eruption'], CLS, '#fff', True)]
+    for c, (lab, lines, fill, tc, rev) in zip(rc, specs):
+        nd(rx0, rw, c, fill, lines, tc)
+        if rev: f.arrow(rx0, c, bus, c)
+        else: f.arrow(bus, c, rx0, c)
+        f.chip((bus + rx0) / 2, c, lab)
+    nd(rx0, rw, rc[4], CLS, ['wd1:eruption_WDT', 'a strat:Eruption'], '#fff')
+    f.arrow(rx0, rc[4], lx0 + lw, rc[4]); f.chip((lx0 + lw + rx0) / 2, rc[4], 'crmarchaeo:AP7_produced')
+    cxr = rx0 + rw / 2
+    f.arrow(cxr, rc[3] + nh / 2, cxr, rc[4] - nh / 2); f.chip(cxr, (rc[3] + rc[4]) / 2, 'crmarchaeo:AP13_has_stratigraphic_relation_to')
+    # framed legend
+    ly0 = rc[4] + nh / 2 + 50
+    rowsL = [('Core', [(FILL['gyttja'], 'Gyttja'), (FILL['sapropel'], 'Sapropel'), (FILL['silt'], 'Silt–clay lamination'), (FILL['rubble'], 'Rubble'), (FILL['landslide'], 'Landslide'), (FILL['calcite'], 'Calcite'), (FILL['other'], 'Other'), (FILL['none'], 'Not described'),
+                      (CLS, 'Marker tephra'), ('#1f1f1d', 'Primary tephra'), ('#8a8a84', 'Reworked tephra'), ('#5c6f82', 'Tephra, not classified')]),
+             ('Graph', [('#166534', 'Physical object'), (INST, 'Instance'), (CLS, 'Class'), (TERM, 'Concept')])]
+    idx = len(f.o); f.text(52, ly0 + 40, 'Legend', 28, 700, INK, 'start'); y = ly0 + 100
+    for head, items in rowsL:
+        f.text(52, y + 8, head, MIN_TYPE, 700, INK, 'start'); x = 52 + tw(head, MIN_TYPE, 700) + 30
+        for c, t in items:
+            need = 56 + tw(t, MIN_TYPE) + 30
+            if x + need > 1660: x = 52; y += 50
+            f.o.append(f'<rect x="{x}" y="{y - 17}" width="40" height="34" rx="5" fill="{c}" stroke="#000" stroke-width="1.5"/>'); f.text(x + 52, y + 8, t, MIN_TYPE, 400, INK, 'start'); x += need
+        y += 56
+    bot = y - 56 + 40
+    f.o.insert(idx, f'<rect x="20" y="{ly0}" width="1660" height="{bot - ly0:.1f}" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>')
+    f.h = int(bot + 20); f.done(); print('wd1_core h', f.h)
 
 if __name__ == '__main__':
     want = sys.argv[1:] or ['mis_model']
