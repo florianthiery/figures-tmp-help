@@ -31,8 +31,8 @@ def tw(s, size, w=400):
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
 
 class Fig:
-    def __init__(s, name, h):
-        s.name, s.h, s.o = name, h, []
+    def __init__(s, name, h, w=None):
+        s.name, s.h, s.o, s.w = name, h, [], w or W
     def text(s, x, y, t, size=MIN_TYPE, w=400, fill=INK, anchor='middle', maxw=None):
         if size < MIN_TYPE: raise ValueError(f'{s.name}: type {size} px < {MIN_TYPE}: {t}')
         if maxw and tw(t, size, w) > maxw: raise ValueError(f'{s.name}: overflow {tw(t, size, w):.0f}>{maxw}: {t}')
@@ -49,13 +49,13 @@ class Fig:
     def arrow(s, x1, y1, x2, y2, col='#000', w=2.5):
         s.o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{w}" marker-end="url(#a)"/>')
     def done(s):
-        head = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{s.h}" viewBox="0 0 {W} {s.h}">' + ('' if getattr(s, 'transparent', False) else f'<rect width="{W}" height="{s.h}" fill="#ffffff"/>') + ''
+        head = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{s.w}" height="{s.h}" viewBox="0 0 {s.w} {s.h}">' + ('' if getattr(s, 'transparent', False) else f'<rect width="{s.w}" height="{s.h}" fill="#ffffff"/>') + ''
                 '<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs>')
         svg = head + '\n'.join(s.o) + '</svg>'
         os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
         open(os.path.join(HERE, f'out/{s.name}.svg'), 'w', encoding='utf8').write(svg)
         open(os.path.join(HERE, f'out/{s.name}.png'), 'wb').write(bytes(resvg_py.svg_to_bytes(svg_string=svg, font_files=[F4, F5, F7], skip_system_fonts=True, zoom=1.0)))
-        print('wrote', s.name, f'{W}x{s.h}')
+        print('wrote', s.name, f'{s.w}x{s.h}')
 
 # ---------------------------------------------------------------- data
 GL, GEO = Namespace('http://w3id.org/geo-lod/'), Namespace('http://www.opengis.net/ont/geosparql#')
@@ -220,15 +220,15 @@ PIPE, WBK = CLS, AMB
 def pts(setname):
     return [(float(r['lon']), float(r['lat']), r['label']) for r in csv.DictReader(open(os.path.join(HERE, 'data/showcase_points.csv'), encoding='utf8')) if r['set'] == setname]
 
-EXTRA_PLACES = {'Daun': (6.833, 50.199)}      # not in Natural Earth; added for orientation next to the Auel Maar (Daun, Eifel; coordinates from OpenStreetMap)
+EXTRA_PLACES = {'Daun': (6.833, 50.199), 'Dingle': (-10.269, 52.141)}      # not in Natural Earth; added for orientation next to the Auel Maar (Daun, Eifel; coordinates from OpenStreetMap)
 
-def basemap(f, mx, my, mw, lon0, lon1, lat0, lat1, latc, clip_id, stroke=1.2, grid=None, labels=True, detail=None, cities=None):
+def basemap(f, mx, my, mw, lon0, lon1, lat0, lat1, latc, clip_id, stroke=1.2, grid=None, labels=True, detail=None, cities=None, landfile=None):
     kx = mw / (lon1 - lon0); ky = kx / math.cos(math.radians(latc)); mh = (lat1 - lat0) * ky
     X = lambda lon: mx + (lon - lon0) * kx
     Y = lambda lat: my + (lat1 - lat) * ky
     f.o.append(f'<clipPath id="{clip_id}"><rect x="{mx}" y="{my}" width="{mw}" height="{mh:.1f}"/></clipPath>')
     f.o.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh:.1f}" fill="{SEA}"/><g clip-path="url(#{clip_id})">')
-    for poly in land():
+    for poly in (json.load(open(os.path.join(HERE, landfile), encoding='utf8')) if landfile else land()):   # landfile: Natural Earth 10m land, for close-ups
         ring = poly[0]
         if max(p[0] for p in ring) < lon0 - 1 or min(p[0] for p in ring) > lon1 + 1 or max(p[1] for p in ring) < lat0 - 1 or min(p[1] for p in ring) > lat1 + 1: continue
         step = 1 if kx > 5 else 4
@@ -381,6 +381,167 @@ def z2():
     f.text(x0, y + 130, f'One coordinate: {lat} N, {abs(lon)} W', MIN_TYPE, 500, INK, 'start')
     f.text(x0, y + 170, 'Macalister (1945), textual description', MIN_TYPE, 400, MUT, 'start')
     f.done()
+
+def z2_six():
+    """Variant of z2 with a sixth panel (HIN with the coordinate as attributes of the node; suggestion of M. thor Straten, 11 Dec 2026).
+    Extra channel for the modelling context: node = rounded box, literal/value = square box, red frame = carries the coordinate,
+    red tag = how it is modelled. Fourth column: map of the stone (top) and legend (bottom)."""
+    it = wb_entity('Q131'); assert it['labels']['en']['value'] == 'Ogham Stone Coumeenole North'
+    st = it['claims']['P4'][1]; v = st['mainsnak']['datavalue']['value']          # the statement from Macalister (1945)
+    lat, lon = round(v['latitude'], 4), round(v['longitude'], 4)
+    quals = [(wb_label(p), snak_text(st['qualifiers'][p][0])) for p in ('P5', 'P7', 'P23', 'P24')]
+    wd, wdl = wd_data()
+    H = 1365
+    f = Fig('z2_one_stone_six_models', H, 2060)
+    def panel_title(x, y, letter, text):
+        if letter:
+            f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
+            f.text(x + 20, y + 30, letter, 28, 500, '#fff'); x += 56
+        f.text(x, y + 30, text, 28, 500, INK, 'start')
+    def red(x, y, w, h, lines, tag, node=False):
+        """box that carries the coordinate: square = literal/value, rounded + grey = node; tag on the lower edge says how it is modelled"""
+        f.box(x, y, w, h + 24, INST if node else '#fff', lines, stroke=RED, sw=4, r=14 if node else 0); h += 24
+        tw_ = tw(tag, MIN_TYPE) + 24
+        f.o.append(f'<rect x="{x + w - tw_ - 14:.1f}" y="{y + h - 18:.1f}" width="{tw_:.1f}" height="36" rx="18" fill="{RED}"/>')
+        f.text(x + w - 14 - tw_ / 2, y + h + 8.5, tag, MIN_TYPE, 500, '#fff')
+    def wrapb(text, w):          # wrap; a two-line result is balanced
+        ls = wrap(text, w)
+        if len(ls) == 2:
+            ws = text.split(' '); best = min(range(1, len(ws)), key=lambda i: max(tw(' '.join(ws[:i]), MIN_TYPE), tw(' '.join(ws[i:]), MIN_TYPE)))
+            ls = [' '.join(ws[:best]), ' '.join(ws[best:])]
+        return ls
+    def kv(l, w, m=24):
+        if tw(l, MIN_TYPE) <= w - m or ': ' not in l: return wrapb(l, w - m)
+        k, v = l.split(': ', 1); return wrapb(k + ':', w - m) + wrapb(v, w - m)
+    def note(cx, y, text, w=400):
+        y += 26
+        for k_, t_ in enumerate(wrap(text, w)): f.text(cx, y + 32 * k_, t_, MIN_TYPE, 400, MUT)
+    cols = (20, 485, 950, 1415); rows = (16, 780); BW, PAD = 392, 36      # panel region 465 px wide, box 392 px: 36 px of white space on both sides
+    for x in (490, 955, 1420): f.o.append(f'<line x1="{x - 5}" y1="20" x2="{x - 5}" y2="{H - 30}" stroke="#d4d4d0" stroke-width="2"/>')
+    f.o.append(f'<line x1="20" y1="{rows[1] - 20}" x2="{cols[3] - 10}" y2="{rows[1] - 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    # A: Wikidata (read from data/wd/, see fetch_wd.py)
+    x0, w = cols[0] + PAD, BW; cx = x0 + w / 2; y = rows[0]
+    panel_title(cols[0] + PAD, y, 'A', 'Wikidata')
+    if wd:
+        c = wd['claims']['P625'][0]; cv = c['mainsnak']['datavalue']['value']
+        lab = lambda i: wdl.get(i, i)
+        lines = [f"{round(cv['latitude'], 4)}, {round(cv['longitude'], 4)}"]
+        for qp, sn in c.get('qualifiers', {}).items():
+            vv = sn[0]['datavalue']['value']; lines.append(f"{lab(qp)}: " + (lab(vv['id']) if isinstance(vv, dict) and 'id' in vv else str(vv)))
+        wl = wd['labels']['en']['value'].split(' / ') + ['Q126503090']
+        wl = [t for l in wl for t in kv(l, w, 40)]
+        f.box(x0, y + 90, w, 30 + 31 * len(wl), INST, wl)
+        yb = y + 90 + 30 + 31 * len(wl)
+        f.arrow(cx, yb, cx, yb + 80); f.chip(cx, yb + 40, 'coordinate location')
+        lines = [t for l in lines for t in kv(l, w)]
+        red(x0, yb + 80, w, 40 + 31 * len(lines), lines, 'statement value')
+    else:
+        f.box(x0, y + 90, w, 200, '#fff', ['data/wd/ missing:', 'run fetch_wd.py'], stroke=RED, sw=4, dash=True)
+    # B: fuzzy-sl Wikibase
+    x0 = cols[1] + PAD; cx = x0 + w / 2
+    panel_title(cols[1] + PAD, y, 'B', 'fuzzy-sl Wikibase')
+    f.box(x0, y + 90, w, 96, INST, ['Ogham Stone', 'Coumeenole North (Q131)'])
+    f.arrow(cx, y + 186, cx, y + 290); f.chip(cx, y + 238, 'has coordinate')
+    red(x0, y + 290, w, 60 + 36 * 5, [f'{lat}, {lon}'] + [t for a, b in quals for t in kv(f'{a}: {b}', w)], 'statement value')
+    note(cx, y + 290 + 60 + 36 * 5 + 62, 'qualifiers on the statement')
+    # C: RDF / GeoSPARQL
+    x0 = cols[2] + PAD; cx = x0 + w / 2; d = 34
+    panel_title(cols[2] + PAD, y, 'C', 'RDF and GeoSPARQL')
+    f.box(x0, y + 90, w, 96 + d, INST, ['lod.ogham.link/data/Y50000178', 'Ogham Stone', 'Coumeenole North'])
+    f.arrow(cx, y + 186 + d, cx, y + 290 + d); f.chip(cx, y + 238 + d, 'geo:hasGeometry')
+    f.box(x0, y + 290 + d, w, 70, INST, ['_:geometry']); f.arrow(cx, y + 360 + d, cx, y + 470 + d); f.chip(cx, y + 415 + d, 'geo:asWKT')
+    red(x0, y + 470 + d, w, 96, [f'POINT({lon} {lat})', '^^geo:wktLiteral'], 'typed literal')
+    note(cx, y + 470 + d + 96 + 62, 'the geometry is a node, the coordinate its literal')
+    # D: labelled property graph
+    y = rows[1]; x0 = cols[0] + PAD; cx = x0 + w / 2
+    panel_title(cols[0] + PAD, y, 'D', 'Labelled property graph')
+    f.box(x0, y + 90, w, 96, INST, ['(:OghamStone)', 'name: "Coumeenole North"'])
+    f.o.append(f'<line x1="{cx}" y1="{y + 186}" x2="{cx}" y2="{y + 270}" stroke="#000" stroke-width="2.5"/>')
+    red(x0, y + 270, w, 130, ['location:', f'point({{longitude: {lon},', f'latitude: {lat}}})'], 'node property')
+    note(cx, y + 462, 'property of the node, type Point')
+    # E: heterogeneous information network, location as own node
+    x0 = cols[1] + PAD; cx = x0 + w / 2
+    panel_title(cols[1] + PAD, y, 'E', 'HIN: location as own node')
+    f.box(x0, y + 90, w, 70, INST, ['Coumeenole North'])
+    f.arrow(cx, y + 160, cx, y + 270); f.chip(cx, y + 215, 'located at')
+    red(x0, y + 270, w, 96, ['Geolocation', f'{lat}_{lon}'], 'own node', node=True)
+    note(cx, y + 430, 'spatial location modelled by own node; nearby geolocations can be linked by distance classes')
+    # F: HIN with the coordinate as attributes of the node (no node of its own)
+    x0 = cols[2] + PAD; cx = x0 + w / 2
+    panel_title(cols[2] + PAD, y, 'F', 'HIN: location as attributes')
+    red(x0, y + 140, w, 170, ['Coumeenole North', f'latitude: {lat}', f'longitude: {lon}'], 'node attributes', node=True)
+    note(cx, y + 430, 'spatial attributes as part of node; no node of its own for the location')
+    # fourth column, top: regional map (Dingle peninsula and surroundings) with the close-up as inset and Ireland as a small overview
+    LF = 'data/osm_land_kerry.json'                                       # land: OpenStreetMap (ODbL), island relation of Ireland plus islands, Overpass export, simplified
+    places = json.load(open(os.path.join(HERE, 'data/osm_places_kerry.json'), encoding='utf8'))
+    pl = lambda n: next(q for q in places if q['n'] == n)
+    late = []
+    def mark(Xf, Yf, q, anchor, peak=False, label=None, off=None, out=None):
+        """place name as a small callout (white box, thin grey frame); beside the marker, or at an offset (dx, dy) with a leader line"""
+        px_, py_ = Xf(q['x']), Yf(q['y']); txt = label or q['n']; w_ = tw(txt, MIN_TYPE) + 18; h_ = 34
+        if not off: off = ((24 + w_ / 2) if anchor == 'start' else -(24 + w_ / 2), 0)
+        bx_, by_ = px_ + off[0] - w_ / 2, py_ + off[1] - h_ / 2
+        (out if out is not None else f.o).append(f'<line x1="{px_:.1f}" y1="{py_:.1f}" x2="{bx_ + w_ / 2:.1f}" y2="{by_ + h_ / 2:.1f}" stroke="{MUT}" stroke-width="1.5"/>')
+        (out if out is not None else f.o).append(f'<rect x="{bx_:.1f}" y="{by_:.1f}" width="{w_:.1f}" height="{h_}" rx="8" fill="#fff" fill-opacity="0.92" stroke="{MUT}" stroke-width="1.5"/>')
+        (out if out is not None else f.o).append(f'<text x="{bx_ + w_ / 2:.1f}" y="{by_ + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">{esc(txt)}</text>')
+        if peak: (out if out is not None else f.o).append(f'<path d="M{px_ - 8:.1f},{py_ + 6:.1f} L{px_:.1f},{py_ - 9:.1f} L{px_ + 8:.1f},{py_ + 6:.1f}Z" fill="#8a5a2b" stroke="#fff" stroke-width="1.5"/>')
+        else: (out if out is not None else f.o).append(f'<rect x="{px_ - 5:.1f}" y="{py_ - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
+    x0 = cols[3] + 25; mw = 600; my = 20; mbot = 1060
+    lon0, lon1 = -10.72, -9.12; latc = 52.1
+    ky = (mw / (lon1 - lon0)) / math.cos(math.radians(latc)); lat1 = 52.80; lat0 = lat1 - (mbot - my) / ky
+    BLUE = '#1d4ed8'
+    X, Y, mh = basemap(f, x0, my, mw, lon0, lon1, lat0, lat1, latc, 'mk6', 1.0, grid=(1, 1), labels=False, detail=(3, False), cities=None, landfile=LF)
+    f.o.append('<g clip-path="url(#mk6)">')
+    for n, anc, o in (('Tralee', 'start', None), ('Killarney', 'start', (50, 38)), ('Cahersiveen', 'start', (100, 34)), ('Kenmare', 'start', (84, 34)), ('Listowel', 'end', None), ('Killorglin', 'start', (-10, 46))): mark(X, Y, pl(n), anc, off=o, out=late)
+    f.o.append('</g>')
+    f.o.append(f'<rect x="{x0}" y="{my}" width="{mw}" height="{mh:.1f}" fill="none" stroke="{BLUE}" stroke-width="4"/>')   # frame = extent shown in the Ireland overview
+    m0, m1, n0, n1 = -10.60, -10.10, 51.99, 52.27                       # extent of the close-up
+    fx0, fx1, fy0, fy1 = X(m0), X(m1), Y(n1), Y(n0)
+    iw = 330; kx2 = iw / (m1 - m0); ky2 = kx2 / math.cos(math.radians(latc)); ih = (n1 - n0) * ky2
+    ix, iy = x0 + 16, my + mh - ih - 16
+    for ax, bx in ((fx0, ix), (fx1, ix + iw)):
+        f.o.append(f'<line x1="{ax:.1f}" y1="{fy1:.1f}" x2="{bx:.1f}" y2="{iy - 6:.1f}" stroke="{RED}" stroke-width="2" stroke-dasharray="8 5"/>')
+    f.o.append(f'<rect x="{fx0:.1f}" y="{fy0:.1f}" width="{fx1 - fx0:.1f}" height="{fy1 - fy0:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
+    f.o.extend(late)
+    for k_, t_ in enumerate(('Map data', '© OpenStreetMap contributors')):
+        f.o.append(f'<text x="{x0 + 18}" y="{my + 40 + 30 * k_}" font-family="Fira Sans" font-size="{MIN_TYPE}" font-style="italic" fill="{MUT}">{t_}</text>')
+    f.o.append(f'<rect x="{ix - 6}" y="{iy - 6:.1f}" width="{iw + 12}" height="{ih + 12:.1f}" fill="#fff"/>')
+    X2, Y2, ih2 = basemap(f, ix, iy, iw, m0, m1, n0, n1, latc, 'mk6b', 1.2, grid=None, labels=False, detail=None, cities=None, landfile=LF)
+    f.o.append('<g clip-path="url(#mk6b)">')
+    mark(X2, Y2, pl('Mount Brandon'), 'start', peak=True, off=(-110, 8)); mark(X2, Y2, pl('Dunquin'), 'end', off=(-26, -38))
+    mark(X2, Y2, pl('Ventry'), 'middle', off=(26, 58)); mark(X2, Y2, pl('Dingle'), 'middle', off=(28, -40))
+    f.o.append('</g>')
+    f.o.append(f'<rect x="{ix}" y="{iy:.1f}" width="{iw}" height="{ih2:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
+    qx, qy = X2(lon), Y2(lat)
+    ct = f'{lat} N, {abs(lon)} W'; cw = tw(ct, MIN_TYPE, 500) + 24; cy = qy + 92
+    f.o.append(f'<line x1="{qx:.1f}" y1="{cy - 20:.1f}" x2="{qx:.1f}" y2="{qy:.1f}" stroke="{RED}" stroke-width="3"/>')
+    cx0 = max(qx - cw / 2, ix + 10)
+    f.o.append(f'<rect x="{cx0:.1f}" y="{cy - 20:.1f}" width="{cw:.1f}" height="40" rx="10" fill="#fff" stroke="{RED}" stroke-width="3"/>')
+    f.text(cx0 + cw / 2, cy + 8, ct, MIN_TYPE, 500)
+    f.o.append(f'<circle cx="{qx:.1f}" cy="{qy:.1f}" r="10" fill="{RED}" stroke="#fff" stroke-width="3"/>')
+    f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="6" fill="{RED}" stroke="#fff" stroke-width="2"/>')
+    # Ireland as an overview in the lower right corner of the map
+    jw = 190; jlon0, jlon1, jlat0, jlat1 = -11.0, -5.3, 50.9, 55.5
+    jh = (jlat1 - jlat0) * (jw / (jlon1 - jlon0)) / math.cos(math.radians(53.4))
+    jx, jy = x0 + mw - jw - 14, my + mh - jh - 14
+    f.o.append(f'<rect x="{jx - 6}" y="{jy - 6}" width="{jw + 12}" height="{jh + 12:.1f}" fill="#fff"/>')
+    JX, JY, jh = basemap(f, jx, jy, jw, jlon0, jlon1, jlat0, jlat1, 53.4, 'mk6c', 0.8, grid=None, labels=False, detail=None, cities=None)
+    f.o.append(f'<rect x="{JX(lon0):.1f}" y="{JY(lat1):.1f}" width="{JX(lon1) - JX(lon0):.1f}" height="{JY(lat0) - JY(lat1):.1f}" fill="none" stroke="{BLUE}" stroke-width="4"/>')
+    # fourth column, bottom: legend, three boxes on the left, tag and edge label beside them
+    y = mbot + 40; x0 = cols[3] + 25
+    f.o.append(f'<line x1="{cols[3] - 5}" y1="{y - 20}" x2="{2060 - 20}" y2="{y - 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    f.text(x0, y + 24, 'Legend', 26, 700, INK, 'start')
+    ly = y + 56
+    f.box(x0, ly, 70, 50, INST, [''], r=14); f.text(x0 + 90, ly + 34, 'node', MIN_TYPE, 400, INK, 'start')
+    f.box(x0, ly + 64, 70, 50, '#fff', [''], r=0); f.text(x0 + 90, ly + 98, 'literal or value', MIN_TYPE, 400, INK, 'start')
+    f.o.append(f'<rect x="{x0}" y="{ly + 128}" width="70" height="50" fill="#fff" stroke="{RED}" stroke-width="4"/>'); f.text(x0 + 90, ly + 162, 'carries the coordinate', MIN_TYPE, 400, INK, 'start')
+    x1 = x0 + 300
+    tg = 'tag'; tw_ = tw(tg, MIN_TYPE) + 24
+    f.o.append(f'<rect x="{x1}" y="{ly + 7}" width="{tw_:.1f}" height="36" rx="18" fill="{RED}"/>'); f.text(x1 + tw_ / 2, ly + 33, tg, MIN_TYPE, 500, '#fff')
+    f.text(x1 + tw_ + 16, ly + 34, 'how it is modelled', MIN_TYPE, 400, INK, 'start')
+    f.chip(x1 + (tw('edge label', MIN_TYPE) + 28) / 2, ly + 89, 'edge label')
+    f.done()
+
 
 # ---------------------------------------------------------------- Fig. 7: CI instances
 PFX = {'http://fuzzy-sl.squirrel.link/ontology/': 'fsl:', 'http://w3id.org/geo-lod/': 'geolod:', 'http://www.cidoc-crm.org/extensions/crmarchaeo/': 'crmarchaeo:',
@@ -1019,6 +1180,7 @@ if __name__ == '__main__':
     if 'fig10' in want: fig10()
     if 'z3' in want: z3()
     if 'z2' in want: z2()
+    if 'z2_six' in want: z2_six()
     if 'fig7' in want: fig7()
     if 'fig6' in want: fig6()
     try:                                                 # keep the gallery (docs/derse26_geographs/index.html) in step with out/
