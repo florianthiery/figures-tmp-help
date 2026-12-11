@@ -301,41 +301,37 @@ def z3():
     f = Fig('z3_showcase_map', 900)
     f.o.append(f'<rect x="0" y="0" width="{W}" height="900" fill="#fff"/>')
     bb, sl, wbk = pts('bb5kbc'), pts('sisal'), pts('fuzzysl')
+    D_BB, D_CI, D_SL = '#5c1e0b', '#2a0f55', '#0c3a1f'      # darker outline of each colour (a white outline reads as a halo on the map but disappears in the legend)
+    RD = 4.6                                                  # one dot size for all sources, on both maps and in the legend
+    C_BB, C_CI, C_SL = '#9a3412', '#4c1d95', '#166534'        # one colour per data source: BB-5KBC orange, CI purple, SISAL green; fuzzy-sl Wikibase stays amber
     _, S = load_ci(); ci = [(s_['lon'], s_['lat'], s_['label']) for s_ in S]
     def panel_title(x, letter, text):
         f.o.append(f'<rect x="{x}" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
         f.text(x + 20, 46, letter, 28, 500, '#fff'); f.text(x + 56, 46, text, 28, 500, INK, 'start')
     panel_title(90, 'A', 'Europe and the Mediterranean')
     X, Y, mh = basemap(f, 90, 80, 930, -13, 46, 30, 57, 44, 'za', grid=(10, 5), detail=(4, True))
-    for lon, lat, _ in bb: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="5" fill="{PIPE}" fill-opacity="0.55" stroke="none"/>')
-    for lon, lat, _ in ci: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="8" fill="{PIPE}" stroke="#000" stroke-width="1.6"/>')
+    for lon, lat, _ in bb: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_BB}" stroke="{D_BB}" stroke-width="0.8"/>')
+    for lon, lat, _ in sl:
+        if -13 <= lon <= 46 and 30 <= lat <= 57: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_SL}" stroke="{D_SL}" stroke-width="0.8"/>')
+    for lon, lat, _ in ci: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_CI}" stroke="{D_CI}" stroke-width="0.8"/>')
     for lon, lat, _ in wbk:
-        if -13 <= lon <= 46 and 30 <= lat <= 57: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="9" fill="{WBK}" stroke="#000" stroke-width="1.8"/>')
-    def call(lon, lat, text, dx, dy):
-        cx, cy = X(lon), Y(lat); tx, ty = cx + dx, cy + dy
-        f.o.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{tx:.1f}" y2="{ty - 8:.1f}" stroke="#000" stroke-width="2"/>')
-        w = tw(text, MIN_TYPE) + 16
-        f.o.append(f'<rect x="{tx - 8:.1f}" y="{ty - 26:.1f}" width="{w:.1f}" height="36" rx="6" fill="#fff" opacity="0.92"/>')
-        f.text(tx, ty, text, MIN_TYPE, 400, INK, 'start')
-    call(-9.6, 52.0, 'Ogham stones', 40, 120)
-    call(-0.1, 51.5, 'Roman Britain', -20, -60)
-    call(15.5, 52.4, 'BB-5KBC findspots', 20, -50)
-    call(24.0, 43.2, 'CI findspots (74)', 60, -120)
-    call(15.7, 39.2, 'Bruttium coin finds', 90, 100)
+        if -13 <= lon <= 46 and 30 <= lat <= 57: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{WBK}" stroke="#000" stroke-width="0.8"/>')
     panel_title(1100, 'B', 'World: SISAL caves')
     X2, Y2, mh2 = basemap(f, 1140, 80, 540, -170, 180, -58, 80, 0, 'zb', 0.8, grid=(60, 30))
-    for lon, lat, _ in sl: f.o.append(f'<circle cx="{X2(lon):.1f}" cy="{Y2(lat):.1f}" r="4.5" fill="{PIPE}" fill-opacity="0.7" stroke="#000" stroke-width="0.8"/>')
+    for lon, lat, _ in sl: f.o.append(f'<circle cx="{X2(lon):.1f}" cy="{Y2(lat):.1f}" r="{RD}" fill="{C_SL}" stroke="{D_SL}" stroke-width="0.8"/>')
     ex0, ex1, ey0, ey1 = X2(-13), X2(46), Y2(57), Y2(30)
     f.o.append(f'<rect x="{ex0:.1f}" y="{ey0:.1f}" width="{ex1 - ex0:.1f}" height="{ey1 - ey0:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
     badge(f, ex0, ey0 - 44, 'A')                      # the red frame is panel A
-    f.text(1140 + 270, 80 + mh2 + 78, 'red frame: extent of the map in', MIN_TYPE, 400, RED, 'end'); badge(f, 1140 + 280, 80 + mh2 + 48, 'A')
-    # legend, right column below panel B
-    lx, ly = 1150, 80 + mh2 + 130
-    f.o.append(f'<circle cx="{lx}" cy="{ly}" r="9" fill="{WBK}" stroke="#000" stroke-width="1.8"/>'); f.text(lx + 24, ly + 8, f'fuzzy-sl Wikibase: {len(wbk)} coordinates', MIN_TYPE, 400, INK, 'start')
-    ly += 50
-    f.o.append(f'<circle cx="{lx}" cy="{ly}" r="9" fill="{PIPE}" stroke="#000" stroke-width="1.8"/>'); f.text(lx + 24, ly + 8, 'bespoke RDF pipeline:', MIN_TYPE, 400, INK, 'start')
-    for t in (f'BB-5KBC findspots ({len(bb)}, small dots)', f'CI findspots ({len(ci)})', f'SISAL caves ({len(sl)})'):
-        ly += 40; f.text(lx + 24, ly + 8, t, MIN_TYPE, 400, INK, 'start')
+    # legend, right column below panel B, vertically centred between the map B and the lower edge; dot sizes as on the maps
+    lx = 1150; H_ = int(80 + mh + 52); top = (80 + mh2 + 56 + H_) / 2 - 140
+    def ent(y, fill, r, text, ind=0, sw=1.4, ec='#000'):
+        f.o.append(f'<circle cx="{lx + ind}" cy="{y}" r="{r}" fill="{fill}" stroke="{ec}" stroke-width="{sw}"/>'); f.text(lx + ind + 26, y + 8, text, MIN_TYPE, 400, INK, 'start')
+    f.text(lx - 9, top, 'Legend', 28, 700, INK, 'start')
+    ent(top + 52, WBK, RD, 'fuzzy-sl Wikibase', 0, 0.8, '#000')
+    f.text(lx - 9, top + 112, 'RDF data of', MIN_TYPE, 500, INK, 'start')
+    ent(top + 156, C_BB, RD, 'BB-5KBC findspots', 0, 0.8, D_BB)
+    ent(top + 200, C_CI, RD, 'CI findspots', 0, 0.8, D_CI)
+    ent(top + 244, C_SL, RD, 'SISAL caves', 0, 0.8, D_SL)
     f.h = int(80 + mh + 52)
     f.done()
 
