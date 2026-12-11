@@ -1,7 +1,7 @@
 """Builds docs/dh2027/index.html: the figures of the DH 2027 poster abstract (brec_poster) and of the short paper (figures), with captions and notes.
 Self-contained (fonts and downsized figure copies sit next to the page), so it opens with a double click and runs on GitHub Pages (folder /docs).
   cd /d C:\\git\\figures-tmp-help\\dh2027 && pip install pillow && python build_gallery.py"""
-import html, os, shutil
+import html, os, shutil, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -76,3 +76,4 @@ figure{{margin:0;background:#fff;border:1px solid #c2410c;border-radius:10px;pad
 </body></html>'''
 open(os.path.join(SITE, "index.html"), "w", encoding="utf8").write(page)
 print("wrote", os.path.join(SITE, "index.html"), len(page) // 1024, "KB")
+sys.path.insert(0, os.path.join(HERE, "..", "docs_build")); import build_site; build_site.main()   # start page and link back to it
