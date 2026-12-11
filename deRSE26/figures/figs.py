@@ -112,6 +112,7 @@ def fig4():
     mx, my, mw = 90, 80, 710
     LON0, LON1, LAT0, LAT1, LATC = 4.0, 46.0, 31.0, 57.0, 44.0
     X, Y, mh = basemap(f, mx, my, mw, LON0, LON1, LAT0, LAT1, LATC, 'mc', grid=(5, 5), detail=(4, True))
+    f.o.append(f'<text x="{mx + mw - 10}" y="{my + mh - 12:.1f}" text-anchor="end" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth</text>')
     kx = mw / (LON1 - LON0); ky = kx / math.cos(math.radians(LATC))
     f.o.append('<g clip-path="url(#mc)">')
     slon, slat = 14.14, 40.83                       # Phlegraean Fields (wd:Q755123), schematic
@@ -136,21 +137,23 @@ def fig4():
     star = ' '.join(f'{sx + (21 if i % 2 == 0 else 9) * math.sin(i * math.pi / 5):.1f},{sy - (21 if i % 2 == 0 else 9) * math.cos(i * math.pi / 5):.1f}' for i in range(10))
     f.o.append(f'<polygon points="{star}" fill="{TERM}" stroke="#000" stroke-width="2"/>')
     by = {s_['label']: s_ for s_ in S}
-    def call(site, text, dx, dy, red=False):
-        cx, cy = X(site['lon']), Y(site['lat']); tx, ty = cx + dx, cy + dy
-        f.o.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{tx:.1f}" y2="{ty - 8:.1f}" stroke="{RED if red else "#000"}" stroke-width="2"/>')
-        w = tw(text, MIN_TYPE) + 16
-        f.o.append(f'<rect x="{tx - 8:.1f}" y="{ty - 26:.1f}" width="{w:.1f}" height="36" rx="6" fill="#fff" opacity="0.92"/>')
-        f.text(tx, ty, text, MIN_TYPE, 400, INK, 'start')
+    def call(site, text, dx, dy, red=False):          # callout like in Fig. 2/5: white box with thin frame, leader line to the box (red = the item shown in panel B)
+        cx, cy = X(site['lon']), Y(site['lat']); w = tw(text, MIN_TYPE) + 18; bx, by_ = cx + dx - 9, cy + dy - 26; col = RED if red else MUT; sw = 3 if red else 1.5
+        f.o.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{bx + w / 2:.1f}" y2="{by_ + 17:.1f}" stroke="{col}" stroke-width="{sw}"/>')
+        f.o.append(f'<rect x="{bx:.1f}" y="{by_:.1f}" width="{w:.1f}" height="34" rx="8" fill="#fff" fill-opacity="0.95" stroke="{col}" stroke-width="{sw}"/>')
+        f.o.append(f'<text x="{bx + w / 2:.1f}" y="{by_ + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">{esc(text)}</text>')
     call(au3, 'Auel Maar AU3', 45, -60, True)
     call(by['Toplitsa Cave (Bulgaria)'], 'Toplitsa Cave', -40, -100)
     call(by['Franchthi Cave (Greece)'], 'Franchthi Cave', 70, 50)
-    f.text(sx - 20, sy + 62, 'Phlegraean Fields', MIN_TYPE, 500, TERM, 'middle')
+    pw = tw('Phlegraean Fields', MIN_TYPE) + 18; px0, py0 = sx - 55 - pw / 2, sy + 30
+    f.o.append(f'<line x1="{sx:.1f}" y1="{sy + 18:.1f}" x2="{sx - 55:.1f}" y2="{py0 + 17:.1f}" stroke="{TERM}" stroke-width="1.5"/>')
+    f.o.append(f'<rect x="{px0:.1f}" y="{py0:.1f}" width="{pw:.1f}" height="34" rx="8" fill="#fff" fill-opacity="0.95" stroke="{TERM}" stroke-width="1.5"/>')
+    f.o.append(f'<text x="{sx - 55:.1f}" y="{py0 + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="500" fill="{TERM}">Phlegraean Fields</text>')
     def panel_title(x, letter, text):
         f.o.append(f'<rect x="{x}" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
         f.text(x + 20, 46, letter, 28, 500, '#fff'); f.text(x + 56, 46, text, 28, 500, INK, 'start')
     na = sum(1 for s_ in S if s_['arch'])
-    panel_title(90, 'A', 'The 74 findspots: archaeology or not')
+    panel_title(90, 'A', '74 exemplary Campanian Ignimbrite findspots')
     panel_title(840, 'B', 'One coordinate statement: Auel Maar AU3')
     lx0, lx1, lt, lb = 90, 800, my + mh + 70, my + mh + 70 + 190          # legend card under the map, same width as the map
     f.o.append(f'<rect x="{lx0}" y="{lt}" width="{lx1 - lx0}" height="{lb - lt}" rx="14" fill="#fff" stroke="#d4d4d0" stroke-width="2"/>')
@@ -186,23 +189,34 @@ def fig4():
     ys = []; y = top
     for h_ in heights: ys.append(y); y += h_ + gap
     centres = [y_ + h_ / 2 for y_, h_ in zip(ys, heights)]
-    bx0, bw, cx0, cw = 1350, 350, 840, 200
+    bx0, bw, cx0, cw = 1330, 340, 840, 200
     cy_mid = (centres[0] + centres[-1]) / 2 + 20
     nm = it['labels']['en']['value']; part = nm.rsplit(' ', 1)
-    f.box(cx0, 100, cw, 96, INST, [part[0], f'{part[1]} ({it["id"]})'], size=MIN_TYPE)
-    f.box(cx0, cy_mid - 70, cw, 140, INST, [wb_label('P4'), f'{cv["latitude"]}', f'{cv["longitude"]}'], size=MIN_TYPE)
-    # minimap of the item (Central Europe), below the coordinate node
-    MX, MY, MW = cx0, cy_mid + 140, cw
-    mX, mY, mmh = basemap(f, MX, MY, MW, 4.5, 9.0, 48.9, 51.7, 50.3, 'mm4', 1.0, grid=(1, 1), labels=False, detail=(8, True), cities=(0, {'Cologne': 'end', 'Daun': 'start'}))
+    NCY = 210                                                    # coordinate node on top, the item below it, the minimap at the bottom of the column
+    f.box(cx0, NCY - 110, cw, 220, INST, [wb_label('P4'), f'{cv["latitude"]}', f'{cv["longitude"]}'], size=MIN_TYPE)
+    IY, IH = 440, 170; f.box(cx0, IY, cw, IH, INST, [part[0], f'{part[1]} ({it["id"]})'], size=MIN_TYPE)
+    MX, MY, MW = cx0, int(H - 54 - 195), cw
+    mX, mY, mmh = basemap(f, MX, MY, MW, 4.5, 9.0, 48.9, 51.7, 50.3, 'mm4', 1.0, grid=(1, 1), labels=False, detail=(8, True), cities=None)
+    f.o.append(f'<text x="{MX + 4}" y="{MY + mmh + 26:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth</text>')
     for s_ in S:
         if s_ is au3 or not (4.5 <= s_['lon'] <= 9.0 and 48.9 <= s_['lat'] <= 51.7): continue
-        f.o.append(f'<circle cx="{mX(s_["lon"]):.1f}" cy="{mY(s_["lat"]):.1f}" r="4.5" fill="{CLS if s_["arch"] else "#fff"}" stroke="#000" stroke-width="1"/>')
-    f.o.append(f'<circle cx="{mX(au3["lon"]):.1f}" cy="{mY(au3["lat"]):.1f}" r="15" fill="none" stroke="{RED}" stroke-width="4"/>')
-    f.o.append(f'<circle cx="{mX(au3["lon"]):.1f}" cy="{mY(au3["lat"]):.1f}" r="6" fill="{CLS if au3["arch"] else "#fff"}" stroke="#000" stroke-width="1.2"/>')
-    f.arrow(cx0 + cw / 2, 196, cx0 + cw / 2, cy_mid - 70)
-    f.chip(cx0 + cw / 2, (196 + cy_mid - 70) / 2, 'has coordinate')
+        f.o.append(f'<circle cx="{mX(s_["lon"]):.1f}" cy="{mY(s_["lat"]):.1f}" r="6.5" fill="{CLS if s_["arch"] else "#fff"}" stroke="#000" stroke-width="1.4"/>')
+    ax_, ay_ = mX(au3['lon']), mY(au3['lat'])
+    for xe in (cx0, cx0 + cw): f.o.append(f'<line x1="{ax_ + (6 if xe > ax_ else -6):.1f}" y1="{ay_ - 10:.1f}" x2="{xe}" y2="{IY + IH}" stroke="{RED}" stroke-width="2.5" stroke-dasharray="9 6"/>')   # zoom lines from the item in the map to the item box
+    f.o.append(f'<clipPath id="mm4c"><rect x="{MX}" y="{MY}" width="{MW}" height="{mmh:.1f}"/></clipPath><g clip-path="url(#mm4c)">')
+    for nm_, (lo_, la_), (ox, oy) in (('Cologne', (6.96, 50.94), (-52, -30)), ('Daun', (6.833, 50.199), (52, 40))):      # place callouts like in panel A, with a dark square marker
+        px_, py_ = mX(lo_), mY(la_); w_ = tw(nm_, MIN_TYPE) + 18; bx_, by_ = px_ + ox - w_ / 2, py_ + oy - 17
+        f.o.append(f'<line x1="{px_:.1f}" y1="{py_:.1f}" x2="{bx_ + w_ / 2:.1f}" y2="{by_ + 17:.1f}" stroke="{MUT}" stroke-width="2"/>')
+        f.o.append(f'<rect x="{bx_:.1f}" y="{by_:.1f}" width="{w_:.1f}" height="34" rx="8" fill="#fff" fill-opacity="0.95" stroke="{MUT}" stroke-width="1.5"/>')
+        f.o.append(f'<text x="{bx_ + w_ / 2:.1f}" y="{by_ + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">{nm_}</text>')
+    f.o.append(f'<circle cx="{ax_:.1f}" cy="{ay_:.1f}" r="15" fill="none" stroke="{RED}" stroke-width="4"/>')
+    f.o.append(f'<circle cx="{ax_:.1f}" cy="{ay_:.1f}" r="6.5" fill="{RED}" stroke="#000" stroke-width="1.2"/>')
+    for lo_, la_ in ((6.96, 50.94), (6.833, 50.199)): f.o.append(f'<rect x="{mX(lo_) - 5.5:.1f}" y="{mY(la_) - 5.5:.1f}" width="11" height="11" fill="#374151" stroke="#fff" stroke-width="2"/>')
+    f.o.append('</g>')
+    f.arrow(cx0 + cw / 2, IY, cx0 + cw / 2, NCY + 110)
+    f.chip(cx0 + cw / 2, (IY + NCY + 110) / 2, 'has coordinate')
     bus = cx0 + cw + 24
-    f.o.append(f'<line x1="{cx0 + cw}" y1="{cy_mid:.1f}" x2="{bus}" y2="{cy_mid:.1f}" stroke="#000" stroke-width="2.5"/>')
+    f.o.append(f'<line x1="{cx0 + cw}" y1="{NCY:.1f}" x2="{bus}" y2="{NCY:.1f}" stroke="#000" stroke-width="2.5"/>')
     f.o.append(f'<line x1="{bus}" y1="{centres[0]:.1f}" x2="{bus}" y2="{centres[-1]:.1f}" stroke="#000" stroke-width="2.5"/>')
     for (lab, vals, fl, tc_), y_, h_, ty in zip(rows, ys, heights, centres):
         f.box(bx0, y_, bw, h_, fl, vals, tc=tc_, size=MIN_TYPE)
@@ -611,6 +625,7 @@ def fig7():
         f.o.append(f'<line x1="{20 + sw_}" y1="{mid:.1f}" x2="{bus}" y2="{mid:.1f}" stroke="#000" stroke-width="2.5"/>')
         MX, MY, MW = 20, mid + 85, 300                  # minimap below the instance node
         X, Y, mh = basemap(f, MX, MY, MW, 4, 46, 31, 57, 44, f'mm{n}', 1.0, grid=(10, 10), labels=False, detail=(3, True))
+        f.o.append(f'<text x="{MX + 4}" y="{MY + mh + 26:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth</text>')
         for o in S:
             if o['id'] == n: continue
             f.o.append(f'<circle cx="{X(o["lon"]):.1f}" cy="{Y(o["lat"]):.1f}" r="4.5" fill="{CLS if o["arch"] else "#fff"}" stroke="#000" stroke-width="1"/>')
