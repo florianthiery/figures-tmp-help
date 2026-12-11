@@ -433,8 +433,89 @@ def ci_eifel():
     elbow(f, [(ex_, ey_ + 26), (ex_, y4 + 66), (nb[0] + nb[2] / 2, y4 + 66), (nb[0] + nb[2] / 2, nb[1])])
     f.h = int(bot + 40); f.done(); print('ci_eifel h', f.h)
 
+def wd1_core():
+    """Drill core WD1 (Walsdorfer Maar, 87 m): lithology and tephra layers from Tables 1 and 7 of Schenk et al. (2026), and one tephra layer as a graph. Edge labels are CIDOC CRM / CRMsci properties."""
+    import csv
+    f = Fig('wd1_core', 1700)
+    def title(x, y, letter, text): badge(f, x, y, letter, 40); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
+    rows = []
+    for r in list(csv.reader(open(os.path.join(HERE, 'data/wd1/Table1.csv'), encoding='utf8')))[1:]:
+        a, b = map(float, r[0].split('–')); rows.append((a, b, r[1]))
+    cls = {}
+    for r in list(csv.reader(open(os.path.join(HERE, 'data/wd1/Table7.csv'), encoding='utf8')))[1:]:
+        cls[float(re.findall(r'([0-9.]+)\)', r[0])[0])] = r[1]
+    FILL = {'gyttja': '#e7d3b0', 'sapropel': '#b8bcc0', 'silt': '#f6efc4', 'rubble': '#dfc7c0', 'calcite': '#ffffff', 'landslide': '#e6b8a8', 'none': '#eeeeec', 'other': '#d9d2c5'}
+    def facies(t):
+        t = t.lower()
+        if 'tephra' in t: return 'tephra'
+        for k, w in (('calcite', 'calcite'), ('landslide', 'landslide'), ('sapropel', 'sapropel'), ('gyttja', 'gyttja'), ('silt', 'silt'), ('rubble', 'rubble')):
+            if w in t: return k
+        return 'none' if t.startswith('---') else 'other'
+    def tcol(a, b, t):
+        if re.search('WDT|HBT|GLT|JWT', t): return CLS
+        ps = [v for d, v in cls.items() if a < d <= b]
+        return '#1f1f1d' if 'P' in ps else ('#8a8a84' if ps else '#5c6f82')
+    def column(x, w, y0, sc, d0, d1, tmin):
+        Y = lambda d: y0 + (d - d0) * sc
+        for a, b, t in rows:
+            if b <= d0 or a >= d1 or facies(t) == 'tephra': continue
+            a2, b2 = max(a, d0), min(b, d1); f.o.append(f'<rect x="{x}" y="{Y(a2):.1f}" width="{w}" height="{Y(b2) - Y(a2):.1f}" fill="{FILL[facies(t)]}"/>')
+        for a, b, t in rows:
+            if b <= d0 or a >= d1 or facies(t) != 'tephra': continue
+            a2, b2 = max(a, d0), min(b, d1); f.o.append(f'<rect x="{x}" y="{Y(a2):.1f}" width="{w}" height="{max(Y(b2) - Y(a2), tmin):.1f}" fill="{tcol(a, b, t)}"/>')
+        f.o.append(f'<rect x="{x}" y="{Y(d0):.1f}" width="{w}" height="{Y(d1) - Y(d0):.1f}" fill="none" stroke="#000" stroke-width="2"/>')
+        return Y
+    title(20, 16, 'A', 'Core WD1, 87 m')
+    cx0, cw, cy0, csc = 130, 150, 100, 9.6
+    Y = column(cx0, cw, cy0, csc, 0, 87, 4)
+    for d in range(0, 88, 10):
+        f.o.append(f'<line x1="{cx0 - 10}" y1="{Y(d):.1f}" x2="{cx0}" y2="{Y(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(cx0 - 16, Y(d) + 8, f'{d} m', MIN_TYPE, 400, INK, 'end')
+    f.o.append(f'<line x1="{cx0 - 10}" y1="{Y(87):.1f}" x2="{cx0}" y2="{Y(87):.1f}" stroke="#000" stroke-width="2"/>')
+    for name, d, age in (('JWT', 12.95, '132 ka'), ('GLT', 20.20, '151 ± 11 ka')):
+        f.o.append(f'<line x1="{cx0 + cw}" y1="{Y(d):.1f}" x2="{cx0 + cw + 30}" y2="{Y(d):.1f}" stroke="{CLS}" stroke-width="3"/>'); f.text(cx0 + cw + 40, Y(d) + 8, f'{name} {age}', MIN_TYPE, 700, CLS, 'start')
+    for d, a, b in ((34, '170–140 ka', 'silt–clay lamination'), (57, '199–177 ka', '15 tephra layers'), (65, '217–199 ka', 'gyttja and sapropel')):
+        f.text(cx0 + cw + 40, Y(d), a, MIN_TYPE, 500, INK, 'start'); f.text(cx0 + cw + 40, Y(d) + 30, b, MIN_TYPE, 400, MUT, 'start')
+    zx, zw, zy, zs = 760, 150, 650, 190
+    f.o.append(f'<path d="M{cx0 + cw},{Y(85.5):.1f} L{zx},{zy} M{cx0 + cw},{Y(87):.1f} L{zx},{zy + 1.5 * zs}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="8 6"/>')
+    Z = column(zx, zw, zy, zs, 85.5, 87, 4)
+    for d in (85.5, 86, 86.5, 87):
+        f.o.append(f'<line x1="{zx - 10}" y1="{Z(d):.1f}" x2="{zx}" y2="{Z(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(zx - 16, Z(d) + 8, f'{d:g}', MIN_TYPE, 400, INK, 'end')
+    hz = (Z(86.13) + Z(86.43)) / 2
+    f.text(zx + zw + 20, hz - 4, 'HBT', MIN_TYPE, 700, CLS, 'start'); f.text(zx + zw + 20, hz + 26, '215 ± 4 ka', MIN_TYPE, 700, CLS, 'start')
+    f.text(zx + zw + 20, Z(86.76) + 8, 'WDT, 216,286 yr b2k ± 4 ka', MIN_TYPE, 700, CLS, 'start')
+    lx, ly = 1250, 110
+    items = [(FILL['gyttja'], 'Gyttja'), (FILL['sapropel'], 'Sapropel'), (FILL['silt'], 'Silt–clay lamination'), (FILL['rubble'], 'Rubble'), (FILL['landslide'], 'Landslide'), (FILL['calcite'], 'Calcite'), (FILL['other'], 'Other'), (FILL['none'], 'Not described'),
+             (CLS, 'Marker tephra'), ('#1f1f1d', 'Primary tephra'), ('#8a8a84', 'Reworked tephra'), ('#5c6f82', 'Tephra, not classified')]
+    for i, (c, t) in enumerate(items):
+        yy = ly + i * 46; f.o.append(f'<rect x="{lx}" y="{yy - 17}" width="40" height="34" rx="5" fill="{c}" stroke="#000" stroke-width="1.5"/>'); f.text(lx + 56, yy + 8, t, MIN_TYPE, 400, INK, 'start')
+    yb = 1010
+    title(20, yb, 'B', 'Tephra layer HBT in the graph')
+    nh, gap = 100, 30; r0 = yb + 100
+    rc = [r0 + nh / 2 + i * (nh + gap) for i in range(4)]
+    lx0, lw, bus, rx0, rw = 30, 500, 600, 930, 740
+    unit_c = (rc[0] + rc[3]) / 2
+    f.box(lx0, unit_c - nh / 2, lw, nh, INST, ['wd1:unit_HBT', '86.13–86.43 m, a strat:TephraLayer'], dash=True)
+    gy = unit_c - nh / 2 - 130 - nh
+    f.box(lx0, gy, lw, nh, INST, ['Gyttja above', 'yellow and brown, 86.00–86.13 m'], dash=True)
+    f.arrow(lx0 + lw / 2, gy + nh, lx0 + lw / 2, unit_c - nh / 2); f.chip(lx0 + lw / 2, gy + nh + 65, 'crm:P122_borders_with')
+    f.o.append(f'<line x1="{lx0 + lw}" y1="{unit_c:.1f}" x2="{bus}" y2="{unit_c:.1f}" stroke="#000" stroke-width="2.5"/><line x1="{bus}" y1="{rc[0]:.1f}" x2="{bus}" y2="{rc[3]:.1f}" stroke="#000" stroke-width="2.5"/>')
+    specs = [('crm:P46i_forms_part_of', ['wd1:WD1', 'a strat:Core, 87 m'], '#166534', '#fff', False), ('crm:P2_has_type', ['HBT', 'Hüttenberg Tephra, marker concept'], TERM, '#fff', False),
+             ('crm:P12i_was_present_at', ['Hüttenberg eruption', 'a strat:Eruption, 215 ± 4 ka'], CLS, '#fff', False), ('crmsci:O3_sampled_from', ['samples 36 to 38', 'an:Specimen, leucite detected'], INST, INK, True)]
+    for c, (lab, lines, fill, tc, rev) in zip(rc, specs):
+        f.box(rx0, c - nh / 2, rw, nh, fill, lines, tc=tc, dash=True)
+        if rev: f.arrow(rx0, c, bus, c)
+        else: f.arrow(bus, c, rx0, c)
+        f.chip((bus + rx0) / 2, c, lab)
+    ky = rc[3] + nh / 2 + 56
+    kx = 30
+    for fill, t in (('#166534', 'Physical object'), (INST, 'Instance'), (CLS, 'Class'), (TERM, 'Concept')):
+        f.o.append(f'<rect x="{kx}" y="{ky - 17}" width="40" height="34" rx="5" fill="{fill}" stroke="#000" stroke-width="1.5"/>'); f.text(kx + 52, ky + 8, t, MIN_TYPE, 400, INK, 'start'); kx += 52 + tw(t, MIN_TYPE) + 40
+    f.o.append(f'<rect x="{kx}" y="{ky - 17}" width="40" height="34" rx="5" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>'); f.text(kx + 52, ky + 8, 'Illustrative instance', MIN_TYPE, 400, INK, 'start')
+    f.h = int(ky + 40); f.done(); print('wd1_core h', f.h)
+
 if __name__ == '__main__':
     want = sys.argv[1:] or ['mis_model']
     if 'mis_model' in want: mis_model()
     if 'ci_campania' in want: ci_campania()
     if 'ci_eifel' in want: ci_eifel()
+    if 'wd1_core' in want: wd1_core()
