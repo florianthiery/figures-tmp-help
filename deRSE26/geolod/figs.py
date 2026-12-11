@@ -212,6 +212,9 @@ def icon(f, k, x, y):
     elif k == 'dash': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>')
     elif k.startswith('lc:'): f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="{LC[k[3:]][0]}" stroke="#000" stroke-width="1.2"/>')
     elif k == 'road': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="{COAST}" stroke-width="9" stroke-linecap="round"/><line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+    elif k == 'relief':
+        f.o.append('<defs><linearGradient id="reliefg" x1="0" x2="1"><stop offset="0" stop-color="#f3f0e7"/><stop offset="1" stop-color="#b6a47e"/></linearGradient></defs>')
+        f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="url(#reliefg)" stroke="#000" stroke-width="1.2"/>')
     elif k == 'stream': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="{RIVER}" stroke-width="3" stroke-linecap="round"/>')
     elif k == 'contour': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#a0763e" stroke-width="2"/>')
     elif k == 'peak': f.o.append(f'<polygon points="{x:.1f},{y - 12:.1f} {x + 12:.1f},{y + 9:.1f} {x - 12:.1f},{y + 9:.1f}" fill="#7a5230" stroke="#fff" stroke-width="1.5"/>')
@@ -253,10 +256,13 @@ def ci_campania():
     title(20, 16, 'A', 'Source region and nearest archaeological site')
     mxA, myA, mwA = 150, 90, 1400; lonA, latA = (13.60, 15.40), (40.33, 41.15)
     X, Y, mh, ky = mapview(f, mxA, myA, mwA, *lonA, *latA, 'mapA', SEA); D = J('osm_campania.json')
-    for ring in D['land']: f.o.append(f'<path d="{P(X, Y, ring)}Z" fill="{LAND}" stroke="{COAST}" stroke-width="1.6"/>')
+    for ring in D['land']: f.o.append(f'<path d="{P(X, Y, ring)}Z" fill="{LAND}" stroke="none"/>')
+    DM = J('dem_campania.json'); bb = DM['b']
+    f.o.append(f'<image x="{X(bb[0]):.1f}" y="{Y(bb[3]):.1f}" width="{X(bb[2]) - X(bb[0]):.1f}" height="{Y(bb[1]) - Y(bb[3]):.1f}" preserveAspectRatio="none" href="data:image/png;base64,{DM["png"]}"/>')
+    for ring in D['land']: f.o.append(f'<path d="{P(X, Y, ring)}Z" fill="none" stroke="{COAST}" stroke-width="1.6"/>')
     for l in D['rivers']: f.o.append(f'<path d="{P(X, Y, l)}" fill="none" stroke="{RIVER}" stroke-width="1.8" stroke-linejoin="round"/>')
     graticule(f, X, Y, mxA, myA, mwA, mh, *lonA, *latA, 0.5, 0.5)
-    area_label(f, X(13.93), Y(40.46), 'Tyrrhenian Sea', '#6b8fa8'); area_label(f, X(15.08), Y(41.02), 'Italy', '#9a968a')
+    area_label(f, X(13.93), Y(40.46), 'Tyrrhenian Sea', '#6b8fa8'); area_label(f, X(15.08), Y(41.02), 'Italy', '#5f5a4c', halo_c='#fff')
     sx, sy = X(SRC[0]), Y(SRC[1]); pk = ky / 110.57
     for r_km in (25, 50, 75, 100):
         f.o.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_km * pk:.1f}" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="9 7"/>')
@@ -277,8 +283,8 @@ def ci_campania():
     callout(f, cx_, cy_, X(14.75), Y(40.45), f'Castelcivita Cave, {d_km:.0f} km', True)
     v = [v for v in D['volcanoes'] if v['n'] == 'Vesuvio'][0]; halo(f, X(v['x']) + 16, Y(v['y']) + 8, 'Vesuvio', 'start', INK)
     endmap(f, mxA, myA, mwA, mh); ticks(f, X, Y, mxA, myA, mwA, mh, *lonA, *latA, 0.5, 0.5)
-    credit_chip(f, mxA + 10, myA + mh - 14, 'Map data: OpenStreetMap contributors', 'start')
-    yl = legend_box(f, 290, myA + mh + 70, 1000, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', 'tephra findspot'), ('arch', 'archaeological site'), ('vol', 'volcano (OSM)'), ('ring', 'distance from the eruption point')])])
+    credit_chip(f, mxA + 10, myA + mh - 14, 'Map data: OpenStreetMap contributors; relief: Copernicus DEM GLO-90 © DLR, Airbus, ESA, modified', 'start')
+    yl = legend_box(f, 290, myA + mh + 70, 1000, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', 'tephra findspot'), ('arch', 'archaeological site'), ('vol', 'volcano (OSM)'), ('ring', 'distance from the eruption point'), ('relief', 'relief (higher = darker beige)')])])
     y2 = yl + 70
     title(20, y2, 'B', 'Castelcivita Cave in the graph')
     bot, nb, tb = site_graph(f, g, cc, 20, y2 + 100, 285, 700, 880, [G.short(cc['iri']), 'Castelcivita Cave'])
