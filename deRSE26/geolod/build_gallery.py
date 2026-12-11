@@ -6,6 +6,7 @@ import html, os, shutil, sys, yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = yaml.safe_load(open(os.path.join(HERE, 'figures.yaml'), encoding='utf8'))
 C = yaml.safe_load(open(os.path.join(HERE, 'captions.yaml'), encoding='utf8'))
+CP = yaml.safe_load(open(os.path.join(HERE, 'captions_proposed.yaml'), encoding='utf8'))   # hand-written captions of the proposals built in this folder
 CO = yaml.safe_load(open(os.path.join(HERE, 'captions_old.yaml'), encoding='utf8'))
 FONTS = os.path.join(HERE, '..', 'geographs', 'fonts')   # shared with the geographs gallery
 E = html.escape
@@ -25,9 +26,13 @@ for fg in F['figures']:
 for ad in F['additions']:
     nc = C.get(ad['new'], {}).get('caption', '')
     cards.append(f'<section id="{ad["id"]}"><h2><span class="num">New (v2 Fig. {ad["id"].split("-")[1]})</span> {E(ad["title"])} <span class="chip" style="background:#9a3412">new in the revision</span></h2><p class="sec">{E(ad["section"])}</p><div class="pair single"><figure class="new">{img("out/" + ad["new"] + ".png", ad["title"])}<p class="cap">{E(" ".join(nc.split()))}</p></figure></div>{notes(ad.get("notes"))}</section>')
+for pr in F.get('proposals', []):
+    cur = pr['replaces']; ccap = C.get(cur, {}).get('caption', ''); pcap = CP[pr['new']]['caption']
+    cards.append(f'<section id="{pr["id"]}"><h2><span class="num">Proposal</span> {E(pr["title"])} <span class="chip" style="background:#b45309">proposal, built here</span></h2><p class="sec">{E(pr["section"])}</p><div class="pair"><figure><figcaption>In the revised paper (v2)</figcaption>{img("out/" + cur + ".png", pr["title"]) if cur else ""}<p class="cap">{E(" ".join(ccap.split()))}</p></figure><figure class="new"><figcaption>Proposal</figcaption>{img("out/" + pr["new"] + ".png", pr["title"])}<p class="cap">{E(" ".join(pcap.split()))}</p></figure></div>{notes(pr.get("notes"))}</section>')
 for u in F.get('unused', []):  # none at present
     cards.append(f'<section id="unused"><h2><span class="num">Not used</span> {E(u["title"])}</h2><div class="pair single"><figure>{img("gallery/old/" + os.path.splitext(u["old"])[0] + ".jpg", u["title"])}</figure></div>{notes(u.get("notes"))}</section>')
 rows = ''.join(f'<tr><td><a href="#fig{g["n"]}">Fig. {g["n"]}</a></td><td>{E(g["title"])}</td><td>{E(g["section"])}</td><td>{chip(g["status"])}</td></tr>' for g in F['figures'])
+rows += ''.join(f'<tr><td><a href="#{p["id"]}">Proposal</a></td><td>{E(p["title"])}</td><td>{E(p["section"])}</td><td><span class="chip" style="background:#b45309">proposal</span></td></tr>' for p in F.get('proposals', []))
 rows += ''.join(f'<tr><td><a href="#{a["id"]}">v2 Fig. {a["id"].split("-")[1]}</a></td><td>{E(a["title"])}</td><td>{E(a["section"])}</td><td><span class="chip" style="background:#9a3412">new</span></td></tr>' for a in F['additions'])
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figures: Two Sides of the FAIR4RS Coin</title>
 <style>

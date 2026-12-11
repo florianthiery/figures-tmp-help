@@ -1,0 +1,1 @@
+Subset of GeoScience-FAIRification-LOD, commit d00afd4: beginning of MIS 5 (age assignments of Railsback et al. 2015 and LR04, boundary depth assignments on five EPICA timescales). CC BY 4.0.

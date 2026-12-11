@@ -1,0 +1,144 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix epica: <http://w3id.org/geo-lod/epica/> .
+@prefix geolod: <http://w3id.org/geo-lod/> .
+@prefix mis: <http://w3id.org/geo-lod/vocab/mis/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix trs: <http://w3id.org/geo-lod/trs/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+epica:mis_boundary_depth_ch4_5_begin a geolod:MISAttributeAssignment ;
+    rdfs:label "Beginning of MIS 5 at 1782.26 m in the CH4 record"@en ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    geolod:inChronology trs:EDC2-gas ;
+    geolod:interpolationMethod geolod:LinearInterpolation ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned epica:depth_position_ch4_5_begin ;
+    crm:P177_assigned_property_of_type geolod:MISBoundaryDepth ;
+    rdfs:comment "Depth obtained by linear interpolation between the two measurements bracketing 132.2 ka BP on the EDC2-gas scale. Valid for this record only."@en ;
+    prov:wasDerivedFrom mis:tp_railsback2015_MIS_5_begin .
+
+epica:mis_boundary_depth_d18o_5_begin a geolod:MISAttributeAssignment ;
+    rdfs:label "Beginning of MIS 5 at 1759.64 m in the d18O record"@en ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    geolod:inChronology trs:AICC2023-gas ;
+    geolod:interpolationMethod geolod:LinearInterpolation ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned epica:depth_position_d18o_5_begin ;
+    crm:P177_assigned_property_of_type geolod:MISBoundaryDepth ;
+    rdfs:comment "Depth obtained by linear interpolation between the two measurements bracketing 132.2 ka BP on the AICC2023-gas scale. Valid for this record only."@en ;
+    prov:wasDerivedFrom mis:tp_railsback2015_MIS_5_begin .
+
+epica:mis_boundary_depth_dd_5_begin a geolod:MISAttributeAssignment ;
+    rdfs:label "Beginning of MIS 5 at 1755.63 m in the dD record"@en ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    geolod:inChronology trs:EDC2-ice ;
+    geolod:interpolationMethod geolod:LinearInterpolation ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned epica:depth_position_dd_5_begin ;
+    crm:P177_assigned_property_of_type geolod:MISBoundaryDepth ;
+    rdfs:comment "Depth obtained by linear interpolation between the two measurements bracketing 132.2 ka BP on the EDC2-ice scale. Valid for this record only."@en ;
+    prov:wasDerivedFrom mis:tp_railsback2015_MIS_5_begin .
+
+epica:mis_boundary_depth_do2n2_5_begin a geolod:MISAttributeAssignment ;
+    rdfs:label "Beginning of MIS 5 at 1733.94 m in the dO2N2 record"@en ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    geolod:inChronology trs:AICC2023-ice ;
+    geolod:interpolationMethod geolod:LinearInterpolation ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned epica:depth_position_do2n2_5_begin ;
+    crm:P177_assigned_property_of_type geolod:MISBoundaryDepth ;
+    rdfs:comment "Depth obtained by linear interpolation between the two measurements bracketing 132.2 ka BP on the AICC2023-ice scale. Valid for this record only."@en ;
+    prov:wasDerivedFrom mis:tp_railsback2015_MIS_5_begin .
+
+epica:mis_boundary_depth_dust_5_begin a geolod:MISAttributeAssignment ;
+    rdfs:label "Beginning of MIS 5 at 1739.87 m in the dust record"@en ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    geolod:inChronology trs:EDC3-ice ;
+    geolod:interpolationMethod geolod:LinearInterpolation ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned epica:depth_position_dust_5_begin ;
+    crm:P177_assigned_property_of_type geolod:MISBoundaryDepth ;
+    rdfs:comment "Depth obtained by linear interpolation between the two measurements bracketing 132.2 ka BP on the EDC3-ice scale. Valid for this record only."@en ;
+    prov:wasDerivedFrom mis:tp_railsback2015_MIS_5_begin .
+
+mis:assign_lr04_boundary_5_6_begin a geolod:MISAttributeAssignment ;
+    dct:source mis:source_lisieckiRaymo2005 ;
+    geolod:assignmentStatus geolod:AlternativeAssignment ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned mis:tp_lr04_boundary_5_6 ;
+    crm:P177_assigned_property_of_type geolod:PeriodBeginning .
+
+mis:assign_railsback2015_MIS_5_begin a geolod:MISAttributeAssignment ;
+    dct:source mis:source_railsback2015 ;
+    geolod:assignmentStatus geolod:LeadingAssignment ;
+    crm:P140_assigned_attribute_to mis:MIS_5 ;
+    crm:P141_assigned mis:tp_railsback2015_MIS_5_begin ;
+    crm:P177_assigned_property_of_type geolod:PeriodBeginning ;
+    rdfs:comment "Derived as the union of the substage intervals; Railsback et al. (2015) list no stage row for this stage."@en ;
+    prov:wasDerivedFrom mis:MIS_5a,
+        mis:MIS_5b,
+        mis:MIS_5c,
+        mis:MIS_5d,
+        mis:MIS_5e .
+
+epica:depth_position_ch4_5_begin a geolod:DepthPosition ;
+    rdfs:label "1782.26 m in the CH4 record (beginning of MIS 5, EDC2-gas)"@en ;
+    geolod:atDepth_m 1782.260 ;
+    crm:P90_has_value 1782.260 ;
+    crm:P91_has_unit unit:M ;
+    prov:wasDerivedFrom epica:dataset_ch4 .
+
+epica:depth_position_d18o_5_begin a geolod:DepthPosition ;
+    rdfs:label "1759.64 m in the d18O record (beginning of MIS 5, AICC2023-gas)"@en ;
+    geolod:atDepth_m 1759.636 ;
+    crm:P90_has_value 1759.636 ;
+    crm:P91_has_unit unit:M ;
+    prov:wasDerivedFrom epica:dataset_d18o .
+
+epica:depth_position_dd_5_begin a geolod:DepthPosition ;
+    rdfs:label "1755.63 m in the dD record (beginning of MIS 5, EDC2-ice)"@en ;
+    geolod:atDepth_m 1755.629 ;
+    crm:P90_has_value 1755.629 ;
+    crm:P91_has_unit unit:M ;
+    prov:wasDerivedFrom epica:dataset_dd .
+
+epica:depth_position_do2n2_5_begin a geolod:DepthPosition ;
+    rdfs:label "1733.94 m in the dO2N2 record (beginning of MIS 5, AICC2023-ice)"@en ;
+    geolod:atDepth_m 1733.942 ;
+    crm:P90_has_value 1733.942 ;
+    crm:P91_has_unit unit:M ;
+    prov:wasDerivedFrom epica:dataset_do2n2 .
+
+epica:depth_position_dust_5_begin a geolod:DepthPosition ;
+    rdfs:label "1739.87 m in the dust record (beginning of MIS 5, EDC3-ice)"@en ;
+    geolod:atDepth_m 1739.866 ;
+    crm:P90_has_value 1739.866 ;
+    crm:P91_has_unit unit:M ;
+    prov:wasDerivedFrom epica:dataset_dust .
+
+mis:tp_lr04_boundary_5_6 a time:TimePosition ;
+    rdfs:label "130.0 ka BP (MIS 5/6 boundary, LR04)"@en ;
+    geolod:ageKaBP 130.0 ;
+    time:hasTRS trs:LR04 ;
+    time:numericPosition 130.0 .
+
+mis:tp_railsback2015_MIS_5_begin a time:TimePosition ;
+    rdfs:label "132.2 ka BP (beginning of MIS 5, Railsback et al. 2015)"@en ;
+    geolod:ageKaBP 132.2 ;
+    time:hasTRS trs:Railsback2015 ;
+    time:numericPosition 132.2 .
+
+mis:MIS_5 a geolod:MarineIsotopeStage,
+        skos:Concept ;
+    skos:prefLabel "MIS 5"@en .
+

@@ -1,7 +1,7 @@
 # geolod: figures of "Two Sides of the FAIR4RS Coin" (deRSE26 / ECEASST)
 
 Comparison gallery of the figures of the paper on the geo-lod pipeline (Thiery & Schenk): submitted version (v1) next to the revised version (v2), with captions and notes.
-Unlike `../geographs`, the figures are not built here: they are made in the geo-lod project and come with the paper repository (`img/paper-*.png`). This folder only collects them for review.
+The paper figures are made in the geo-lod project and come with the paper repository (`img/paper-*.png`); this folder collects them for review. Proposals for new or reworked figures are built here (`figs.py`, same house style as `../geographs`, whose building blocks it imports) and shown in the gallery as *Proposal* next to the figure they would replace.
 
 ## Layout
 
@@ -12,6 +12,7 @@ Unlike `../geographs`, the figures are not built here: they are made in the geo-
 | `gallery/old/` | the submitted figures, downsized to 1600 px wide (JPEG) |
 | `out/` | the new figures as used in the paper (PNG) |
 | `prep_from_paper.py` | fills `gallery/old/`, `out/` and both caption files from the two paper repositories |
+| `figs.py`, `prep_mis.py`, `data/` | proposals built here: `python figs.py mis_model` (MIS modelling figure, data cut from the geo-lod graph by `prep_mis.py`); `captions_proposed.yaml` holds their captions |
 | `build_gallery.py` | builds `docs/derse26_geolod/index.html` (self-contained, fonts and images are copied next to it) and the start page `docs/index.html` via `../build_index.py` |
 
 Gallery: `docs/derse26_geolod/index.html` (GitHub Pages: folder `/docs`).
@@ -38,6 +39,7 @@ If only `figures.yaml` (notes, mapping) changed, `python build_gallery.py` is en
 | Fig. 9 SISAL map | `paper-sisal-map` (Fig. 11) | 365 caves |
 | Fig. 10, Fig. 11 CI maps | `paper-ci-map` (Fig. 12) | two maps merged into one |
 | Fig. 12 CI instance | `paper-ci-eruption` (Fig. 13) | two panels |
+| Proposal | `mis_model` | replaces `paper-mis-depths` (v2 Fig. 4) |
 | (new) | `paper-crm-family` (Fig. 1), `paper-workflow` (Fig. 3), `paper-mis-depths` (Fig. 4), `paper-linked-graph` (Fig. 14) | new in the revision |
 
 ## Sources

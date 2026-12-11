@@ -126,3 +126,14 @@ additions:
   new: paper-linked-graph
   notes:
   - 'v2 Fig. 14. New: a stalagmite as a node linked to the CIDOC CRM family, its cave, Wikidata, DOIs, ORCID and its repository; the link to PeriodO is planned and not yet in the graph'
+proposals:
+- id: p-mis-model
+  title: "How the beginning of a marine isotope stage is modelled (MIS 5)"
+  section: "§4 Modular pipelines, instead of v2 Fig. 4"
+  replaces: paper-mis-depths
+  new: mis_model
+  notes:
+  - 'Replaces the depth table (v2 Fig. 4): the paragraph it supports is about two disagreeing sources, and the figure now shows how the graph keeps both. (A) age: Railsback et al. 2015 lead, LR04 stays as the alternative; (B) the leading age carried into depth, one assignment per timescale'
+  - 'Every value is read from data/mis5_subset.ttl (subset of GeoScience-FAIRification-LOD, commit d00afd4); assertions check that all five depth assignments derive from the leading age and use linear interpolation'
+  - 'The spread over all 19 stages that the old figure showed (2 to 69 m) would move into a short sentence or the supplement; only MIS 5 is shown here'
+  - 'Where it goes in the paper is open (Section 4 or Section 5)'

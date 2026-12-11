@@ -17,6 +17,7 @@ SUB = {'0': '\u2080', '1': '\u2081', '2': '\u2082', '3': '\u2083', '4': '\u2084'
 SUP = {'1': '\u00b9', '8': '\u2078'}
 def plain(t, ver):
     t = re.sub(r'~?\\cite\{[^}]*\}', '', t)
+    t = t.replace('al. .', 'al.').replace('al..', 'al.')
     t = re.sub(r'(?:Section|Listing|Figure)~\\ref\{([^}]*)\}', lambda m: REF[ver][m.group(1)], t)
     t = re.sub(r'\\textsubscript\{([^}]*)\}', lambda m: ''.join(SUB.get(c, c) for c in m.group(1)), t)
     t = re.sub(r'\\textsuperscript\{([^}]*)\}', lambda m: ''.join(SUP.get(c, c) for c in m.group(1)), t)

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1680" viewBox="0 0 1700 1680"><rect width="1700" height="1680" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="40.0" y="44.8" font-family="Fira Sans" font-size="26" font-weight="500" fill="#fff" text-anchor="middle">A</text>
+<text x="76.0" y="46.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">One stage boundary, two readings of its age</text>
+<rect x="640.0" y="96.0" width="420.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="850.0" y="136.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">mis:MIS_5</text>
+<text x="850.0" y="167.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MarineIsotopeStage</text>
+<rect x="30.0" y="300.0" width="470.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="265.0" y="340.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">mis:assign_railsback2015_MIS_5_begin</text>
+<text x="265.0" y="371.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="265.0" y1="300.0" x2="700.0" y2="192.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="291.0" y="224.0" width="383.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="482.5" y="254.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P140_assigned_attribute_to</text>
+<line x1="70.0" y1="492.1" x2="400.0" y2="492.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="118.5" y="470.1" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="235.0" y="500.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="400.0" y="430.0" width="380.0" height="124.1" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="590.0" y="469.5" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">132.2 ka BP</text>
+<text x="590.0" y="500.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a time:TimePosition</text>
+<text x="590.0" y="530.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">hasTRS trs:Railsback2015</text>
+<line x1="70.0" y1="604.1" x2="400.0" y2="604.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="83.5" y="582.1" width="303.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="235.0" y="612.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:assignmentStatus</text>
+<rect x="400.0" y="572.1" width="380.0" height="64.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="590.0" y="612.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">geolod:LeadingAssignment</text>
+<line x1="70.0" y1="686.1" x2="400.0" y2="686.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="165.5" y="664.1" width="139.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="235.0" y="694.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">dct:source</text>
+<rect x="400.0" y="654.1" width="380.0" height="64.0" rx="14" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="590.0" y="694.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">mis:source_railsback2015</text>
+<line x1="70.0" y1="396.0" x2="70.0" y2="686.1" stroke="#000" stroke-width="2.5"/>
+<rect x="880.0" y="300.0" width="470.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1115.0" y="340.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">mis:assign_lr04_boundary_5_6_begin</text>
+<text x="1115.0" y="371.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="1115.0" y1="300.0" x2="1000.0" y2="192.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="866.0" y="224.0" width="383.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1057.5" y="254.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P140_assigned_attribute_to</text>
+<line x1="920.0" y1="492.1" x2="1250.0" y2="492.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="968.5" y="470.1" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1085.0" y="500.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1250.0" y="430.0" width="380.0" height="124.1" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1440.0" y="469.5" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">130.0 ka BP</text>
+<text x="1440.0" y="500.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a time:TimePosition</text>
+<text x="1440.0" y="530.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">hasTRS trs:LR04</text>
+<line x1="920.0" y1="604.1" x2="1250.0" y2="604.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="933.5" y="582.1" width="303.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1085.0" y="612.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:assignmentStatus</text>
+<rect x="1250.0" y="572.1" width="380.0" height="64.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1440.0" y="612.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">geolod:AlternativeAssignment</text>
+<line x1="920.0" y1="686.1" x2="1250.0" y2="686.1" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1015.5" y="664.1" width="139.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1085.0" y="694.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">dct:source</text>
+<rect x="1250.0" y="654.1" width="380.0" height="64.0" rx="14" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1440.0" y="694.3" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">mis:source_lisieckiRaymo2005</text>
+<line x1="920.0" y1="396.0" x2="920.0" y2="686.1" stroke="#000" stroke-width="2.5"/>
+<line x1="20" y1="780" x2="1680" y2="780" stroke="#d4d4d0" stroke-width="2"/>
+<rect x="20" y="812" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="40.0" y="840.8" font-family="Fira Sans" font-size="26" font-weight="500" fill="#fff" text-anchor="middle">B</text>
+<text x="76.0" y="842.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">The leading age, carried into depth on five timescales</text>
+<rect x="20.0" y="1200.0" width="270.0" height="150.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="155.0" y="1252.4" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">mis:tp_railsback2015</text>
+<text x="155.0" y="1283.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">_MIS_5_begin</text>
+<text x="155.0" y="1313.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">132.2 ka BP</text>
+<line x1="320.0" y1="975.0" x2="320.0" y2="1575.0" stroke="#000" stroke-width="2.5"/>
+<line x1="320.0" y1="1275.0" x2="290.0" y2="1275.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1135.0" y1="937.0" x2="1135.0" y2="1613.0" stroke="#000" stroke-width="2.5"/>
+<rect x="600.0" y="927.0" width="510.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="855.0" y="967.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">epica:mis_boundary_depth_ch4_5_begin</text>
+<text x="855.0" y="998.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="600.0" y1="975.0" x2="320.0" y2="975.0" stroke="#000" stroke-width="2.5"/>
+<rect x="329.5" y="953.0" width="261.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="983.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">prov:wasDerivedFrom</text>
+<line x1="1110.0" y1="975.0" x2="1135.0" y2="975.0" stroke="#000" stroke-width="2.5"/>
+<line x1="1135.0" y1="937.0" x2="1420.0" y2="937.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1151.0" y="915.0" width="253.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="945.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:inChronology</text>
+<rect x="1420.0" y="906.0" width="260.0" height="62.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="945.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">trs:EDC2-gas</text>
+<line x1="1135.0" y1="1013.0" x2="1420.0" y2="1013.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1161.0" y="991.0" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1021.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1420.0" y="981.0" width="260.0" height="64.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1005.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">1782.26 m</text>
+<text x="1550.0" y="1036.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:DepthPosition</text>
+<rect x="600.0" y="1077.0" width="510.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="855.0" y="1117.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">epica:mis_boundary_depth_dd_5_begin</text>
+<text x="855.0" y="1148.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="600.0" y1="1125.0" x2="320.0" y2="1125.0" stroke="#000" stroke-width="2.5"/>
+<rect x="329.5" y="1103.0" width="261.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="1133.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">prov:wasDerivedFrom</text>
+<line x1="1110.0" y1="1125.0" x2="1135.0" y2="1125.0" stroke="#000" stroke-width="2.5"/>
+<line x1="1135.0" y1="1087.0" x2="1420.0" y2="1087.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1151.0" y="1065.0" width="253.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1095.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:inChronology</text>
+<rect x="1420.0" y="1056.0" width="260.0" height="62.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1095.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">trs:EDC2-ice</text>
+<line x1="1135.0" y1="1163.0" x2="1420.0" y2="1163.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1161.0" y="1141.0" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1171.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1420.0" y="1131.0" width="260.0" height="64.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1155.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">1755.63 m</text>
+<text x="1550.0" y="1186.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:DepthPosition</text>
+<rect x="600.0" y="1227.0" width="510.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="855.0" y="1267.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">epica:mis_boundary_depth_dust_5_begin</text>
+<text x="855.0" y="1298.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="600.0" y1="1275.0" x2="320.0" y2="1275.0" stroke="#000" stroke-width="2.5"/>
+<rect x="329.5" y="1253.0" width="261.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="1283.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">prov:wasDerivedFrom</text>
+<line x1="1110.0" y1="1275.0" x2="1135.0" y2="1275.0" stroke="#000" stroke-width="2.5"/>
+<line x1="1135.0" y1="1237.0" x2="1420.0" y2="1237.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1151.0" y="1215.0" width="253.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1245.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:inChronology</text>
+<rect x="1420.0" y="1206.0" width="260.0" height="62.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1245.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">trs:EDC3-ice</text>
+<line x1="1135.0" y1="1313.0" x2="1420.0" y2="1313.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1161.0" y="1291.0" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1321.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1420.0" y="1281.0" width="260.0" height="64.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1305.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">1739.87 m</text>
+<text x="1550.0" y="1336.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:DepthPosition</text>
+<rect x="600.0" y="1377.0" width="510.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="855.0" y="1417.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">epica:mis_boundary_depth_do2n2_5_begin</text>
+<text x="855.0" y="1448.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="600.0" y1="1425.0" x2="320.0" y2="1425.0" stroke="#000" stroke-width="2.5"/>
+<rect x="329.5" y="1403.0" width="261.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="1433.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">prov:wasDerivedFrom</text>
+<line x1="1110.0" y1="1425.0" x2="1135.0" y2="1425.0" stroke="#000" stroke-width="2.5"/>
+<line x1="1135.0" y1="1387.0" x2="1420.0" y2="1387.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1151.0" y="1365.0" width="253.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1395.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:inChronology</text>
+<rect x="1420.0" y="1356.0" width="260.0" height="62.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1395.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">trs:AICC2023-ice</text>
+<line x1="1135.0" y1="1463.0" x2="1420.0" y2="1463.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1161.0" y="1441.0" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1471.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1420.0" y="1431.0" width="260.0" height="64.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1455.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">1733.94 m</text>
+<text x="1550.0" y="1486.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:DepthPosition</text>
+<rect x="600.0" y="1527.0" width="510.0" height="96.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="855.0" y="1567.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">epica:mis_boundary_depth_d18o_5_begin</text>
+<text x="855.0" y="1598.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">a geolod:MISAttributeAssignment</text>
+<line x1="600.0" y1="1575.0" x2="320.0" y2="1575.0" stroke="#000" stroke-width="2.5"/>
+<rect x="329.5" y="1553.0" width="261.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="460.0" y="1583.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">prov:wasDerivedFrom</text>
+<line x1="1110.0" y1="1575.0" x2="1135.0" y2="1575.0" stroke="#000" stroke-width="2.5"/>
+<line x1="1135.0" y1="1537.0" x2="1420.0" y2="1537.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1151.0" y="1515.0" width="253.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1545.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:inChronology</text>
+<rect x="1420.0" y="1506.0" width="260.0" height="62.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1545.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">trs:AICC2023-gas</text>
+<line x1="1135.0" y1="1613.0" x2="1420.0" y2="1613.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1161.0" y="1591.0" width="233.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1277.5" y="1621.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">crm:P141_assigned</text>
+<rect x="1420.0" y="1581.0" width="260.0" height="64.0" rx="14" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
+<text x="1550.0" y="1605.8" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">1759.64 m</text>
+<text x="1550.0" y="1636.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geolod:DepthPosition</text></svg>
