@@ -163,22 +163,26 @@ def ne_rings(lon0, lon1, lat0, lat1):
     return out
 
 def site_graph(f, g, site, x_node, top, bus, bx0, bw, name_lines):
-    """RDF detail of one findspot: classes, geometry, certainty, spatial type, literature, links, licence and creators. Everything is read from the graph."""
-    iri = site['iri']; gi = g.value(iri, G.GEO.hasGeometry)
+    """RDF detail of one findspot: classes, geometry, certainty, spatial type, literature, links, licence and creators. Everything is read from the graph. Values of one box are joined by a middle dot."""
+    iri = site['iri']; gi = g.value(iri, G.GEO.hasGeometry); J_ = ' · '
     types = sorted(sh(t) for t in g.objects(iri, RDF.type) if str(t).startswith('http://w3id.org/geo-lod/CI'))
     lits = sorted(str(x) for x in g.objects(iri, G.GL.hasLiteratureReference)); links = sorted(extshort(x) for x in g.objects(iri, SKOS.closeMatch))
     level = G.short(g.value(iri, G.GL.hasCertaintyLevel)); desc = str(g.value(iri, G.GL.hasCertaintyDescription)); spatial = G.short(g.value(iri, G.GL.hasSpatialType))
     lic = str(g.value(iri, DCT.license)); creators = sorted(str(x).rsplit('/', 1)[1] for x in g.objects(iri, DCT.creator))
     gt = [sh(t) for t in g.objects(gi, RDF.type)]; assert 'crmgeo:SP6_Declarative_Place' in gt and lits and links and creators and lic.endswith('/by/4.0/'), (gt, lic)
-    L = lambda n: n * 30.7 + 26
-    rows = [('rdf:type', 'box', types, CLS, '#fff'), ('geo:hasGeometry', 'geom', None, None, None), ('geolod:hasCertaintyLevel', 'box', [level], TERM, '#fff'),
-            ('geolod:hasCertaintyDescription', 'box', G.wrap(desc, bw - 40), '#fff', INK), ('geolod:hasSpatialType', 'box', [spatial], TERM, '#fff'),
-            ('geolod:hasLiteratureReference', 'box', ['; '.join(lits)], '#fff', INK), ('skos:closeMatch', 'ext', [' · '.join(links)], '#fff', INK),
-            ('dct:license', 'ext', ['CC BY 4.0'], '#fff', INK), ('dct:creator', 'ext', ['orcid:' + c for c in creators], '#fff', INK)]
-    hs = [184 if r[1] == 'geom' else max(64, L(len(r[2]))) for r in rows]
+    rows = [('rdf:type', 'box', [J_.join(types)] if textw(J_.join(types)) < bw - 24 else types, CLS, '#fff'), ('geo:hasGeometry', 'geom', None, None, None), ('geolod:hasCertaintyLevel', 'box', [level], TERM, '#fff'),
+            ('geolod:hasCertaintyDescription', 'box', G.wrap(desc, bw - 40) if textw(desc) > bw - 24 else [desc], '#fff', INK), ('geolod:hasSpatialType', 'box', [spatial], TERM, '#fff'),
+            ('geolod:hasLiteratureReference', 'box', [J_.join(lits)], '#fff', INK), ('skos:closeMatch', 'ext', [J_.join(links)], '#fff', INK),
+            ('dct:license', 'ext', ['CC BY 4.0'], '#fff', INK), ('dct:creator', 'ext', ['orcid:' + c for c in creators] if bw < 640 else [J_.join('orcid:' + c for c in creators)], '#fff', INK)]
+    for r in rows:
+        if r[2]: assert all(textw(t) < bw - 24 for t in r[2]), (r[2], bw)
+    gl = [sh(gi) + J_ + 'a crmgeo:SP6_Declarative_Place']
+    if textw(gl[0]) > bw - 24: gl = [sh(gi), 'a crmgeo:SP6_Declarative_Place']
+    gh = max(64, len(gl) * 30.7 + 26)
+    hs = [gh + 56 + 64 if r[1] == 'geom' else max(64, len(r[2]) * 30.7 + 26) for r in rows]
     gap = 16; ys = []; y = top
     for h_ in hs: ys.append(y); y += h_ + gap
-    cs = [a + (32 if r[1] == 'geom' else h_ / 2) for a, h_, r in zip(ys, hs, rows)]; mid = (cs[0] + cs[-1]) / 2
+    cs = [a + (gh / 2 if r[1] == 'geom' else h_ / 2) for a, h_, r in zip(ys, hs, rows)]; mid = (cs[0] + cs[-1]) / 2
     nw = bus - 40 - x_node; nb = (x_node, mid - 55, nw, 110)
     f.box(*nb, INST, name_lines)
     f.o.append(f'<line x1="{x_node + nw}" y1="{mid:.1f}" x2="{bus}" y2="{mid:.1f}" stroke="#000" stroke-width="2.5"/><line x1="{bus}" y1="{cs[0]:.1f}" x2="{bus}" y2="{cs[-1]:.1f}" stroke="#000" stroke-width="2.5"/>')
@@ -186,9 +190,34 @@ def site_graph(f, g, site, x_node, top, bus, bx0, bw, name_lines):
         f.arrow(bus, c, bx0, c); f.chip((bus + bx0) / 2, c, lab)
         if kind in ('box', 'ext'): f.box(bx0, a, bw, h_, fill, val, tc=tc, dash=(kind == 'ext'))
         else:
-            f.box(bx0, a, bw, 64, INST, [sh(gi), 'a crmgeo:SP6_Declarative_Place']); f.arrow(bx0 + bw / 2, a + 64, bx0 + bw / 2, a + 120); f.chip(bx0 + bw / 2, a + 92, 'geo:asWKT')
-            f.box(bx0, a + 120, bw, 64, '#1f1f1d', [re.search(r'POINT\s*\([^)]*\)', site['wkt']).group(0)], tc='#fff')
-    return ys[-1] + hs[-1], nb
+            f.box(bx0, a, bw, gh, INST, gl); f.arrow(bx0 + bw / 2, a + gh, bx0 + bw / 2, a + gh + 56); f.chip(bx0 + bw / 2, a + gh + 28, 'geo:asWKT')
+            f.box(bx0, a + gh + 56, bw, 64, '#1f1f1d', [re.search(r'POINT\s*\([^)]*\)', site['wkt']).group(0)], tc='#fff')
+    return ys[-1] + hs[-1], nb, (bx0, ys[0], bw, hs[0])
+
+def icon(f, k, x, y):
+    if k == 'erupt': f.o.append(f'<polygon points="{x:.1f},{y - 15:.1f} {x + 15:.1f},{y + 12:.1f} {x - 15:.1f},{y + 12:.1f}" fill="{TERM}" stroke="#000" stroke-width="2"/>')
+    elif k == 'fs': dot(f, x, y, 8)
+    elif k == 'arch': dot(f, x, y, 11, CLS)
+    elif k == 'vol': tri(f, x, y, 11)
+    elif k == 'ring': f.o.append(f'<circle cx="{x:.1f}" cy="{y}" r="16" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="7 5"/>')
+    elif k == 'town': f.o.append(f'<rect x="{x - 5:.1f}" y="{y - 5}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
+    elif k == 'lake': maar_wet(f, x, y, 12)
+    elif k == 'dry': maar_dry(f, x, y, 12)
+    elif k == 'E': mark(f, x, y, 'E', '#166534', 18)
+    elif k == 'green': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="#7fc400"/>')
+    elif k == 'dash': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>')
+    elif k.startswith('g:'): f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="{GEO_COL[k[2:]][0]}" stroke="#000" stroke-width="1.2"/>')
+def legend_row(f, x0, y0, head, items, maxx, step=50):
+    """Flowing legend: bold heading, then icon + text; wraps at maxx. Returns the y below the last row."""
+    x = x0; y = y0
+    if head: f.text(x, y + 8, head, MIN_TYPE, 700, INK, 'start'); x += textw(head, MIN_TYPE, 700) + 36
+    for k, t in items:
+        need = 34 + textw(t) + 26
+        if x + need > maxx: x = x0 + (0 if not head else 0); y += step
+        icon(f, k, x + 20, y); f.text(x + 46, y + 8, t, MIN_TYPE, 400, INK, 'start'); x += need
+    return y + step
+
+def area_label(f, x, y, t, fill, anchor='middle'): f.o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Fira Sans" font-size="30" font-style="italic" letter-spacing="6" fill="{fill}" text-anchor="{anchor}">{G.esc(t)}</text>')
 
 def _ci_common():
     g, S = G.load_ci(); by = {s['id']: s for s in S}
@@ -201,16 +230,18 @@ def ci_campania():
     g, S, by, A = _ci_common(); SRC = (14.14, 40.83); cc = A[0]
     f = Fig('ci_campania', 2000)
     def title(x, y, letter, text): badge(f, x, y, letter, 40); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
-    mxA, myA, mwA = 150, 90, 1400; lonA, latA = (13.60, 15.40), (40.33, 41.15)
     title(20, 16, 'A', 'Source region and nearest archaeological site')
+    yl = legend_row(f, 40, 96, None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', 'tephra findspot'), ('arch', 'archaeological site'), ('vol', 'volcano (OSM)'), ('ring', 'distance from the eruption point')], 1680, 52)
+    mxA, myA, mwA = 150, yl + 24, 1400; lonA, latA = (13.60, 15.40), (40.33, 41.15)
     X, Y, mh, ky = mapview(f, mxA, myA, mwA, *lonA, *latA, 'mapA', SEA); D = J('osm_campania.json')
     for ring in D['land']: f.o.append(f'<path d="{P(X, Y, ring)}Z" fill="{LAND}" stroke="{COAST}" stroke-width="1.6"/>')
     for l in D['rivers']: f.o.append(f'<path d="{P(X, Y, l)}" fill="none" stroke="{RIVER}" stroke-width="1.8" stroke-linejoin="round"/>')
     graticule(f, X, Y, mxA, myA, mwA, mh, *lonA, *latA, 0.5, 0.5)
+    area_label(f, X(13.93), Y(40.46), 'Tyrrhenian Sea', '#6b8fa8'); area_label(f, X(15.08), Y(41.02), 'Italy', '#9a968a')
     sx, sy = X(SRC[0]), Y(SRC[1]); pk = ky / 110.57
     for r_km in (25, 50, 75, 100):
         f.o.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_km * pk:.1f}" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="9 7"/>')
-        for ang in (200, 165, 130, 235, 100):                      # first angle at which the label lies inside the map
+        for ang in (200, 165, 130, 235, 100):
             lx, ly = sx + r_km * pk * math.sin(math.radians(ang)), sy - r_km * pk * math.cos(math.radians(ang))
             if mxA + 50 < lx < mxA + mwA - 50 and myA + 30 < ly < myA + mh - 30: halo(f, lx, ly + 8, f'{r_km} km', 'middle', '#3f3e3a', w=700, bg='#fff'); break
         else: raise SystemExit(f'ring label {r_km} has no place')
@@ -218,33 +249,32 @@ def ci_campania():
     for v in vol: tri(f, X(v['x']), Y(v['y']), 10)
     for c in D['places']:
         if c['t'] == 'city' and lonA[0] < c['x'] < lonA[1] and latA[0] < c['y'] < latA[1]:
-            f.o.append(f'<rect x="{X(c["x"]) - 5:.1f}" y="{Y(c["y"]) - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>'); plabel(f, X(c['x']), Y(c['y']), c['n'], mxA + mwA)
+            icon(f, 'town', X(c['x']), Y(c['y'])); plabel(f, X(c['x']), Y(c['y']), c['n'], mxA + mwA)
     cam = [s_ for s_ in S if lonA[0] < s_['lon'] < lonA[1] and latA[0] < s_['lat'] < latA[1] and not s_['arch']]
     for s_ in cam: dot(f, X(s_['lon']), Y(s_['lat']), 7)
-    star(f, sx, sy, 26)
+    icon(f, 'erupt', sx, sy)
     cx_, cy_ = X(cc['lon']), Y(cc['lat']); dot(f, cx_, cy_, 11, CLS)
     d_km = km(SRC, (cc['lon'], cc['lat'])); assert 90 < d_km < 105
-    callout(f, sx, sy, mxA + 230, sy - 150, 'Phlegraean Fields, source', True)
-    bx_, by_ = mxA + 330, myA + mh - 110; far = min(cam, key=lambda s_: math.hypot(X(s_['lon']) - bx_, Y(s_['lat']) - by_))     # findspot nearest to the callout
-    callout(f, X(far['lon']), Y(far['lat']), bx_, by_, f'{len(cam)} tephra findspots (white)', False)
-    callout(f, cx_, cy_, cx_ - 330, cy_ - 120, f'Castelcivita Cave, {d_km:.0f} km', True)
+    callout(f, cx_, cy_, X(14.62), Y(40.60), f'Castelcivita Cave, {d_km:.0f} km', True)
     v = [v for v in D['volcanoes'] if v['n'] == 'Vesuvio'][0]; halo(f, X(v['x']) + 16, Y(v['y']) + 8, 'Vesuvio', 'start', INK)
     endmap(f, mxA, myA, mwA, mh); ticks(f, X, Y, mxA, myA, mwA, mh, *lonA, *latA, 0.5, 0.5)
     credit(f, mxA + mwA - 6, myA + mh - 10, 'Map data: OpenStreetMap contributors', 'end')
     y2 = myA + mh + 80
     title(20, y2, 'B', 'Castelcivita Cave in the graph')
-    bot, nb = site_graph(f, g, cc, 20, y2 + 100, 285, 700, 560, [G.short(cc['iri']), 'Castelcivita Cave'])
+    bot, nb, tb = site_graph(f, g, cc, 20, y2 + 100, 285, 700, 840, [G.short(cc['iri']), 'Castelcivita Cave'])
     elbow(f, [(cx_, cy_ + 12), (cx_, y2 + 66), (nb[0] + nb[2] / 2, y2 + 66), (nb[0] + nb[2] / 2, nb[1])])
     # ---- C: the class chain behind the type
     yc = bot + 56; title(20, yc, 'C', 'Class chain of the type: the site reaches the CIDOC CRM family twice')
     ch = Graph(); ch.parse(os.path.join(HERE, 'data/ci_class_chain.ttl'), format='turtle')
     GLn = lambda n: U(G.GL, n); CRMA = URIRef('http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit'); E27 = URIRef('http://www.cidoc-crm.org/cidoc-crm/E27_Site')
     assert (GLn('CIArchaeologicalSite'), RDFS.subClassOf, GLn('CIFindspot')) in ch and (GLn('CIArchaeologicalSite'), RDFS.subClassOf, CRMA) in ch and (GLn('CIFindspot'), RDFS.subClassOf, E27) in ch
-    yb = yc + 90; bw_, bh_ = 380, 64; xs = [20, 640, 1300]
+    yb = yc + 100; bw_, bh_ = 380, 64; xs = [20, 640, 1300]
     f.box(xs[0], yb, bw_, bh_, CLS, ['geolod:CIArchaeologicalSite'], tc='#fff'); f.box(xs[1], yb, bw_, bh_, CLS, ['geolod:CIFindspot'], tc='#fff'); f.box(xs[2], yb, bw_, bh_, CLS, ['crm:E27_Site'], tc='#fff')
     f.arrow(xs[0] + bw_, yb + 32, xs[1], yb + 32); f.chip((xs[0] + bw_ + xs[1]) / 2, yb + 32, 'rdfs:subClassOf'); f.arrow(xs[1] + bw_, yb + 32, xs[2], yb + 32); f.chip((xs[1] + bw_ + xs[2]) / 2, yb + 32, 'rdfs:subClassOf')
     ya = yb + 130; f.box(xs[1], ya, 620, bh_, CLS, ['crmarchaeo:A2_Stratigraphic_Volume_Unit'], tc='#fff')
     elbow(f, [(xs[0] + bw_ / 2, yb + bh_), (xs[0] + bw_ / 2, ya + 32), (xs[1], ya + 32)]); f.chip(xs[0] + bw_ / 2 + 200, ya + 32, 'rdfs:subClassOf')
+    # the type box of the node leads to the class chain: the circle is closed
+    rx = tb[0] + tb[2]; elbow(f, [(rx, tb[1] + tb[3] / 2), (rx + 90, tb[1] + tb[3] / 2), (rx + 90, yb - 28), (xs[0] + bw_ / 2, yb - 28), (xs[0] + bw_ / 2, yb)])
     f.h = int(ya + bh_ + 40); f.done(); print('ci_campania: findspots', len(cam), 'dist', round(d_km, 1), 'h', f.h)
 
 CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60), dash=(69.50, 69.60)),      # CI interval from Schenk et al. (2024); dashed interval read from their Fig. 3
@@ -282,119 +312,80 @@ def spread(items, lo, hi, gapw):
             w_ = items[i][1]; out[i] = min(out[i], nxt - w_ / 2); nxt = out[i] - w_ / 2 - gapw
     return out
 
+def closeup(f, g, site_pts, mx, my, mw, lon, lat, data, cid, label, extra=()):
+    """OSM close-up (land use, roads, water) with callouts for the cores and a few villages; returns (X, Y, height)."""
+    X, Y, mh, ky = mapview(f, mx, my, mw, *lon, *lat, cid, '#f3f0e7')
+    fillc = {'forest': FOREST, 'wood': FOREST, 'scrub': '#e8e6d0', 'residential': '#e4e2dc', 'cemetery': '#e4e2dc', 'farmyard': '#e4e2dc', 'water': SEA, 'reservoir': SEA}
+    for k in ['forest', 'wood', 'scrub', 'residential', 'cemetery', 'farmyard', 'water', 'reservoir']:
+        for a_ in data['area']:
+            if a_['k'] == k: f.o.append(f'<path d="{P(X, Y, a_["r"])}Z" fill="{fillc[k]}" stroke="none"/>')
+    for p_ in data['paths']:
+        if p_['k'] in ('tertiary', 'secondary', 'residential', 'unclassified', 'service'): f.o.append(f'<path d="{P(X, Y, p_["l"])}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="{P(X, Y, p_["l"])}" fill="none" stroke="{COAST}" stroke-width="1.6" stroke-linecap="round"/>')
+        elif p_['k'] in ('track', 'path', 'footway'): f.o.append(f'<path d="{P(X, Y, p_["l"])}" fill="none" stroke="#a9a69a" stroke-width="1.4" stroke-dasharray="6 4"/>')
+    for p_ in data['places']:
+        if p_['t'] == 'village' and lon[0] < p_['x'] < lon[1] and lat[0] < p_['y'] < lat[1]:
+            icon(f, 'town', X(p_['x']), Y(p_['y'])); plabel(f, X(p_['x']), Y(p_['y']), p_['n'], mx + mw)
+    bar = 500 / (111320 * math.cos(math.radians(sum(lat) / 2))) * (mw / (lon[1] - lon[0]))
+    f.o.append(f'<line x1="{mx + 24}" y1="{my + mh - 40:.1f}" x2="{mx + 24 + bar:.1f}" y2="{my + mh - 40:.1f}" stroke="#000" stroke-width="5"/>'); halo(f, mx + 24 + bar + 12, my + mh - 31, '500 m', 'start', INK, bg='#f3f0e7')
+    halo(f, mx + 14, my + 34, label, 'start', INK, w=500, bg='#f3f0e7')
+    return X, Y, mh
+
 def ci_eifel():
     g, S, by, A = _ci_common(); au3, au4, de3 = by[201], by[202], by[203]
     assert [x['label'] for x in (au3, au4, de3)] == ['Auel Maar AU3', 'Auel Maar AU4', 'Dehner Maar DE3']
     f = Fig('ci_eifel', 3000)
     def title(x, y, letter, text): badge(f, x, y, letter, 40); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
-    # ---- A: the whole Eifel on the classified GÜK250
-    mxA, myA, mwA = 95, 90, 660; lonA, latA = (6.10, 7.62), (49.80, 50.62)
-    title(20, 16, 'A', 'Eifel: geology (BGR GÜK250)')
-    X, Y, mhA, kyA = mapview(f, mxA, myA, mwA, *lonA, *latA, 'mapA', '#f3f0e7'); Gall = J('eifel_geology.json')
+    title(20, 16, 'A', 'West Eifel Volcanic Field: geology, maars, volcanoes and the cores')
+    f.o.append('<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#555" stroke-width="3"/></pattern></defs>')
+    yl = legend_row(f, 40, 96, 'Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Sedimentary bedrock'), ('g:sed', 'Unconsolidated sediment')], 1690, 50)
+    yl = legend_row(f, 40, yl + 6, 'Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('town', 'town'), ('E', 'Eifel core'), ('green', 'green clinopyroxenes'), ('dash', 'distorted grains')], 1690, 50)
+    mxB, myB, mwB = 95, yl + 96, 900; lonB, latB = (6.20, 7.35), (49.95, 50.50)
+    X, Y, mhB, kyB = mapview(f, mxB, myB, mwB, *lonB, *latB, 'mapB', '#f3f0e7'); Gall = J('eifel_geology.json'); Gm = J('wevf_geology.json')
     for key in ('sed', 'bed', 'preq', 'eff', 'pyro'):
         for poly in Gall[key]: f.o.append(f'<path d="{" ".join(P(X, Y, r) + "Z" for r in poly)}" fill="{GEO_COL[key][0]}" fill-rule="evenodd" stroke="none"/>')
-    graticule(f, X, Y, mxA, myA, mwA, mhA, *lonA, *latA, 0.5, 0.5)
-    for n_, lo, la in (('Trier', 6.6371, 49.7499), ('Koblenz', 7.5890, 50.3569)):
-        f.o.append(f'<rect x="{X(lo) - 5:.1f}" y="{Y(la) - 5:.1f}" width="10" height="10" fill="#000" stroke="#fff" stroke-width="1.5"/>'); plabel(f, X(lo), Y(la), n_, mxA + mwA)
-    lonB, latB = (6.35, 7.20), (50.05, 50.42)
-    f.o.append(f'<rect x="{X(lonB[0]):.1f}" y="{Y(latB[1]):.1f}" width="{X(lonB[1]) - X(lonB[0]):.1f}" height="{Y(latB[0]) - Y(latB[1]):.1f}" fill="none" stroke="#000" stroke-width="4"/>')
-    endmap(f, mxA, myA, mwA, mhA); ticks(f, X, Y, mxA, myA, mwA, mhA, *lonA, *latA, 0.5, 0.5)
-    badge(f, X(lonB[1]) - 38, Y(latB[1]) - 54, 'B', 34)
-    # ---- B: West Eifel Volcanic Field with the cores
-    myB = myA + mhA + 130; title(20, myB - 74, 'B', 'West Eifel Volcanic Field: maars, volcanoes and the cores')
-    mxB, mwB = 95, 900
-    X, Y, mhB, kyB = mapview(f, mxB, myB, mwB, *lonB, *latB, 'mapB', '#f3f0e7'); Gm = J('wevf_geology.json')
-    for key, col in (('eff', GEO_COL['eff'][0]), ('pyro', GEO_COL['pyro'][0])):
-        for poly in Gm[key]: f.o.append(f'<path d="{" ".join(P(X, Y, r) + "Z" for r in poly)}" fill="{col}" fill-opacity="{1 if key == "eff" else 0.75}" fill-rule="evenodd" stroke="none"/>')
+    for key in ('eff', 'pyro'):                                                      # detailed Quaternary units of the volcanic field on top of the coarse background
+        for poly in Gm[key]: f.o.append(f'<path d="{" ".join(P(X, Y, r) + "Z" for r in poly)}" fill="{GEO_COL[key][0]}" fill-rule="evenodd" stroke="none"/>')
     E_ = J('osm_eifel.json')
     for l in E_['rivers']: f.o.append(f'<path d="{P(X, Y, l)}" fill="none" stroke="{RIVER}" stroke-width="1.8" stroke-linejoin="round"/>')
-    wet = []
+    graticule(f, X, Y, mxB, myB, mwB, mhB, *lonB, *latB, 0.5, 0.1)
     for w_ in E_['water']:
         if re.search(r'Maar$|Windsborn', w_['n']):
-            for r_ in w_['r']: f.o.append(f'<path d="{P(X, Y, r_)}Z" fill="{SEA}" stroke="#4f7fa3" stroke-width="2"/>')
-            xs_ = [p[0] for r_ in w_['r'] for p in r_]; ys_ = [p[1] for r_ in w_['r'] for p in r_]
-            wet.append((w_['n'], sum(xs_) / len(xs_), sum(ys_) / len(ys_)))
-    dry = [d for d in E_['dry'] if lonB[0] < d['x'] < lonB[1] and latB[0] < d['y'] < latB[1]]
-    for d in dry:
-        for r_ in d['r']: f.o.append(f'<path d="{P(X, Y, r_)}Z" fill="#f3f0e7" fill-opacity="0.8" stroke="#7a4a1c" stroke-width="3" stroke-dasharray="5 4"/>')
-        if not d['r']: maar_dry(f, X(d['x']), Y(d['y']), 11)
-    graticule(f, X, Y, mxB, myB, mwB, mhB, *lonB, *latB, 0.5, 0.1)
-    for c in E_['places']:
-        if lonB[0] < c['x'] < lonB[1] and latB[0] < c['y'] < latB[1] and c['n'] in ('Daun', 'Gerolstein', 'Ulmen'):
-            f.o.append(f'<rect x="{X(c["x"]) - 5:.1f}" y="{Y(c["y"]) - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>'); plabel(f, X(c['x']), Y(c['y']), c['n'], mxB + mwB)
+            xs_ = [p[0] for r_ in w_['r'] for p in r_]; ys_ = [p[1] for r_ in w_['r'] for p in r_]; maar_wet(f, X(sum(xs_) / len(xs_)), Y(sum(ys_) / len(ys_)), 10)
+    for d in E_['dry']:
+        if lonB[0] < d['x'] < lonB[1] and latB[0] < d['y'] < latB[1]: maar_dry(f, X(d['x']), Y(d['y']), 10)
     for v in E_['volcanoes']:
-        if v['t'] != 'volcanic field' and 'Maar' not in v['n'] and lonB[0] < v['x'] < lonB[1] and latB[0] < v['y'] < latB[1]: tri(f, X(v['x']), Y(v['y']), 9)
-    # callouts: lakes at the bottom, dry maars at the top
-    lab = lambda n: n.replace('Windsborn-Krater-See', 'Windsborn Crater Lake')
-    bottom = [(lab(n), X(x_), Y(y_)) for n, x_, y_ in wet if 'Schalkenmehrener' in n or 'Weinfelder' in n or 'Meerfelder' in n or 'Ulmener' in n or 'Gemündener' in n or 'Immerather' in n]
-    def rows(items, y_of):
-        its = sorted(items, key=lambda t: t[1])
-        for r_ in (0, 1):
-            sub = its[r_::2]; xs_ = spread([(px, textw(n) + 26) for n, px, py in sub], mxB + 6, mxB + mwB - 6, 10)
-            for (n, px, py), bx in zip(sub, xs_): callout(f, px, py, bx, y_of(r_), n)
-    rows(bottom, lambda r_: myB + mhB - 36 - 56 * r_)
-    topl = [(d['n'], X(d['x']), Y(d['y'])) for d in dry if d['n'] in ('Dürres Maar', 'Hitsche Maar', 'Wollmerather Maar', 'Ellscheider Maar', 'Booser Maar', 'Duppacher Maar')]
+        if v['t'] != 'volcanic field' and 'Maar' not in v['n'] and lonB[0] < v['x'] < lonB[1] and latB[0] < v['y'] < latB[1]: tri(f, X(v['x']), Y(v['y']), 8)
+    for c in E_['places']:
+        if lonB[0] < c['x'] < lonB[1] and latB[0] < c['y'] < latB[1]: icon(f, 'town', X(c['x']), Y(c['y'])); plabel(f, X(c['x']), Y(c['y']), c['n'], mxB + mwB)
     ax_, ay_ = X(au3['lon']), Y(au3['lat']); dx_, dy_ = X(de3['lon']), Y(de3['lat'])
-    topl += [('Auel Maar', ax_, ay_), ('Dehner Maar', dx_, dy_)]
-    rows(topl, lambda r_: myB + 34 + 56 * r_)
-    for px, py, lbl, dxo, dyo in ((ax_, ay_, 'E1', -46, 70), (ax_, ay_, 'E2', 46, 70), (dx_, dy_, 'E3', 0, 70)):
+    for px, py, lbl, dxo, dyo in ((ax_, ay_, 'E1', -44, -70), (ax_, ay_, 'E2', 44, -70), (dx_, dy_, 'E3', -10, -70)):
         f.o.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px + dxo:.1f}" y2="{py + dyo:.1f}" stroke="#000" stroke-width="2"/>'); mark(f, px + dxo, py + dyo, lbl, '#166534')
     f.o.append(f'<circle cx="{ax_:.1f}" cy="{ay_:.1f}" r="4.5" fill="#000"/><circle cx="{dx_:.1f}" cy="{dy_:.1f}" r="4.5" fill="#000"/>')
     endmap(f, mxB, myB, mwB, mhB); ticks(f, X, Y, mxB, myB, mwB, mhB, *lonB, *latB, 0.5, 0.1)
-    credit(f, mxB + mwB - 6, myB + mhB - 6, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, modified', 'end')
-    # ---- C: cores, bottom aligned with map B; legend above
-    xr = 860; xc = 1030; title(xc - 20, myB - 74, 'C', 'Cores E1–E3: CI tephra')
+    credit(f, mxB + mwB - 6, myB + mhB - 8, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, modified', 'end')
+    xc = 1030; title(xc - 20, myB - 74, 'B', 'Cores E1–E3: CI tephra')
     cores_panel(f, xc, myB, myB + mhB, 660)
-    ly = myA + 10; f.text(xr, ly + 24, 'Geology (BGR GÜK250)', MIN_TYPE, 700, INK, 'start')
-    for i, k in enumerate(('pyro', 'eff', 'preq', 'bed', 'sed')):
-        yy = ly + 70 + i * 50; f.o.append(f'<rect x="{xr}" y="{yy - 16}" width="44" height="32" fill="{GEO_COL[k][0]}" stroke="#000" stroke-width="1.2"/>'); f.text(xr + 62, yy + 8, GEO_COL[k][1], MIN_TYPE, 400, INK, 'start')
-    x2 = xr + 430; f.text(x2, ly + 24, 'Symbols (map B)', MIN_TYPE, 700, INK, 'start')
-    items = [('lake', 'maar lake (filled with water)'), ('dry', 'dry maar'), ('tri', 'volcano as mapped in OSM'), ('E', 'Eifel core')]
-    for i, (k, t) in enumerate(items):
-        yy = ly + 70 + i * 50
-        if k == 'lake': maar_wet(f, x2 + 22, yy, 13)
-        elif k == 'dry': maar_dry(f, x2 + 22, yy, 13)
-        elif k == 'tri': tri(f, x2 + 22, yy, 11)
-        else: mark(f, x2 + 22, yy, 'E', '#166534', 19)
-        f.text(x2 + 62, yy + 8, t, MIN_TYPE, 400, INK, 'start')
-    yy = ly + 70 + 4 * 50; f.o.append(f'<rect x="{x2 + 8}" y="{yy - 16}" width="26" height="32" fill="#7fc400"/>'); f.text(x2 + 62, yy + 8, 'green clinopyroxenes (C)', MIN_TYPE, 400, INK, 'start')
-    yy += 50; f.o.append(f'<rect x="{x2 + 8}" y="{yy - 16}" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>'); f.text(x2 + 62, yy + 8, 'distorted grains (C)', MIN_TYPE, 400, INK, 'start')
-    # ---- D close-up and E graph
+    # ---- C: close-ups, D: AU3 in the graph
     y3 = myB + mhB + 110; f.o.append(f'<line x1="20" y1="{y3 - 40}" x2="{G.W - 20}" y2="{y3 - 40}" stroke="#d4d4d0" stroke-width="2"/>')
-    title(20, y3, 'D', 'Auel Maar, E1 and E2 only 45 m apart')
-    mxC, myC, mwC = 20, y3 + 64, 560; lonC, latC = (6.565, 6.625), (50.2545, 50.3105)
-    X, Y, mhC, ky = mapview(f, mxC, myC, mwC, *lonC, *latC, 'mapC', '#f3f0e7')
-    Au = J('osm_auel.json'); fillc = {'forest': FOREST, 'wood': FOREST, 'scrub': '#e8e6d0', 'residential': '#e4e2dc', 'cemetery': '#e4e2dc', 'farmyard': '#e4e2dc', 'water': SEA, 'reservoir': SEA}
-    for k in ['forest', 'wood', 'scrub', 'residential', 'cemetery', 'farmyard', 'water', 'reservoir']:
-        for a_ in Au['area']:
-            if a_['k'] == k: f.o.append(f'<path d="{P(X, Y, a_["r"])}Z" fill="{fillc[k]}" stroke="none"/>')
-    for p_ in Au['paths']:
-        if p_['k'] in ('tertiary', 'secondary', 'residential', 'unclassified', 'service'): f.o.append(f'<path d="{P(X, Y, p_["l"])}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="{P(X, Y, p_["l"])}" fill="none" stroke="{COAST}" stroke-width="1.6" stroke-linecap="round"/>')
-        elif p_['k'] in ('track', 'path', 'footway'): f.o.append(f'<path d="{P(X, Y, p_["l"])}" fill="none" stroke="#a9a69a" stroke-width="1.4" stroke-dasharray="6 4"/>')
-    px3, py3, px4, py4 = X(au3['lon']), Y(au3['lat']), X(au4['lon']), Y(au4['lat'])
+    title(20, y3, 'C', 'Close-ups: Auel and Dehner Maar')
+    mxC, mwC = 20, 560; myC1 = y3 + 64
+    X1, Y1, h1 = closeup(f, g, None, mxC, myC1, mwC, (6.5735, 6.6135), (50.2715, 50.2935), J('osm_auel.json'), 'mapC1', 'Auel Maar')
+    px3, py3, px4, py4 = X1(au3['lon']), Y1(au3['lat']), X1(au4['lon']), Y1(au4['lat'])
     maar_dry(f, (px3 + px4) / 2 - 2, (py3 + py4) / 2, 22)
-    idx_cb = len(f.o); pl = []
-    for p_ in Au['places']:
-        if lonC[0] < p_['x'] < lonC[1] and latC[0] < p_['y'] < latC[1] and (p_['t'] in ('village', 'hamlet') or (p_['t'] == 'volcano' and 'Aueler' not in p_['n'])):
-            pl.append((p_['n'].replace('Vulkan ', ''), X(p_['x']), Y(p_['y']), p_['t'] == 'volcano'))
-    for n_, x_, y_, isv in pl:
-        if isv: tri(f, x_, y_, 9)
-    cxm, cym = mxC + mwC / 2, myC + mhC / 2
-    for n_, x_, y_, isv in sorted(pl, key=lambda t: t[2]):
-        w_ = textw(n_) + 26; dx_, dy_ = x_ - cxm, y_ - cym; nrm = math.hypot(dx_, dy_) or 1
-        bx_ = min(max(x_ + dx_ / nrm * 95, mxC + w_ / 2 + 8), mxC + mwC - w_ / 2 - 8); by_ = min(max(y_ + dy_ / nrm * 70, myC + 28), myC + mhC - 70)
-        if not isv: f.o.append(f'<rect x="{x_ - 5:.1f}" y="{y_ - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
-        callout(f, x_, y_, bx_, by_, n_)
     for px, py, lbl, dxo, dyo in ((px3, py3, 'E1', 70, -70), (px4, py4, 'E2', 70, 70)):
         f.o.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px + dxo:.1f}" y2="{py + dyo:.1f}" stroke="#000" stroke-width="2"/>'); mark(f, px + dxo, py + dyo, lbl, '#166534')
     f.o.append(f'<circle cx="{px3:.1f}" cy="{py3:.1f}" r="4.5" fill="#000"/><circle cx="{px4:.1f}" cy="{py4:.1f}" r="4.5" fill="#000"/>')
-    bar = 500 / (111320 * math.cos(math.radians(50.28))) * (mwC / (lonC[1] - lonC[0]))
-    f.o.append(f'<line x1="{mxC + 24}" y1="{myC + mhC - 40:.1f}" x2="{mxC + 24 + bar:.1f}" y2="{myC + mhC - 40:.1f}" stroke="#000" stroke-width="5"/>'); halo(f, mxC + 24 + bar + 12, myC + mhC - 31, '500 m', 'start', INK, bg='#f3f0e7')
-    endmap(f, mxC, myC, mwC, mhC); credit(f, mxC + mwC - 6, myC + mhC - 10, 'Map data: OpenStreetMap contributors', 'end')
-    title(620, y3, 'E', 'Auel Maar AU3 (E1) in the graph')
-    bot, nb = site_graph(f, g, au3, 620, y3 + 100, 850, 1260, 420, [G.short(au3['iri']), 'Auel Maar AU3'])
-    for oy in (-12, 12): f.o.insert(idx_cb, f'<line x1="{px3 + 6:.1f}" y1="{py3:.1f}" x2="{nb[0]:.1f}" y2="{nb[1] + nb[3] / 2 + oy:.1f}" stroke="#000" stroke-width="2.5" stroke-dasharray="10 8"/>')   # dashed lines from the point on the map to the node, below the callouts
-    f.h = int(max(bot, myC + mhC) + 40); f.done(); print('ci_eifel h', f.h, 'wet', [w[0] for w in wet], 'dry', [d['n'] for d in dry])
+    endmap(f, mxC, myC1, mwC, h1); credit(f, mxC + mwC - 6, myC1 + h1 - 10, 'Map data: OpenStreetMap contributors', 'end')
+    myC2 = myC1 + h1 + 40
+    X2, Y2, h2 = closeup(f, g, None, mxC, myC2, mwC, (de3['lon'] - 0.02, de3['lon'] + 0.02), (de3['lat'] - 0.011, de3['lat'] + 0.011), J('osm_dehner.json'), 'mapC2', 'Dehner Maar')
+    qx, qy = X2(de3['lon']), Y2(de3['lat']); maar_dry(f, qx, qy, 22)
+    f.o.append(f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{qx + 70:.1f}" y2="{qy - 70:.1f}" stroke="#000" stroke-width="2"/>'); mark(f, qx + 70, qy - 70, 'E3', '#166534'); f.o.append(f'<circle cx="{qx:.1f}" cy="{qy:.1f}" r="4.5" fill="#000"/>')
+    endmap(f, mxC, myC2, mwC, h2); credit(f, mxC + mwC - 6, myC2 + h2 - 10, 'Map data: OpenStreetMap contributors', 'end')
+    title(620, y3, 'D', 'Auel Maar AU3 (E1) in the graph')
+    bot, nb, tb = site_graph(f, g, au3, 620, y3 + 100, 840, 1250, 430, [G.short(au3['iri']), 'Auel Maar AU3'])
+    sx0 = px3 + 70 + 26; sy0 = py3 - 70
+    elbow(f, [(sx0, sy0), (590, sy0), (590, nb[1] + nb[3] / 2), (nb[0], nb[1] + nb[3] / 2)]) if False else f.arrow(sx0, sy0, nb[0], nb[1] + nb[3] / 2)
+    f.h = int(max(bot, myC2 + h2) + 40); f.done(); print('ci_eifel h', f.h)
 
 if __name__ == '__main__':
     want = sys.argv[1:] or ['mis_model']

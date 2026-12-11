@@ -7,6 +7,7 @@ from shapely.ops import unary_union, polygonize
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 for k in ('campania', 'eifel', 'volcanoes', 'dry', 'auel'): ap.add_argument('--' + k, required=True)
+ap.add_argument('--dehner')
 a = ap.parse_args()
 def load(p): return json.load(open(p, encoding='utf8'))['features']
 def rings(g, tol, nd):
@@ -50,13 +51,16 @@ for f in load(a.dry):                                     # dry maars: named pol
         seen2.add(n); sh_ = shape(g); c = sh_.representative_point(); dry.append(dict(n=n, x=round(c.x, 5), y=round(c.y, 5), r=list(rings(sh_, 0.0002, 4))))
     elif g['type'] == 'Point' and p.get('volcano:type') == 'Trockenmaar': dry.append(dict(n=n.replace('Vulkan ', ''), x=g['coordinates'][0], y=g['coordinates'][1], r=[]))
 out('osm_eifel.json', dict(water=[w for w in water if w['r']], rivers=rivers, places=places, volcanoes=volc, dry=dry))
-# ---------------------------------------------------------------- Auel Maar close-up: land use, roads, water
-paths, area, places_a = [], [], []
-for f in load(a.auel):
-    p, g = f['properties'], f['geometry']
-    if g['type'] == 'Point' and p.get('name') and (p.get('place') or p.get('natural') in ('volcano', 'peak')): places_a.append(dict(n=p['name'], x=g['coordinates'][0], y=g['coordinates'][1], t=p.get('place') or p.get('natural')))
-    elif g['type'] == 'LineString': paths.append(dict(k=p.get('highway', ''), l=[[round(x, 5), round(y, 5)] for x, y in shape(g).coords]))
-    elif g['type'] == 'Polygon' and not p.get('building'):
-        kind = 'water' if p.get('natural') == 'water' else p.get('natural') or p.get('landuse') or 'other'
-        area.append(dict(k=kind, r=[[round(x, 5), round(y, 5)] for x, y in shape(g).exterior.coords]))
-out('osm_auel.json', dict(paths=paths, area=area, places=places_a))
+# ---------------------------------------------------------------- close-ups of the maars (land use, roads, water, places)
+def closeup(path, name):
+    paths, area, places_a = [], [], []
+    for f in load(path):
+        p, g = f['properties'], f['geometry']
+        if g['type'] == 'Point' and p.get('name') and (p.get('place') or p.get('natural') in ('volcano', 'peak')): places_a.append(dict(n=p['name'], x=g['coordinates'][0], y=g['coordinates'][1], t=p.get('place') or p.get('natural')))
+        elif g['type'] == 'LineString': paths.append(dict(k=p.get('highway', ''), l=[[round(x, 5), round(y, 5)] for x, y in shape(g).coords]))
+        elif g['type'] == 'Polygon' and not p.get('building'):
+            kind = 'water' if p.get('natural') == 'water' else p.get('natural') or p.get('landuse') or 'other'
+            area.append(dict(k=kind, r=[[round(x, 5), round(y, 5)] for x, y in shape(g).exterior.coords]))
+    out(name, dict(paths=paths, area=area, places=places_a))
+closeup(a.auel, 'osm_auel.json')
+if a.dehner: closeup(a.dehner, 'osm_dehner.json')
