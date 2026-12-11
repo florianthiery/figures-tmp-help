@@ -12,13 +12,13 @@ B = (13.58, 40.30, 15.42, 41.17)
 z, t = merge([rasterio.open(p) for p in a.tif], bounds=B)
 z = z[0].astype('float64'); ny, nx = z.shape
 dx = 0.0008333 * 111320 * math.cos(math.radians(40.7)); dy = 0.0008333 * 110574
-zs = gaussian_filter(z, 0.8) * 2.5                                    # vertical exaggeration: the relief is subtle at 150 km
+zs = gaussian_filter(z, 0.8) * 1.8                                    # vertical exaggeration: the relief is subtle at 150 km
 gy, gx = np.gradient(zs, dy, dx); slope = np.arctan(np.hypot(gx, gy)); asp = np.arctan2(-gx, gy)
 az, alt = math.radians(315), math.radians(40)
 ill = np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - asp)
-flat = math.sin(alt); sh = np.clip((flat - ill) * 1.6, 0, 0.55); hi = np.clip((ill - flat) * 1.2, 0, 0.35)
+flat = math.sin(alt); sh = np.clip((flat - ill) * 1.1, 0, 0.30); hi = np.clip((ill - flat) * 0.9, 0, 0.22)
 land = np.array([0xf3, 0xf0, 0xe7], float); tint = np.array([0x9c, 0x8a, 0x5f], float)
-tt = (np.clip(z, 0, 1500) / 1500) ** 0.8 * 0.45
+tt = (np.clip(z, 0, 1500) / 1500) ** 0.8 * 0.30
 rgb = land[None, None, :] * (1 - tt[..., None]) + tint[None, None, :] * tt[..., None]
 rgb = rgb * (1 - sh[..., None]) + 255 * hi[..., None]
 alpha = (gaussian_filter((z > 1.5).astype(float), 0.7) * 255).astype('uint8')

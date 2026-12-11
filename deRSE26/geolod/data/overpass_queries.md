@@ -30,3 +30,9 @@ Credit for the DEM: Contains modified Copernicus DEM GLO-30 (c) DLR e.V. 2010-20
 # Geology
 `prep_geology.py` cuts the classes Pyroclastic and Effusive out of `guek250_petrography_classified.gpkg` (fionaschenk/petrography-classification, MIT) into `wevf_geology.json`.
 Credit: GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV). The GADM-derived Germany boundary of that repository is not used and not redistributed.
+
+# Relief under the overview maps (panel A of ci_campania and ci_eifel)
+Copernicus GLO-90 (90 m), 1-degree tiles `Copernicus_DSM_COG_30_<N..>_00_<E...>_00_DEM.tif` (same bucket scheme, `copernicus-dem-90m`). Campania: N40 and N41 x E013, E014, E015 (6 tiles); West Eifel: N50 x E006, E007 (2 tiles). The raw tiles are not committed.
+
+Run (Windows cmd, one line): `cd /d C:\git\figures-tmp-help\deRSE26\geolod && pip install rasterio scipy pillow && python prep_dem_campania.py --tif <6 tiles> && python prep_dem_eifel.py --tif N50E006.tif N50E007.tif`. Derived files: `data/dem_campania.json`, `data/dem_eifel.json` (shaded-relief PNG, azimuth 315, altitude 40).
+Credit: Contains modified Copernicus DEM GLO-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.
