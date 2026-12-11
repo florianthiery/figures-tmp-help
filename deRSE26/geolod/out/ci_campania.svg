@@ -488,18 +488,18 @@
 <text x="138.0" y="252.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="end">41°N</text>
 <rect x="160.0" y="895.8" width="363.0" height="30" rx="6" fill="#fff" fill-opacity="0.88"/>
 <text x="170.0" y="917.8" font-family="Fira Sans" font-size="19" font-style="italic" fill="#4a4a46">Map data: OpenStreetMap contributors</text>
-<rect x="330" y="1001.7520627911019" width="1040" height="186.0" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>
-<text x="356.0" y="1041.8" font-family="Fira Sans" font-size="28" font-weight="700" fill="#1f1f1d" text-anchor="start">Legend</text>
-<polygon points="376.0,1082.8 391.0,1109.8 361.0,1109.8" fill="#4c1d95" stroke="#000" stroke-width="2"/>
-<text x="402.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">eruption point (Phlegraean Fields)</text>
-<circle cx="808.0" cy="1097.8" r="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
-<text x="834.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">tephra findspot</text>
-<circle cx="1038.0" cy="1097.8" r="11" fill="#9a3412" stroke="#000" stroke-width="1.4"/>
-<text x="1064.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">archaeological site</text>
-<polygon points="376.0,1136.8 387.0,1156.6 365.0,1156.6" fill="#1f1f1d" stroke="#fff" stroke-width="1.5"/>
-<text x="402.0" y="1155.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">volcano (OSM)</text>
-<circle cx="591.0" cy="1147.752062791102" r="16" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="617.0" y="1155.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">distance from the eruption point</text>
+<rect x="290" y="1001.7520627911019" width="1000" height="186.0" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>
+<text x="316.0" y="1041.8" font-family="Fira Sans" font-size="28" font-weight="700" fill="#1f1f1d" text-anchor="start">Legend</text>
+<polygon points="336.0,1082.8 351.0,1109.8 321.0,1109.8" fill="#4c1d95" stroke="#000" stroke-width="2"/>
+<text x="362.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">eruption point (Phlegraean Fields)</text>
+<circle cx="768.0" cy="1097.8" r="8" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="794.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">tephra findspot</text>
+<circle cx="998.0" cy="1097.8" r="11" fill="#9a3412" stroke="#000" stroke-width="1.4"/>
+<text x="1024.0" y="1105.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">archaeological site</text>
+<polygon points="336.0,1136.8 347.0,1156.6 325.0,1156.6" fill="#1f1f1d" stroke="#fff" stroke-width="1.5"/>
+<text x="362.0" y="1155.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">volcano (OSM)</text>
+<circle cx="551.0" cy="1147.752062791102" r="16" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="577.0" y="1155.8" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">distance from the eruption point</text>
 <rect x="20" y="1257.752062791102" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
 <text x="40.0" y="1286.6" font-family="Fira Sans" font-size="26" font-weight="500" fill="#fff" text-anchor="middle">B</text>
 <text x="76.0" y="1287.8" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Castelcivita Cave in the graph</text>
