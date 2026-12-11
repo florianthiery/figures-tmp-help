@@ -332,6 +332,7 @@ def z3():
     ent(top + 156, C_BB, RD, 'BB-5KBC findspots', 0, 0.8, D_BB)
     ent(top + 200, C_CI, RD, 'CI findspots', 0, 0.8, D_CI)
     ent(top + 244, C_SL, RD, 'SISAL caves', 0, 0.8, D_SL)
+    f.o.append(f'<text x="{lx - 9}" y="{80 + mh + 36:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth (public domain)</text>')
     f.h = int(80 + mh + 52)
     f.done()
 

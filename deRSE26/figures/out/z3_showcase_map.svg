@@ -4965,4 +4965,5 @@
 <circle cx="1150" cy="595.9571428571428" r="4.6" fill="#4c1d95" stroke="#2a0f55" stroke-width="0.8"/>
 <text x="1176.0" y="604.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">CI findspots</text>
 <circle cx="1150" cy="639.9571428571428" r="4.6" fill="#166534" stroke="#0c3a1f" stroke-width="0.8"/>
-<text x="1176.0" y="648.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">SISAL caves</text></svg>
+<text x="1176.0" y="648.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">SISAL caves</text>
+<text x="1141" y="707.6" font-family="Fira Sans" font-size="19" font-style="italic" fill="#55544f">Map data: Natural Earth (public domain)</text></svg>
