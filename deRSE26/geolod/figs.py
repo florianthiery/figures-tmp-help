@@ -209,6 +209,7 @@ def icon(f, k, x, y):
     elif k == 'dry': maar_dry(f, x, y, 12)
     elif k == 'E': mark(f, x, y, 'E', '#166534', 18)
     elif k == 'green': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="#7fc400"/>')
+    elif k == 'smp': f.o.append(f'<polygon points="{x - 12:.1f},{y} {x + 12:.1f},{y - 12} {x + 12:.1f},{y + 12}" fill="#000"/>')
     elif k == 'dash': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>')
     elif k.startswith('lc:'): f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="{LC[k[3:]][0]}" stroke="#000" stroke-width="1.2"/>')
     elif k == 'road': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="{COAST}" stroke-width="9" stroke-linecap="round"/><line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
@@ -304,7 +305,7 @@ def ci_campania():
     rx = tb[0] + tb[2]; elbow(f, [(rx, tb[1] + tb[3] / 2), (rx + 90, tb[1] + tb[3] / 2), (rx + 90, yb - 28), (xs[0] + bw_ / 2, yb - 28), (xs[0] + bw_ / 2, yb)])
     f.h = int(ya + bh_ + 40); f.done(); print('ci_campania: findspots', len(cam), 'dist', round(d_km, 1), 'h', f.h)
 
-CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60)),      # CI interval from Schenk et al. (2024), Sect. 3.3
+CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60), smp=69.60),      # CI interval from Schenk et al. (2024), Sect. 3.3
          'AU4': dict(r=(68.0, 70.0), green=(69.05, 69.70)),
          'DE3': dict(r=(49.5, 50.5), green=(50.00, 50.40))}
 def cores_panel(f, x0, ytop, ybot, w):
@@ -319,6 +320,8 @@ def cores_panel(f, x0, ytop, ybot, w):
         f.o.append(f'<line x1="{ax}" y1="{Yd(r0):.1f}" x2="{ax}" y2="{Yd(r1):.1f}" stroke="#000" stroke-width="2"/>')
         g0, g1 = c['green']
         f.o.append(f'<rect x="{col_x + cw_ + 6}" y="{Yd(g0):.1f}" width="26" height="{Yd(g1) - Yd(g0):.1f}" fill="#7fc400"/>')
+        if 'smp' in c:
+            tx = col_x + cw_ + 36; ty = Yd(c['smp']); f.o.append(f'<polygon points="{tx:.1f},{ty:.1f} {tx + 18:.1f},{ty - 11:.1f} {tx + 18:.1f},{ty + 11:.1f}" fill="#000"/>')
         f.text(col_x + cw_ / 2 + 30, ybot + 34, 'Depth [m]', MIN_TYPE, 400, MUT)               # same row as the longitude labels of the map beside it
 
 LC = dict(forest=('#bfd8a8', 'Forest'), meadow=('#e4edc8', 'Meadow, grass'), farmland=('#f0e8c4', 'Farmland'), scrub=('#d4e2b4', 'Scrub'), settle=('#dedbd3', 'Settlement'), water=(SEA, 'Water'))
@@ -408,7 +411,7 @@ def ci_eifel():
     credit_chip(f, mxB + 10, myB + mhB - 14, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, Hannover, 2026, modified', 'start')
     credit_chip(f, mxB + 10, myB + mhB - 52, 'Relief shading: Copernicus DEM GLO-90 © DLR, Airbus, ESA, modified', 'start')
     cores_panel(f, 1030, myB, myB + mhB, 660)
-    yl = legend_box(f, 20, myB + mhB + 74, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('relief', 'relief shading (panel A)'), ('green', 'green clinopyroxenes')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path'), ('stream', 'stream'), ('contour', 'contour (10 m)'), ('peak', 'peak (height)')])])
+    yl = legend_box(f, 20, myB + mhB + 74, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('relief', 'relief shading (panel A)'), ('green', 'green clinopyroxenes'), ('smp', 'analysed sample (E1)')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path'), ('stream', 'stream'), ('contour', 'contour (10 m)'), ('peak', 'peak (height)')])])
     # ---- C: one close-up with both maars, D: AU3 in the graph
     y3 = yl + 40
     title(20, y3, 'C', 'Auel Maar (E1, E2) and Dehner Maar (E3)')
