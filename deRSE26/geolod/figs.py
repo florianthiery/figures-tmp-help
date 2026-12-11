@@ -477,7 +477,7 @@ def wd1_core():
     f.o.append(f'<path d="M{cx0 + cw},{Y(85.5):.1f} L{zx},{zy} M{cx0 + cw},{Y(87):.1f} L{zx},{zy + 1.5 * zs}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="8 6"/>')
     Z = column(zx, zw, zy, zs, 85.5, 87, 4)
     for d in (85.5, 86, 86.5, 87):
-        f.o.append(f'<line x1="{zx - 10}" y1="{Z(d):.1f}" x2="{zx}" y2="{Z(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(zx - 16, Z(d) + (34 if d == 87 else 8), f'{d:g}', MIN_TYPE, 400, INK, 'end')
+        f.o.append(f'<line x1="{zx - 10}" y1="{Z(d):.1f}" x2="{zx}" y2="{Z(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(zx - 16, Z(d) + (-10 if d == 87 else 8), f'{d:g}', MIN_TYPE, 400, INK, 'end')
     f.text(zx + zw + 20, (Z(86.13) + Z(86.43)) / 2 + 8, 'HBT', MIN_TYPE, 700, CLS, 'start'); f.text(zx + zw + 20, Z(86.75) + 8, 'WDT', MIN_TYPE, 700, CLS, 'start')
     # B: Harris matrix of the units 85.5 to 87 m (later above earlier; edge label as in the trench-section figure of the geo-lod docu)
     bx, bw_, bh = 760, 440, 60; bg = (PH - 8 * bh) / 7
