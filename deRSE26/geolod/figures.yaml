@@ -140,7 +140,7 @@ proposals:
   new: ci_eifel
   notes:
   - 'Additional figure, replaces the role of the old poster map (Fig. 11). (A) West Eifel Volcanic Field on the classified BGR GÜK250 (Fiona Schenk, petrography-classification) with water-filled and dry maars, volcanoes and towns from OSM, cores E1 to E3; (B) schematic cores with the CI tephra after Schenk et al. (2024), Fig. 3, aligned to the map; (C) close-ups of Auel Maar and Dehner Maar; (D) AU3 in the graph, with an arrow from the point on the map'
-  - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); the dashed intervals were read off Fig. 3 of that paper and are approximate, to be checked'
+  - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); intervals checked against the text of Sect. 3.3; distorted grains are not shown'
   - 'Required credit: geology GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL)'
 reserve:
 - id: r-mis
