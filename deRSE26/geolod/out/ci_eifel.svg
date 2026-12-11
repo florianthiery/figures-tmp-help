@@ -976,7 +976,7 @@
 <rect x="1277.0" y="911.949453527341" width="26" height="32" fill="#7fc400"/>
 <text x="1316.0" y="935.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">green clinopyroxenes</text>
 <rect x="53.0" y="961.949453527341" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>
-<text x="92.0" y="985.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">distorted grains</text>
+<text x="92.0" y="985.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">distorted grains (E3: approx.)</text>
 <text x="46.0" y="1035.9" font-family="Fira Sans" font-size="24" font-weight="700" fill="#1f1f1d" text-anchor="start">Panel C (OSM)</text>
 <rect x="235.0" y="1011.9494535273411" width="40" height="32" fill="#bfd8a8" stroke="#000" stroke-width="1.2"/>
 <text x="281.0" y="1035.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">forest</text>

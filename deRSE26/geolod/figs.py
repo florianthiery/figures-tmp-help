@@ -306,7 +306,7 @@ def ci_campania():
 
 CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60), dash=(69.50, 69.60)),      # CI interval from Schenk et al. (2024); dashed interval read from their Fig. 3
          'AU4': dict(r=(68.0, 70.0), green=(69.05, 69.70), dash=(69.55, 69.70)),
-         'DE3': dict(r=(49.5, 50.5), green=(50.00, 50.40), dash=(50.10, 50.40))}
+         'DE3': dict(r=(49.5, 50.5), green=(50.00, 50.40), dash=(50.10, 50.40))}   # DE3 dashed interval: approximate, read from Fig. 3 (not given in the text)
 def cores_panel(f, x0, ytop, ybot, w):
     f.o.append('<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#555" stroke-width="3"/></pattern></defs>')
     colw = w / 3
@@ -410,7 +410,7 @@ def ci_eifel():
     credit_chip(f, mxB + 10, myB + mhB - 14, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, Hannover, 2026, modified', 'start')
     credit_chip(f, mxB + 10, myB + mhB - 52, 'Relief shading: Copernicus DEM GLO-90 © DLR, Airbus, ESA, modified', 'start')
     cores_panel(f, 1030, myB, myB + mhB, 660)
-    yl = legend_box(f, 20, myB + mhB + 74, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('relief', 'relief shading (panel A)'), ('green', 'green clinopyroxenes'), ('dash', 'distorted grains')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path'), ('stream', 'stream'), ('contour', 'contour (10 m)'), ('peak', 'peak (height)')])])
+    yl = legend_box(f, 20, myB + mhB + 74, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('relief', 'relief shading (panel A)'), ('green', 'green clinopyroxenes'), ('dash', 'distorted grains (E3: approx.)')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path'), ('stream', 'stream'), ('contour', 'contour (10 m)'), ('peak', 'peak (height)')])])
     # ---- C: one close-up with both maars, D: AU3 in the graph
     y3 = yl + 40
     title(20, y3, 'C', 'Auel Maar (E1, E2) and Dehner Maar (E3)')
