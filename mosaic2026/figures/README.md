@@ -1,6 +1,6 @@
 # figs.py: figures for the MOSAIC Winter School 2026 (Kiel, 4 Dec 2026)
 
-Builds `out/<name>.svg` and `out/<name>.png` for the two decks (Part I and Part II). Same house style as `deRSE26/figures` (STYLE.md): Fira Sans, flat colours, no title or footer in the image, edge labels as amber chips centred on the arrow.
+Builds `out/<name>.svg` and `out/<name>.png` for the two decks (Part I and Part II). Same house style as `deRSE26/geographs` (STYLE.md): Fira Sans, flat colours, no title or footer in the image, edge labels as amber chips centred on the arrow.
 
 Differences for slides: canvas 2400 x 900 px, type 40 px and more, transparent background (use on white content slides), highlight in MOSAIC amethyst `#9454AC`. Values are read from `data/wd` (copies of the Wikidata items of CIIC 81, Q130529871, and of Q126503090); nothing is typed by hand.
 

@@ -1,0 +1,128 @@
+# Numbers of the submitted figures are those of the submitted PDF (v1); "v2" gives the number in the revised paper.
+figures:
+- n: 1
+  old: fig01_coin_framework
+  section: "§2 The FAIR4RS coin (revised: §3)"
+  status: done
+  title: "The two sides of the FAIR4RS coin"
+  new: paper-coin
+  notes:
+  - 'v2 Fig. 2. Reviewers: the picture was AI-generated (ChatGPT) and adapted; the new one is drawn in the house style and no longer needs the AI-generation sentence'
+  - 'Left side: executable reproducibility (data, one run, tagged release with DOI); right side: semantic interoperability (RDF, knowledge graph, queries); the squirrel stands for the Research Squirrel Engineers'
+- n: 2
+  old: fig02_pipeline_outputs
+  section: "§3 Modular pipelines (revised: §4)"
+  status: done
+  title: "Pipeline outputs"
+  new: paper-fig2
+  notes:
+  - 'v2 Fig. 5. Redrawn on a vertical age axis: five EPICA Dome C series (panels a to e) and four SISAL profiles of Spannagel Cave and Piani Eterni (panels f to i)'
+  - 'EPICA values are read from the committed graph; SISAL per-sample values come from the pipeline files because the graph holds no per-sample SISAL values (stated in the caption). MIS boundaries follow Railsback et al. 2015'
+- n: 3
+  old: fig03_taxonomy
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "Class hierarchy of the geo-lod ontology"
+  new: paper-taxonomy
+  notes:
+  - 'v2 Fig. 6. Read from the ontology files: 47 geo-lod classes below the CRM core class they specialise; dashed arrows for a second parent; stripe for the declaring extension'
+- n: 4
+  old: fig04_instance_epica
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "EPICA Dome C instance model"
+  new: paper-epica-instance
+  notes:
+  - 'v2 Fig. 7. One methane observation in two panels: (a) observation, classes, core and marine isotope stages 1 to 6; (b) catalogue with datasets, sources, chronologies and smoothing'
+- n: 5
+  old: fig05_instance_sisal
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "SISAL instance model"
+  new: paper-sisal-instance
+  notes:
+  - 'v2 Fig. 8. Two panels: (a) the cave site Chauvet with its annotation; (b) one stalagmite with dated depths, age control point, dating method, age models, source and hiatus; dashed: parts only the pipeline writes'
+- n: 6
+  old: fig06_epica_lod_html
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "Published documentation of the ontology (OntDoc screenshots)"
+  new: paper-crosswalk
+  notes:
+  - 'v2 Fig. 9. The two OntDoc screenshots (Figs. 6 and 7) are replaced by one crosswalk figure: every class of the paper with its rdfs:subClassOf chain into the CIDOC CRM family, read from the ontology files'
+  - 'The screenshots came from the deRSE26 poster (old state); the live pages are linked in Data availability instead'
+- n: 7
+  old: fig07_sisal_lod_html
+  section: "§4 Linked Open Data (revised: §5)"
+  status: removed
+  title: "Published documentation of the SISAL module (OntDoc screenshot)"
+  notes:
+  - 'Dropped; covered by the crosswalk figure (see Fig. 6 above). The poster is neither linked nor cited in the paper any more'
+- n: 8
+  old: reconstruction
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "EPICA Dome C methane redrawn from the RDF"
+  new: paper-epica-series
+  notes:
+  - 'v2 Fig. 10. Methane only (the old figure also showed δ18O of O2): measured value, rolling median and Savitzky-Golay filter; top all 736 observations, bottom the first 60 ka'
+- n: 9
+  old: map_sisal
+  section: "§4 Linked Open Data (revised: §5)"
+  status: done
+  title: "SISAL cave map"
+  new: paper-sisal-map
+  notes:
+  - 'v2 Fig. 11. 365 SISAL v3 caves (the old map said 305 sites); colour: oldest age with a δ18O value, rings: recorded archaeological use, strip: marine isotope stages'
+- n: 10
+  old: map_ci
+  section: "§4 Linked Open Data (revised: §6)"
+  status: done
+  title: "Campanian Ignimbrite findspots (query map)"
+  new: paper-ci-map
+  notes:
+  - 'v2 Fig. 12. Only one CI map is kept: the query map (Fig. 10) and the poster map (Fig. 11) are merged into one figure with the 12 archaeological sites numbered by distance from the source, the other findspots as grey dots and the Eifel findspots E1 to E3'
+- n: 11
+  old: fig08_ci_findspots_map
+  section: "§5 Bridging findspots (revised: §6)"
+  status: removed
+  title: "Distribution of CI findspots (poster map)"
+  notes:
+  - 'Merged into the new CI map (see Fig. 10 above); the old picture came from the deRSE26 poster'
+- n: 12
+  old: fig09_instance_ci
+  section: "§5 Bridging findspots (revised: §6)"
+  status: done
+  title: "Campanian Ignimbrite eruption as the root of the CI graph"
+  new: paper-ci-eruption
+  notes:
+  - 'v2 Fig. 13. Two panels: (a) the event with place, findspots and published ages; (b) how an age and its uncertainty (± ka) are modelled'
+additions:
+- id: v2-1
+  title: "geo-lod layer between the CIDOC CRM family and W3C standards"
+  section: "§2 Background (new)"
+  status: done
+  new: paper-crm-family
+  notes:
+  - 'v2 Fig. 1. New: places the geo-lod ontology between the CIDOC CRM family and W3C standards and shows the graph it produces'
+- id: v2-3
+  title: "geo-lod in one picture"
+  section: "§4 Modular pipelines (new)"
+  status: done
+  new: paper-workflow
+  notes:
+  - 'v2 Fig. 3. New: three datasets (EPICA, SISAL, Campanian Ignimbrite) through one reproducible pipeline into a graph anchored in the CIDOC CRM family, which is then published'
+- id: v2-4
+  title: "Depth of each marine isotope stage on five EPICA timescales"
+  section: "§4 Modular pipelines (new)"
+  status: done
+  new: paper-mis-depths
+  notes:
+  - 'v2 Fig. 4. New: read from the committed graph; a dot marks a stage that a timescale does not reach; boundary ages after Railsback et al. 2015'
+- id: v2-14
+  title: "Where the graph opens up"
+  section: "§6 Bridging findspots (new)"
+  status: done
+  new: paper-linked-graph
+  notes:
+  - 'v2 Fig. 14. New: a stalagmite as a node linked to the CIDOC CRM family, its cave, Wikidata, DOIs, ORCID and its repository; the link to PeriodO is planned and not yet in the graph'

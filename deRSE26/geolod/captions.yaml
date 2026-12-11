@@ -1,0 +1,28 @@
+paper-crm-family:
+  caption: The geo-lod layer between the CIDOC CRM family and W3C standards, and the knowledge graph it produces. Licence – Florian Thiery, CC BY 4.0.
+paper-coin:
+  caption: The FAIR4RS coin. Executable reproducibility (left) and semantic interoperability (right) are two halves of one coin, held together by the RSE methodology. Data enter on the left and leave as a tagged release with a DOI; on the right the same run yields RDF, the knowledge graph and queries. The squirrel stands for the Research Squirrel Engineers. Licence – Florian Thiery, CC BY 4.0.
+paper-workflow:
+  caption: 'geo-lod in one picture: three datasets (EPICA, SISAL and the Campanian Ignimbrite) pass through one reproducible pipeline into a graph anchored in the CIDOC CRM family, and the graph is published. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.'
+paper-mis-depths:
+  caption: Depth at which each marine isotope stage begins on the five EPICA Dome C timescales (EDC2 gas and ice, EDC3 ice, AICC2023 ice and gas), read from the committed graph; a dot marks a stage the timescale does not reach. Boundary ages follow Railsback et al.. Licence – Florian Thiery, CC BY 4.0.
+paper-fig2:
+  caption: 'Pipeline outputs on a vertical age axis. Panels a to e: the five EPICA Dome C series from the committed graph (CH₄, δD, dust, δ¹⁸O of O₂, δO₂/N₂). Panels f to i: δ¹⁸O and δ13C of Spannagel Cave and Piani Eterni from SISAL v3, taken from the pipeline files because the graph holds no per-sample SISAL values. Grey: measured; black or coloured: rolling median (11 points); dashed: gap without samples, not absence of growth. Pale band: stage not reached. Stages follow Railsback et al.. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.'
+paper-taxonomy:
+  caption: 'Class hierarchy of the geo-lod ontology, read from the ontology files: 47 geo-lod classes (yellow) below the CIDOC CRM core class they specialise (CRMsci orange, CRMarchaeo violet) or other vocabularies (grey). Dashed: second parent or ancestor outside geo-lod. Left stripe: declaring extension (blue EPICA, green SISAL, orange Campanian Ignimbrite). CRMarchaeo anchors carry the bridge of Section 6. Licence – Florian Thiery, CC BY 4.0.'
+paper-epica-instance:
+  caption: 'One methane observation of the EPICA Dome C ice core. Panel a: the observation, its classes, the core and marine isotope stages 1 to 6. Panel b: the catalogue with datasets, sources, chronologies and smoothing. Licence – Florian Thiery, CC BY 4.0.'
+paper-sisal-instance:
+  caption: 'The cave site Chauvet and one SISAL speleothem. Panel a: the cave site with its annotation. Panel b: the stalagmite with dated depths, age control point, dating method, age models, source and hiatus. Dashed: parts only the pipeline writes. Licence – Florian Thiery, CC BY 4.0.'
+paper-crosswalk:
+  caption: The classes of the paper, each with the chain of rdfs:subClassOf statements that carries it into the CIDOC CRM family, read from the ontology files. The live pages are linked in Data availability. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.
+paper-epica-series:
+  caption: 'EPICA Dome C methane (CH₄) redrawn from the published RDF alone with Listing 1: measured value (grey), rolling median and Savitzky–Golay filter (window 11). Top: all 736 observations, gap from 214 to 392 ka BP; bottom: the first 60 ka (260 observations). Licence – Florian Thiery, CC BY 4.0.'
+paper-sisal-map:
+  caption: 'The 365 SISAL v3 caves of the graph. Colour: oldest age of a cave''s samples with a δ¹⁸O value (ka BP, square-root scale; four caves older than 600 ka take the end colour). Rings: recorded archaeological use (27 high, 9 medium, 1 low confidence), not that the samples come from an archaeological context. Hollow dots: four caves without a dated sample. Curve: caves with a record at each age (at most 152), not continuous records. Strip: marine isotope stages. 1 and 2: caves of Figure 5 f to i; E: Eifel. Listing 2 returns the caves. Licence – Florian Thiery, CC BY 4.0.'
+paper-ci-map:
+  caption: 'Campanian Ignimbrite findspots of the curated inventory. Numbered circles: the 12 archaeological sites by distance from the source; grey dots: other findspots; star: source; E1 to E3: Eifel findspots. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.'
+paper-ci-eruption:
+  caption: 'The Campanian Ignimbrite eruption as the root of the CI graph. Panel a: the event with place, findspots and published ages. Panel b: how an age and its uncertainty (± ka) are modelled. Licence – Florian Thiery, CC BY 4.0.'
+paper-linked-graph:
+  caption: 'Where the graph opens up: a stalagmite as a node, linked to the CIDOC CRM family, its cave, Wikidata, DOIs, ORCID and its repository. The link to PeriodO is planned and not yet in the graph. Licence – Florian Thiery, CC BY 4.0.'

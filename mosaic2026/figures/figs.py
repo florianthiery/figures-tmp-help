@@ -1,6 +1,6 @@
 """figs.py: figures for the MOSAIC Winter School 2026 (Kiel, 4 Dec 2026), Part I and Part II.
 
-House style of the figures-tmp-help repository (STYLE.md of deRSE26/figures): Fira Sans, flat colours, no title and no footer in the
+House style of the figures-tmp-help repository (STYLE.md of deRSE26/geographs): Fira Sans, flat colours, no title and no footer in the
 image, edge labels as amber chips centred on the arrow. Differences for slides: canvas 2400 x 900 px, type 40 px and more, transparent
 background, highlight in MOSAIC amethyst (#9454AC). Everything a graph states is read from data/; nothing of it is typed by hand.
 
