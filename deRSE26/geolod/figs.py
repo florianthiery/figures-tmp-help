@@ -436,7 +436,7 @@ def ci_eifel():
 def wd1_core():
     """Drill core WD1 (Walsdorfer Maar, 87 m) from Tables 1 and 7 of Schenk et al. (2026): A lithology and tephra layers, B the sequence of units 85.5 to 87 m as a Harris matrix, C the same units in the CRMarchaeo reading. Edge labels are CIDOC CRM, CRMsci and CRMarchaeo properties."""
     import csv
-    f = Fig('wd1_core', 1500, 2960)
+    f = Fig('wd1_core', 1500, 2640)
     def title(x, y, letter, text): badge(f, x, y, letter, 40); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
     rows = []
     for r in list(csv.reader(open(os.path.join(HERE, 'data/wd1/Table1.csv'), encoding='utf8')))[1:]:
@@ -466,25 +466,25 @@ def wd1_core():
         f.o.append(f'<rect x="{x}" y="{Y(d0):.1f}" width="{w}" height="{Y(d1) - Y(d0):.1f}" fill="none" stroke="#000" stroke-width="2"/>')
         return Y
     title(20, 16, 'A', 'Core WD1, 87 m')
-    cx0, cw, cy0, csc = 130, 150, 100, 9.6
+    cx0, cw, cy0, csc = 130, 150, 110, 1060 / 87
     Y = column(cx0, cw, cy0, csc, 0, 87, 4)
     for d in range(0, 88, 10):
         f.o.append(f'<line x1="{cx0 - 10}" y1="{Y(d):.1f}" x2="{cx0}" y2="{Y(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(cx0 - 16, Y(d) + 8, f'{d} m', MIN_TYPE, 400, INK, 'end')
     f.o.append(f'<line x1="{cx0 - 10}" y1="{Y(87):.1f}" x2="{cx0}" y2="{Y(87):.1f}" stroke="#000" stroke-width="2"/>')
     for name, d in (('JWT', 12.95), ('GLT', 20.20)):
         f.o.append(f'<line x1="{cx0 + cw}" y1="{Y(d):.1f}" x2="{cx0 + cw + 30}" y2="{Y(d):.1f}" stroke="{CLS}" stroke-width="3"/>'); f.text(cx0 + cw + 40, Y(d) + 8, name, MIN_TYPE, 700, CLS, 'start')
-    zx, zw, zy, zs = 540, 150, 560, 190
+    zx, zw, zy, zs = 450, 150, 630, 360
     f.o.append(f'<path d="M{cx0 + cw},{Y(85.5):.1f} L{zx},{zy} M{cx0 + cw},{Y(87):.1f} L{zx},{zy + 1.5 * zs}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="8 6"/>')
     Z = column(zx, zw, zy, zs, 85.5, 87, 4)
     for d in (85.5, 86, 86.5, 87):
         f.o.append(f'<line x1="{zx - 10}" y1="{Z(d):.1f}" x2="{zx}" y2="{Z(d):.1f}" stroke="#000" stroke-width="2"/>'); f.text(zx - 16, Z(d) + 8, f'{d:g}', MIN_TYPE, 400, INK, 'end')
     f.text(zx + zw + 20, (Z(86.13) + Z(86.43)) / 2 + 8, 'HBT', MIN_TYPE, 700, CLS, 'start'); f.text(zx + zw + 20, Z(86.75) + 8, 'WDT', MIN_TYPE, 700, CLS, 'start')
     # B: Harris matrix of the units 85.5 to 87 m (later above earlier; edge label as in the trench-section figure of the geo-lod docu)
-    bx, bw_, bh, bg = 960, 440, 60, 62
-    title(900, 16, 'B', 'Harris Matrix, 85.5 to 87 m')
-    f.text(900 + 56, 90, 'later at the top, earlier below', MIN_TYPE, 400, MUT, 'start')
+    bx, bw_, bh, bg = 760, 440, 64, (1060 - 8 * 64) / 7
+    title(700, 16, 'B', 'Harris Matrix, 85.5 to 87 m')
+    f.text(700 + 56, 90, 'later at the top, earlier below', MIN_TYPE, 400, MUT, 'start')
     units = [(a, b, t) for a, b, t in rows if b > 85.5 and a < 87]
-    by0 = 125; ctr = bx + bw_ / 2
+    by0 = 110; ctr = bx + bw_ / 2
     for k, (a, b, t) in enumerate(units):
         y = by0 + k * (bh + bg); fc = facies(t)
         if fc == 'tephra':
@@ -495,8 +495,8 @@ def wd1_core():
         f.o.append(f'<rect x="{bx}" y="{y}" width="{bw_}" height="{bh}" rx="8" fill="{fill}" stroke="#000" stroke-width="2"/>'); f.text(ctr, y + bh / 2 + 8, lab, MIN_TYPE, 700 if fc == 'tephra' else 500, tc)
         if k: f.chip(ctr, y - bg / 2, 'above')
     yend = by0 + len(units) * bh + (len(units) - 1) * bg
-    title(1540, 16, 'C', 'Units and events in the graph')
-    nh, gp = 100, 60; lx0, lw, rx0, rw = 1560, 480, 2420, 440
+    title(1240, 16, 'C', 'Units and events in the graph')
+    nh, gp = 100, 60; lx0, lw, rx0, rw = 1260, 480, 2120, 440
     rc = [160 + k * (nh + gp) for k in range(7)]
     def nd(x, w, c, fill, lines, tc=INK, h=None): h = h or nh; f.box(x, c - h / 2, w, h, fill, lines, tc=tc)
     cxl = lx0 + lw / 2
@@ -524,17 +524,19 @@ def wd1_core():
     ly0 = max(yb, Y(87), yend) + 50
     rowsL = [('Core', [(FILL['gyttja'], 'Gyttja'), (FILL['sapropel'], 'Sapropel'), (FILL['silt'], 'Silt–clay lamination'), (FILL['rubble'], 'Rubble'), (FILL['landslide'], 'Landslide'), (FILL['calcite'], 'Calcite'), (FILL['other'], 'Other'), (FILL['none'], 'Not described'),
                       (CLS, 'Marker tephra'), ('#1f1f1d', 'Primary tephra'), ('#8a8a84', 'Reworked tephra'), ('#5c6f82', 'Tephra, not classified')]),
-             ('Graph', [('#166534', 'Physical object'), (INST, 'Instance'), (CLS, 'Class'), (TERM, 'Concept')])]
+             ('Graph', [('#166534', 'Physical object'), (INST, 'Instance'), (CLS, 'Class'), (TERM, 'Concept'), ('AMB', 'Property or relation')])]
     idx = len(f.o); f.text(52, ly0 + 40, 'Legend', 28, 700, INK, 'start'); y = ly0 + 100
     for head, items in rowsL:
         f.text(52, y + 8, head, MIN_TYPE, 700, INK, 'start'); x = 52 + tw(head, MIN_TYPE, 700) + 30
         for c, t in items:
             need = 56 + tw(t, MIN_TYPE) + 30
-            if x + need > 2910: x = 52; y += 50
-            f.o.append(f'<rect x="{x}" y="{y - 17}" width="40" height="34" rx="5" fill="{c}" stroke="#000" stroke-width="1.5"/>'); f.text(x + 52, y + 8, t, MIN_TYPE, 400, INK, 'start'); x += need
+            if x + need > 2590: x = 52; y += 50
+            if c == 'AMB': f.o.append(f'<rect x="{x}" y="{y - 17}" width="40" height="34" rx="17" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>')
+            else: f.o.append(f'<rect x="{x}" y="{y - 17}" width="40" height="34" rx="5" fill="{c}" stroke="#000" stroke-width="1.5"/>')
+            f.text(x + 52, y + 8, t, MIN_TYPE, 400, INK, 'start'); x += need
         y += 56
     bot = y - 56 + 40
-    f.o.insert(idx, f'<rect x="20" y="{ly0}" width="2920" height="{bot - ly0:.1f}" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>')
+    f.o.insert(idx, f'<rect x="20" y="{ly0}" width="2600" height="{bot - ly0:.1f}" rx="18" fill="#fff" stroke="#cfcfca" stroke-width="2"/>')
     f.h = int(bot + 20); f.done(); print('wd1_core h', f.h)
 
 if __name__ == '__main__':
