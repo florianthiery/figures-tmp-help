@@ -1100,7 +1100,7 @@ def fig2():
     def stmt(x, y, w, vw, stone, prop, coord, rows):
         """stone --prop--> coordinate; qualifier rows hang off the coordinate: (chip, value, kind, highlighted, reference)"""
         f.box(x, y, 250, 54, INST, [stone], '#000', 2, 14, INK)
-        y1 = y + 54 + 48; line = lambda *a, **k: None
+        y1 = y + 54 + 92; line = lambda *a, **k: None
         f.arrow(x + 125, y + 54, x + 125, y1); f.chip(x + 125, (y + 54 + y1) / 2, prop)
         f.box(x, y1, 420, 54, '#000', [coord], '#000', 2, 14, '#fff')
         bx, vx = x + 24, x + w - vw; yy = y1 + 54 + 26; ys = []
@@ -1115,7 +1115,6 @@ def fig2():
                 f.text(cxm, cy - 6, l1, 24); f.text(cxm, cy + 25, l2, 24)
             else: f.chip((bx + vx) / 2, cy, chip)
             f.box(vx, cy - hb / 2, vw, hb, fl, vl, '#000', 2, 22 if kind == 'term' else 8, tc, dash=dash)
-            if hl: f.o.append(f'<rect x="{vx - 8}" y="{cy - hb / 2 - 8:.1f}" width="{vw + 16}" height="{hb + 16}" rx="12" fill="none" stroke="{RED}" stroke-width="5"/>')
             yy += max(hb + 8, 54)
         f.o.append(f'<line x1="{bx}" y1="{y1 + 54}" x2="{bx}" y2="{ys[-1]:.1f}" stroke="#000" stroke-width="2.5"/>')
         return yy
@@ -1161,22 +1160,17 @@ def fig2():
     K1, K2 = 51.8937, round(51.81655, 4); assert set(WDc) == set(FSc) == {K1, K2}
     def cv(c): v = c['mainsnak']['datavalue']['value']; return coord_text(v['latitude'], v['longitude'])
     assert [round(c['mainsnak']['datavalue']['value']['longitude'], 6) for c in (WDc[K1], FSc[K1])] == [-8.492443] * 2
-    xw, ww, xf, wf = 40, 640, 760, 900
+    xw, ww, xf, wf = 40, 700, 790, 870
     def heads(y):
-        for x, w, t in ((xw, ww, 'Wikidata'), (xf, wf, 'fuzzy-sl Wikibase')): f.text(x + 300, y, t, 28, 500, INK)
+        for x, w, t in ((xw, ww, 'Wikidata'), (xf, wf, 'fuzzy-sl Wikibase')): f.text(x, y, t, 30, 700, INK, 'start')
     # ---- frame 1: present location
-    y0 = 10; title(44, y0 + 18, '1', 'Present location: exhibition, University College Cork'); heads(y0 + 90); yi = y0 + 106
-    kx = 1000                                              # key in the title line
-    f.o.append(f'<rect x="{kx}" y="{y0 + 20}" width="44" height="34" rx="8" fill="none" stroke="{RED}" stroke-width="5"/>')
-    f.text(kx + 58, y0 + 46, 'location and reliability', 24, 400, INK, 'start')
-    f.o.append(f'<line x1="{kx + 360}" y1="{y0 + 37}" x2="{kx + 410}" y2="{y0 + 37}" stroke="#000" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#a)"/>')
-    f.text(kx + 424, y0 + 46, 'reference', 24, 400, INK, 'start')
+    y0 = 10; title(44, y0 + 18, '1', 'Present location: exhibition, University College Cork'); heads(y0 + 114); yi = y0 + 130
     ya = stmt(xw, yi, ww, 230, WDQ, WL['P625'], cv(WDc[K1]), wd_rows(WDc[K1]))
     yb_ = stmt(xf, yi, wf, 380, FSQ, wb_label('P4'), cv(FSc[K1]), fs_rows(FSc[K1]))
     hp = put(load('B'), xw, ya + 10, 400, 'A')
     yE = max(ya + 10 + hp, yb_) + 10; frame(y0, yE)
     # ---- frame 2: findspot
-    y0 = yE + 20; title(44, y0 + 18, '2', 'Findspot: Garranes, Co. Cork'); heads(y0 + 90); yi = y0 + 106
+    y0 = yE + 20; title(44, y0 + 18, '2', 'Findspot: Garranes, Co. Cork'); heads(y0 + 114); yi = y0 + 130
     ya = stmt(xw, yi, ww, 230, WDQ, WL['P625'], cv(WDc[K2]), wd_rows(WDc[K2]))
     yb_ = stmt(xf, yi, wf, 380, FSQ, wb_label('P4'), cv(FSc[K2]), fs_rows(FSc[K2]))
     Dm = load('D'); free = max(yb_ - ya - 10, 200); wD = 400; hD = round(free); Dm = Dm.crop((0, 230, Dm.width, 230 + min(Dm.height - 230, round(Dm.width * hD / wD))))
