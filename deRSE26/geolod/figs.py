@@ -212,6 +212,9 @@ def icon(f, k, x, y):
     elif k == 'dash': f.o.append(f'<rect x="{x - 13:.1f}" y="{y - 16}" width="26" height="32" fill="url(#hatch)" stroke="#555" stroke-width="1.5"/>')
     elif k.startswith('lc:'): f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="{LC[k[3:]][0]}" stroke="#000" stroke-width="1.2"/>')
     elif k == 'road': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="{COAST}" stroke-width="9" stroke-linecap="round"/><line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+    elif k == 'stream': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="{RIVER}" stroke-width="3" stroke-linecap="round"/>')
+    elif k == 'contour': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#a0763e" stroke-width="2"/>')
+    elif k == 'peak': f.o.append(f'<polygon points="{x:.1f},{y - 12:.1f} {x + 12:.1f},{y + 9:.1f} {x - 12:.1f},{y + 9:.1f}" fill="#7a5230" stroke="#fff" stroke-width="1.5"/>')
     elif k == 'track': f.o.append(f'<line x1="{x - 20:.1f}" y1="{y}" x2="{x + 20:.1f}" y2="{y}" stroke="#8c897d" stroke-width="2" stroke-dasharray="6 4"/>')
     elif k.startswith('g:'): f.o.append(f'<rect x="{x - 20:.1f}" y="{y - 16}" width="40" height="32" fill="{GEO_COL[k[2:]][0]}" stroke="#000" stroke-width="1.2"/>')
 def legend_row(f, x0, y0, head, items, maxx, step=50):
@@ -314,7 +317,7 @@ def cores_panel(f, x0, ytop, ybot, w):
         f.text(col_x + cw_ / 2 + 30, ybot + 34, 'Depth [m]', MIN_TYPE, 400, MUT)               # same row as the longitude labels of the map beside it
 
 LC = dict(forest=('#bfd8a8', 'Forest'), meadow=('#e4edc8', 'Meadow, grass'), farmland=('#f0e8c4', 'Farmland'), scrub=('#d4e2b4', 'Scrub'), settle=('#dedbd3', 'Settlement'), water=(SEA, 'Water'))
-LC_OF = dict(forest='forest', wood='forest', meadow='meadow', grass='meadow', greenfield='meadow', grassland='meadow', farmland='farmland', orchard='farmland', scrub='scrub', residential='settle', farmyard='settle', cemetery='settle', religious='settle', water='water', reservoir='water')
+LC_OF = dict(forest='forest', wood='forest', meadow='meadow', grass='meadow', greenfield='meadow', grassland='meadow', wetland='meadow', farmland='farmland', orchard='farmland', scrub='scrub', heath='scrub', residential='settle', farmyard='settle', cemetery='settle', religious='settle', industrial='settle', commercial='settle', water='water', reservoir='water', basin='water')
 GEO_COL = dict(sed=('#E8DFA0', 'Unconsolidated sediment'), bed=('#B08D57', 'Sedimentary bedrock'), preq=('#A0522D', 'Pre-Quaternary volcanics'), eff=('#D9BFE8', 'Quaternary lava'), pyro=('#8B2FC9', 'Quaternary pyroclastics'))
 def maar_dry(f, x, y, r=13): f.o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#f3f0e7" fill-opacity="0.9" stroke="#7a4a1c" stroke-width="3" stroke-dasharray="5 4"/>')
 def maar_wet(f, x, y, r=13): f.o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{SEA}" stroke="#4f7fa3" stroke-width="3"/>')
@@ -331,12 +334,20 @@ def spread(items, lo, hi, gapw):
             w_ = items[i][1]; out[i] = min(out[i], nxt - w_ / 2); nxt = out[i] - w_ / 2 - gapw
     return out
 
-def closeup(f, g, site_pts, mx, my, mw, lon, lat, data, cid, label, extra=(), geo=None):
+def closeup(f, g, site_pts, mx, my, mw, lon, lat, data, cid, label, extra=(), dem=None):
     """OSM close-up (land use, roads, water) with callouts for the cores and a few villages; returns (X, Y, height)."""
     X, Y, mh, ky = mapview(f, mx, my, mw, *lon, *lat, cid, '#f3f0e7')
     for lc in ('meadow', 'farmland', 'scrub', 'forest', 'settle', 'water'):
         for a_ in data['area']:
             if LC_OF.get(a_['k']) == lc: f.o.append(f'<path d="{P(X, Y, a_["r"])}Z" fill="{LC[lc][0]}" stroke="none"/>')
+    if dem:
+        bb = dem['b']; f.o.append(f'<image x="{X(bb[0]):.1f}" y="{Y(bb[3]):.1f}" width="{X(bb[2]) - X(bb[0]):.1f}" height="{Y(bb[1]) - Y(bb[3]):.1f}" preserveAspectRatio="none" href="data:image/png;base64,{dem["png"]}"/>')
+    for p_ in data['paths']:
+        if p_['k'].startswith('w:'): f.o.append(f'<path d="{P(X, Y, p_["l"])}" fill="none" stroke="{RIVER}" stroke-width="{ {"w:river": 4.5, "w:stream": 2.6}.get(p_["k"], 1.5)}" stroke-linecap="round" stroke-linejoin="round"/>')
+    if dem:
+        for lev, ls in dem['contours'].items():
+            idx = int(lev) % 50 == 0
+            for l in ls: f.o.append(f'<path d="{P(X, Y, l)}" fill="none" stroke="#a0763e" stroke-width="{2.2 if idx else 1.1}" stroke-opacity="{0.85 if idx else 0.6}" stroke-linejoin="round"/>')
     RW = {'primary': 11, 'primary_link': 9, 'secondary': 10, 'tertiary': 8, 'unclassified': 7, 'residential': 7, 'living_street': 6, 'service': 5}
     for p_ in data['paths']:
         if p_['k'] in RW:
@@ -347,7 +358,9 @@ def closeup(f, g, site_pts, mx, my, mw, lon, lat, data, cid, label, extra=(), ge
         if p_['t'] in ('village', 'hamlet') and lon[0] < p_['x'] < lon[1] and lat[0] < p_['y'] < lat[1]:
             icon(f, 'town', X(p_['x']), Y(p_['y'])); plabel(f, X(p_['x']), Y(p_['y']), p_['n'], mx + mw)
         elif p_['t'] == 'volcano' and lon[0] < p_['x'] < lon[1] and lat[0] < p_['y'] < lat[1]:
-            tri(f, X(p_['x']), Y(p_['y']), 9)
+            if 'Maar' not in p_['n']: tri(f, X(p_['x']), Y(p_['y']), 9)
+        elif p_['t'] == 'peak' and lon[0] < p_['x'] < lon[1] and lat[0] < p_['y'] < lat[1] and p_.get('ele'):
+            icon(f, 'peak', X(p_['x']), Y(p_['y'])); halo(f, X(p_['x']) + 18, Y(p_['y']) + 8, f"{p_['n']} {p_['ele']} m", 'start', '#5b3b1d', bg='#fff')
     bar = 500 / (111320 * math.cos(math.radians(sum(lat) / 2))) * (mw / (lon[1] - lon[0]))
     f.o.append(f'<line x1="{mx + 24}" y1="{my + mh - 40:.1f}" x2="{mx + 24 + bar:.1f}" y2="{my + mh - 40:.1f}" stroke="#000" stroke-width="5"/>'); halo(f, mx + 24 + bar + 12, my + mh - 31, '500 m', 'start', INK, bg='#f3f0e7')
     if label: halo(f, mx + 14, my + 34, label, 'start', INK, w=500, bg='#f3f0e7')
@@ -387,22 +400,21 @@ def ci_eifel():
     endmap(f, mxB, myB, mwB, mhB); ticks(f, X, Y, mxB, myB, mwB, mhB, *lonB, *latB, 0.5, 0.1)
     credit_chip(f, mxB + 10, myB + mhB - 14, 'Map data: OpenStreetMap contributors; geology: GÜK250 © BGR, Hannover, 2026, modified', 'start')
     cores_panel(f, 1030, myB, myB + mhB, 660)
-    yl = legend_box(f, 20, myB + mhB + 104, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('green', 'green clinopyroxenes'), ('dash', 'distorted grains')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path')])])
+    yl = legend_box(f, 20, myB + mhB + 104, 1660, [('Geology', [('g:pyro', 'Quaternary pyroclastics'), ('g:eff', 'Quaternary lava'), ('g:preq', 'Pre-Quaternary volcanics'), ('g:bed', 'Bedrock'), ('g:sed', 'Sediment')]), ('Symbols', [('lake', 'water-filled maar'), ('dry', 'dry maar'), ('vol', 'volcano (OSM)'), ('E', 'Eifel core'), ('green', 'green clinopyroxenes'), ('dash', 'distorted grains')]), ('Panel C (OSM)', [('lc:forest', 'forest'), ('lc:meadow', 'meadow, grass'), ('lc:farmland', 'farmland'), ('lc:scrub', 'scrub'), ('lc:settle', 'settlement'), ('lc:water', 'water'), ('road', 'road'), ('track', 'track or path'), ('stream', 'stream'), ('contour', 'contour (10 m)'), ('peak', 'peak (height)')])])
     # ---- C: one close-up with both maars, D: AU3 in the graph
     y3 = yl + 70
     title(20, y3, 'C', 'Auel Maar (E1, E2) and Dehner Maar (E3)')
     mxC, mwC, myC = 20, 1660, y3 + 64
-    Au, Dh = J('osm_auel.json'), J('osm_dehner.json')
-    M = {'paths': Au['paths'] + Dh['paths'], 'area': Au['area'] + Dh['area'], 'places': [p_ for p_ in Au['places'] + Dh['places'] if p_['n'] not in ('Auel', 'Vulkan Aueler Maar')]}
-    X1, Y1, h1 = closeup(f, g, None, mxC, myC, mwC, (6.47, 6.63), (50.272, 50.318), M, 'mapC', '')
+    M = J('osm_closeup.json'); M['places'] = [p_ for p_ in M['places'] if p_['n'] != 'Auel']
+    X1, Y1, h1 = closeup(f, g, None, mxC, myC, mwC, (6.47, 6.63), (50.272, 50.318), M, 'mapC', '', dem=J('dem_c.json'))
     px3, py3, px4, py4, qx, qy = X1(au3['lon']), Y1(au3['lat']), X1(au4['lon']), Y1(au4['lat']), X1(de3['lon']), Y1(de3['lat'])
     maar_dry(f, (px3 + px4) / 2, (py3 + py4) / 2, 16); maar_dry(f, qx, qy, 16)
-    for px, py, lbl, dxo, dyo in ((px3, py3, 'E1', -80, 90), (px4, py4, 'E2', 80, 90), (qx, qy, 'E3', 80, -90)):
+    for px, py, lbl, dxo, dyo in ((px3, py3, 'E1', -80, 90), (px4, py4, 'E2', 80, 90), (qx, qy, 'E3', -80, -90)):
         f.o.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px + dxo:.1f}" y2="{py + dyo:.1f}" stroke="#000" stroke-width="2"/>'); mark(f, px + dxo, py + dyo, lbl, '#166534')
     f.o.append(f'<circle cx="{px3:.1f}" cy="{py3:.1f}" r="4" fill="#000"/><circle cx="{px4:.1f}" cy="{py4:.1f}" r="4" fill="#000"/><circle cx="{qx:.1f}" cy="{qy:.1f}" r="4" fill="#000"/>')
     halo(f, X1(6.5876) - 14, Y1(50.2828) + 8, 'Auel', 'end', INK); icon(f, 'town', X1(6.5876), Y1(50.2828))
     callout(f, qx, qy, qx - 150, qy + 90, 'Dehner Maar', True); callout(f, (px3 + px4) / 2, (py3 + py4) / 2, (px3 + px4) / 2 + 40, (py3 + py4) / 2 - 130, 'Auel Maar', True)
-    endmap(f, mxC, myC, mwC, h1); credit_chip(f, mxC + 200, myC + h1 - 14, 'Map data: OpenStreetMap contributors', 'start')
+    endmap(f, mxC, myC, mwC, h1); credit_chip(f, mxC + 200, myC + h1 - 14, 'Map data: OpenStreetMap contributors; elevation: Copernicus DEM GLO-30 © DLR, Airbus, ESA, modified', 'start')
     y4 = myC + h1 + 80
     title(20, y4, 'D', 'Auel Maar AU3 (E1) in the graph')
     bot, nb, tb = site_graph(f, g, au3, 20, y4 + 100, 285, 700, 980, [G.short(au3['iri']), 'Auel Maar AU3'])

@@ -24,6 +24,9 @@ out geom;
 # Elevation (optional, for contour lines and hillshade in panel C)
 Copernicus GLO-30 (30 m), tile N50 E006 (covers 6-7 degrees E, 50-51 degrees N): `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E006_00_DEM/Copernicus_DSM_COG_10_N50_00_E006_00_DEM.tif`. Alternative: OpenTopography portal, dataset Copernicus GLO-30, bounding box 6.40,50.20,6.70,50.35, output GeoTIFF.
 
+Run (Windows cmd, one line): `cd /d C:\git\figures-tmp-help\deRSE26\geolod && pip install shapely rasterio scikit-image pillow && python prep_closeup.py --osm closeup.geojson && python prep_dem.py --tif cop_N50E006.tif`. The raw export and the tile are not committed; `data/osm_closeup.json` and `data/dem_c.json` are the derived files.
+Credit for the DEM: Contains modified Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.
+
 # Geology
 `prep_geology.py` cuts the classes Pyroclastic and Effusive out of `guek250_petrography_classified.gpkg` (fionaschenk/petrography-classification, MIT) into `wevf_geology.json`.
 Credit: GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV). The GADM-derived Germany boundary of that repository is not used and not redistributed.
