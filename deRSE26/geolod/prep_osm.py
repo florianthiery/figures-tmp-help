@@ -1,0 +1,53 @@
+"""Slims the four Overpass Turbo GeoJSON exports for the CI figure (ci_zoom) to data/osm_campania.json, osm_eifel.json and osm_auel.json.
+The raw exports (about 20 MB) are not committed; the queries are in data/overpass_queries.md. Map data: OpenStreetMap contributors (ODbL).
+  cd /d C:\\git\\figures-tmp-help\\deRSE26\\geolod && pip install shapely && python prep_osm.py --campania export.geojson --eifel export1.geojson --volcanoes eifel_volcanoes.geojson --auel export_2.geojson"""
+import argparse, json, os
+from shapely.geometry import shape, box, Point
+from shapely.ops import unary_union, polygonize
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser()
+for k in ('campania', 'eifel', 'volcanoes', 'auel'): ap.add_argument('--' + k, required=True)
+a = ap.parse_args()
+def load(p): return json.load(open(p, encoding='utf8'))['features']
+def rings(g, tol, nd):
+    for p in (g.geoms if hasattr(g, 'geoms') else [g]):
+        if p.geom_type == 'Polygon' and not p.is_empty and p.area > 0: yield [[round(x, nd), round(y, nd)] for x, y in p.simplify(tol).exterior.coords]
+def lines(g, tol, nd):
+    for l in (g.geoms if hasattr(g, 'geoms') else [g]):
+        if l.geom_type == 'LineString' and len(l.coords) > 1: yield [[round(x, nd), round(y, nd)] for x, y in l.simplify(tol).coords]
+def out(name, d):
+    json.dump(d, open(os.path.join(HERE, 'data', name), 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
+    print(name, {k: len(v) for k, v in d.items()}, os.path.getsize(os.path.join(HERE, 'data', name)) // 1024, 'KB')
+# ---------------------------------------------------------------- Campania: land from the coastline, rivers, towns, volcanoes
+W, S, E, N = 13.80, 40.30, 15.40, 41.25
+frame = box(W, S, E, N); fs = load(a.campania)
+coast = unary_union([shape(f['geometry']).intersection(frame) for f in fs if f['properties'].get('natural') == 'coastline'])
+faces = list(polygonize(unary_union([coast, frame.boundary])))
+land = unary_union([fc for fc in faces if (not fc.boundary.intersects(frame.boundary.buffer(1e-9))) or fc.contains(Point(14.33, 41.07))])   # islands + the mainland (Caserta)
+land = land.intersection(frame)
+out('osm_campania.json', dict(land=list(rings(land, 0.0006, 4)),
+    rivers=[l for f in fs if f['properties'].get('waterway') == 'river' and f['geometry']['type'] == 'LineString' for l in lines(shape(f['geometry']).intersection(frame), 0.0006, 4)],
+    places=[dict(n=f['properties']['name'], x=f['geometry']['coordinates'][0], y=f['geometry']['coordinates'][1], t=f['properties']['place']) for f in fs if f['geometry']['type'] == 'Point' and f['properties'].get('place') in ('city', 'town') and f['properties'].get('name')],
+    volcanoes=[dict(n=f['properties'].get('name', ''), x=f['geometry']['coordinates'][0], y=f['geometry']['coordinates'][1]) for f in fs if f['geometry']['type'] == 'Point' and f['properties'].get('natural') == 'volcano']))
+# ---------------------------------------------------------------- Eifel: lakes (maars), rivers, towns, volcanoes
+W, S, E, N = 6.30, 50.00, 7.25, 50.45
+frame = box(W, S, E, N); seen = set(); water, rivers, places, volc = [], [], [], []
+for f in load(a.eifel) + load(a.volcanoes):
+    p, g = f['properties'], f['geometry']; k = f.get('id')
+    if k in seen: continue
+    seen.add(k)
+    if p.get('natural') == 'water' and g['type'] in ('Polygon', 'MultiPolygon'): water.append(dict(n=p.get('name', ''), r=list(rings(shape(g).intersection(frame), 0.0002, 4))))
+    elif p.get('waterway') == 'river' and g['type'] == 'LineString' and p.get('name'): rivers += list(lines(shape(g).intersection(frame), 0.0004, 4))
+    elif g['type'] == 'Point' and p.get('place') in ('town', 'city') and p.get('name'): places.append(dict(n=p['name'], x=g['coordinates'][0], y=g['coordinates'][1]))
+    elif g['type'] == 'Point' and (p.get('natural') == 'volcano' or 'volcano:type' in p):
+        volc.append(dict(n=p.get('name', ''), x=g['coordinates'][0], y=g['coordinates'][1], t=p.get('volcano:type', '')))
+out('osm_eifel.json', dict(water=[w for w in water if w['r']], rivers=rivers, places=places, volcanoes=volc))
+# ---------------------------------------------------------------- Auel Maar close-up: land use, roads, water
+paths, area = [], []
+for f in load(a.auel):
+    p, g = f['properties'], f['geometry']
+    if g['type'] == 'LineString': paths.append(dict(k=p.get('highway', ''), l=[[round(x, 5), round(y, 5)] for x, y in shape(g).coords]))
+    elif g['type'] == 'Polygon':
+        kind = 'water' if p.get('natural') == 'water' else p.get('natural') or p.get('landuse') or 'other'
+        area.append(dict(k=kind, r=[[round(x, 5), round(y, 5)] for x, y in shape(g).exterior.coords]))
+out('osm_auel.json', dict(paths=paths, area=area))

@@ -46,3 +46,6 @@ If only `figures.yaml` (notes, mapping) changed, `python build_gallery.py` is en
 
 - v1: `florianthiery/derse26-eceasst-twosidescoin_v1` (submitted version, `img/`)
 - v2: `florianthiery/derse26-eceasst-twosidescoin_v2` (revised version, `img/paper-*.png`, commit ac89b8c of 2 Dec 2026)
+
+## Additional CI figures (December 2026)
+`python figs.py ci_campania ci_eifel` builds `out/ci_campania.*` (Campania map and Castelcivita Cave in the graph) and `out/ci_eifel.*` (West Eifel map on GÜK250, schematic cores AU3/AU4/DE3, Auel Maar close-up, AU3 in the graph). Inputs: `data/ci_findspots.ttl`, `data/osm_*.json` (see `data/overpass_queries.md`), `data/wevf_geology.json`. The MIS modelling figure (`mis_model`) is kept as a reserve for an appendix.

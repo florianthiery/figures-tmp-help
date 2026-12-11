@@ -127,13 +127,26 @@ additions:
   notes:
   - 'v2 Fig. 14. New: a stalagmite as a node linked to the CIDOC CRM family, its cave, Wikidata, DOIs, ORCID and its repository; the link to PeriodO is planned and not yet in the graph'
 proposals:
-- id: p-mis-model
-  title: "How the beginning of a marine isotope stage is modelled (MIS 5)"
-  section: "§4 Modular pipelines, instead of v2 Fig. 4"
-  replaces: paper-mis-depths
+- id: p-ci-campania
+  title: "Campanian Ignimbrite: source region and the nearest archaeological site in the graph"
+  section: "§5 Use cases, additional figure before the eruption figure (v2 Fig. 13)"
+  new: ci_campania
+  notes:
+  - 'Additional figure (the paper gets one figure more). (A) OSM map of Campania with the Phlegraean Fields, the 34 Campanian tephra findspots and distance rings as in the CI map (v2 Fig. 12); none of them is archaeological, the nearest archaeological site is Castelcivita Cave, number 1 in the CI map, 98 km away. (B) That site in the graph: geology and archaeology meet in one node (CIArchaeologicalSite and CIFindspot, CRMarchaeo stratigraphic volume unit, spatial type cave, two literature references, Wikidata and OSM links, provenance)'
+  - 'All values are read from data/ci_findspots.ttl and data/osm_campania.json; literature in the node: Fedele et al., 2008 and Giaccio et al., 2008 (both are in the graph as literals, neither is in references.bib of v2 yet, so both must be added if the figure is cited in the caption)'
+- id: p-ci-eifel
+  title: "Campanian Ignimbrite in the West Eifel: three cores and the graph of one of them"
+  section: "§5 Use cases, additional figure after the Campania figure"
+  new: ci_eifel
+  notes:
+  - 'Additional figure, replaces the role of the old poster map (Fig. 11). (A) West Eifel Volcanic Field on OSM with the Quaternary volcanic units of the BGR GÜK250 (classification of Fiona Schenk, petrography-classification), volcanoes and maar lakes as mapped in OSM, cores E1 to E3. (B) Schematic cores AU3, AU4, DE3 with the depth of the CI tephra (green: green clinopyroxenes; dashed: distorted grains) after Schenk et al. (2024), Fig. 3. (C) Auel Maar, E1 and E2 only 45 m apart. (D) E1 (AU3) in the graph'
+  - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); the dashed intervals were read off Fig. 3 of that paper and are approximate, to be checked against the paper'
+  - 'Required credit on the figure: geology GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL)'
+reserve:
+- id: r-mis
+  title: "Marine isotope stages (appendix, art): depth table and modelling figure"
+  section: "Reserve, not in the paper at present; both variants kept for an appendix or the supplement"
+  old: paper-mis-depths
   new: mis_model
   notes:
-  - 'Replaces the depth table (v2 Fig. 4): the paragraph it supports is about two disagreeing sources, and the figure now shows how the graph keeps both. (A) age: Railsback et al. 2015 lead, LR04 stays as the alternative; (B) the leading age carried into depth, one assignment per timescale'
-  - 'Every value is read from data/mis5_subset.ttl (subset of GeoScience-FAIRification-LOD, commit d00afd4); assertions check that all five depth assignments derive from the leading age and use linear interpolation'
-  - 'The spread over all 19 stages that the old figure showed (2 to 69 m) would move into a short sentence or the supplement; only MIS 5 is shown here'
-  - 'Where it goes in the paper is open (Section 4 or Section 5)'
+  - 'v2 Fig. 4 (table of the depth of every stage on five EPICA timescales) and the modelling alternative (MIS 5 only): the stage, two age assignments, five depth assignments with chronology and linear interpolation'
