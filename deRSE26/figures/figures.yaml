@@ -8,20 +8,24 @@ figures:
   caption_old: Scheme of the Federated Knowledge Graph Ecosystem. Licence -- Florian Thiery & Andreas Noback, CC BY 4.0
   notes:
   - 'Source: thiery_stones_2026, Fig. 1'
-  - 'Typo Publikation corrected by Flo (OA Publication), margin enlarged on all sides; the figure is his own drawing, so it is only re-exported here (2400 px wide)'
+  - Typo Publikation corrected by Flo (OA Publication), margin enlarged on all sides; the figure is his own drawing, so it is only re-exported here (2400 px wide)
 - n: 2
   old: ogham-wikidata.jpg
   section: §5.1 Wikidata
   status: done
   title: Ogham stone in Wikidata and the fuzzy-sl Wikibase
   new: fig2_ogham_ciic81
-  caption_old: Ogham Stone CIIC 81 and its spatial locations in Wikidata and the fuzzy-sl Wikibase. Licence -- Florian Thiery, CC BY 4.0; (A) Wikidata Community,
-    Public Domain; (B) Florian Thiery, CC BY-NC-SA 4.0; (C/E) Research Squirrel Engineers Network, CC BY 4.0; (E) \copyright~\'O R\'{\i}ord\'ain and Ryan; (F) OpenStreetMap Contributors, Open Database License.
+  caption_old: Ogham Stone CIIC 81 and its spatial locations in Wikidata and the fuzzy-sl Wikibase. Licence -- Florian Thiery, CC BY 4.0; (A) Wikidata Community, Public Domain; (B) Florian Thiery, CC BY-NC-SA
+    4.0; (C/E) Research Squirrel Engineers Network, CC BY 4.0; (E) \copyright~\'O R\'{\i}ord\'ain and Ryan; (F) OpenStreetMap Contributors, Open Database License.
   notes:
-  - "Reviewer C (Section 5, Figure 2): goal unclear, images should be separated and explained. New layout: one frame per location (present location, findspot); evidence on the left, Wikidata and fuzzy-sl statements as mini graphs"
-  - "All statements are read from data: Wikidata item Q130529871 (physical stone; data/wd, labels_ciic81.json, fetched by fetch_wd_ogham.py) and fuzzy-sl Wikibase item Q74 (data/wb/Q74.json). Typos in the Wikibase data corrected in the figure: servey, exhebition (also Q76 label Exhebition Place) - please fix in the Wikibase; the long certainty description of the findspot is shortened ([...])"
-  - "Panels of the old figure: B is now A (photo, under the Wikidata graph of frame 1), D is now B (section of the map, under the Wikidata graph of frame 2); A, C, E became the graphs; F (OpenStreetMap) is dropped; the round letter marks were removed from the cut-outs (data/ogham, made by prep_ogham.py from img/ogham-wikidata.jpg)"
-  - "To check: the text of 5.1 says that the stones inherit the townland centroid as P625, the figure shows two stone-specific coordinates for CIIC 81 (Wikidata: concept item Q69385424 has only the townland centroid 51.816389/-8.761667, the two coordinates are on the physical item Q130529871)"
+  - 'Reviewer C (Section 5, Figure 2): goal unclear, images should be separated and explained. New layout: one frame per location (present location, findspot); evidence on the left, Wikidata and fuzzy-sl
+    statements as mini graphs'
+  - 'All statements are read from data: Wikidata item Q130529871 (physical stone; data/wd, labels_ciic81.json, fetched by fetch_wd_ogham.py) and fuzzy-sl Wikibase item Q74 (data/wb/Q74.json). Typos in the
+    Wikibase data corrected in the figure: servey, exhebition (also Q76 label Exhebition Place) - please fix in the Wikibase; the long certainty description of the findspot is shortened ([...])'
+  - 'Panels of the old figure: B is now A (photo, under the Wikidata graph of frame 1), D is now B (section of the map, under the Wikidata graph of frame 2); A, C, E became the graphs; F (OpenStreetMap)
+    is dropped; the round letter marks were removed from the cut-outs (data/ogham, made by prep_ogham.py from img/ogham-wikidata.jpg)'
+  - 'To check: the text of 5.1 says that the stones inherit the townland centroid as P625, the figure shows two stone-specific coordinates for CIIC 81 (Wikidata: concept item Q69385424 has only the townland
+    centroid 51.816389/-8.761667, the two coordinates are on the physical item Q130529871)'
 - n: 3
   old: fuzzy-sl_Wikibase.jpg
   section: §5.2 fuzzy-sl
@@ -39,8 +43,8 @@ figures:
   status: done
   title: Campanian Ignimbrite findspots in the fuzzy-sl Wikibase
   new: fig4_ci_findspots
-  caption_old: 'Geospatial modelling of Campanian Ignimbrite Findspots within the fuzzy-sl Wikibase. Licence -- Florian Thiery & Fiona Schenk, CC BY 4.0;
-    OSM maps: OpenStreetMap Contributors, Open Database License.'
+  caption_old: 'Geospatial modelling of Campanian Ignimbrite Findspots within the fuzzy-sl Wikibase. Licence -- Florian Thiery & Fiona Schenk, CC BY 4.0; OSM maps: OpenStreetMap Contributors, Open Database
+    License.'
   notes:
   - 'v3: archaeology vs. other, Auel Maar AU3 from the static Wikibase copy, minimap'
   - Static Wikibase has 19 CI items, the graph 74
@@ -49,21 +53,22 @@ figures:
   section: §5.3 BB-5KBC
   status: done
   title: The bb5kbc ontology (spatial part)
-  new: fig5_bb5kbc_spatial
+  new: fig5_bb5kbc_spatial_osm
   caption_old: The bb5kbc Ontology. Licence -- Florian Thiery & Sophie C. Schmidt, CC BY 4.0.
   notes:
-  - "Redrawn from data/bb5kbc-bundle.ttl (bb-5kbc-public, commit c2e989b, 2026-09-15; 540 findspots); the old picture was a Mermaid class diagram"
-  - "Example findspot: Seelow 20 (site_80). The bundle still stores hatGenauigkeit 0.0; the figure shows +-1000 m (published coordinates rounded to 2 decimals, JCM 2026 slides) and a precision of +-0.01 degrees, which is not in the data yet: update bb-5kbc-public and re-check the figure"
-  - "Geo focus: only the spatial classes (Fundstelle, Gemeinde, Kreis, Bundesland, Land, Point, GeoreferenzierungsAktivitaet); the non-geo classes are omitted and could go into a supplement version"
-  - "The data model has changed since the old picture (geo:hasGeometry, fsl certainty and location type, georeferencing activity); every property is asserted against the bundle"
+  - Redrawn from data/bb5kbc-bundle.ttl (bb-5kbc-public, commit c2e989b, 2026-09-15; 540 findspots); the old picture was a Mermaid class diagram
+  - 'Example findspot: Seelow 20 (site_80). The bundle still stores hatGenauigkeit 0.0; the figure shows +-1000 m (published coordinates rounded to 2 decimals, JCM 2026 slides) and a precision of +-0.01
+    degrees, which is not in the data yet: update bb-5kbc-public and re-check the figure'
+  - 'Geo focus: only the spatial classes (Fundstelle, Gemeinde, Kreis, Bundesland, Land, Point, GeoreferenzierungsAktivitaet); the non-geo classes are omitted and could go into a supplement version'
+  - The data model has changed since the old picture (geo:hasGeometry, fsl certainty and location type, georeferencing activity); every property is asserted against the bundle
+  - 'Base map redrawn from OpenStreetMap data (Overpass export): coast, state borders, rivers and towns; the OSM credit is printed in the figure'
 - n: 6
   old: taxonomy.png
   section: §5.4 Pipeline
   status: done
   title: Ontology scheme of the palaeoclimate pipeline
   new: fig6_place_taxonomy
-  caption_old: Ontology Scheme of the Palaeoclimate Data Processing Pipeline (GeoSciece-FAIRification-LOD). Licence -- Florian Thiery & Fiona Schenk, CC
-    BY 4.0.
+  caption_old: Ontology Scheme of the Palaeoclimate Data Processing Pipeline (GeoSciece-FAIRification-LOD). Licence -- Florian Thiery & Fiona Schenk, CC BY 4.0.
   notes:
   - 'Slice: place classes and geometry pattern; the full scheme could move to the supplement'
   - '"GeoSciece" typo disappears with the new figure'
@@ -83,8 +88,8 @@ figures:
   status: keep
   title: Big Exchange meta path
   new: null
-  caption_old: The meta path connecting two materials through finds of these materials that are found in sites with geolocations that share a spatially
-    similar geolocation. Licence -- Mattis thor Straten et al., CC BY 4.0.
+  caption_old: The meta path connecting two materials through finds of these materials that are found in sites with geolocations that share a spatially similar geolocation. Licence -- Mattis thor Straten
+    et al., CC BY 4.0.
   notes:
   - From thor Straten et al. (CC BY 4.0); keeps its own look
 - n: 9
@@ -93,31 +98,33 @@ figures:
   status: done
   title: ArNO ontology modules
   new: fig9_arno_modules
-  caption_old: The ontologies combined in the ArNO ontology grouped by the concept domain they are used for. Licence -- Mattis thor Straten et al., CC BY
-    4.0.
+  caption_old: The ontologies combined in the ArNO ontology grouped by the concept domain they are used for. Licence -- Mattis thor Straten et al., CC BY 4.0.
   notes:
-  - "1:1 redraw of the original after the screenshot Flo supplied (the 644 px file was transparent and showed no ontology names): hexagon, six domains and the twelve ontology names (FOAF, CRMdig, PROV-O, dcterms, BIBO, OWL-TIME, EDTF, GeoSPARQL, Pleiades, UBERON, GSSO, PATO) at the original positions; Fira Sans Bold in the original blue (#2f5597) for the domains; at Flo's request the ontology names are larger and bold, the core is dark blue (#1f3a6b) and the six sectors alternate in two pastel blues; opaque white background"
-  - "The original is by Mattis thor Straten et al. (CC BY 4.0): say in the caption that it is redrawn after the original, and let him look at it"
+  - '1:1 redraw of the original after the screenshot Flo supplied (the 644 px file was transparent and showed no ontology names): hexagon, six domains and the twelve ontology names (FOAF, CRMdig, PROV-O,
+    dcterms, BIBO, OWL-TIME, EDTF, GeoSPARQL, Pleiades, UBERON, GSSO, PATO) at the original positions; Fira Sans Bold in the original blue (#2f5597) for the domains; at Flo''s request the ontology names
+    are larger and bold, the core is dark blue (#1f3a6b) and the six sectors alternate in two pastel blues; opaque white background'
+  - 'The original is by Mattis thor Straten et al. (CC BY 4.0): say in the caption that it is redrawn after the original, and let him look at it'
 - n: 10
   old: ARNONetworkSchema.png
   section: §5.7 HIN to KG
   status: done
   title: Mapping of HIN node types to ArNO classes
   new: fig10_arno_spatial
-  caption_old: The mapping of the spatial node types of the HIN networks schema (on the right) to the hierarchical ArNO ontology classes. Licence -- Mattis
-    thor Straten et al., CC BY 4.0.
+  caption_old: The mapping of the spatial node types of the HIN networks schema (on the right) to the hierarchical ArNO ontology classes. Licence -- Mattis thor Straten et al., CC BY 4.0.
   notes:
   - Redrawn from data/ArNO.ttl (commit 5b1ad40) and poseidon2lod; the old picture mixed a Protege screenshot with a slide
-  - "Differences to the old picture (to be checked with Mattis thor Straten): only the Discovery Site has a geometry in poseidon2lod (the old picture also gave the Site a WKT point); ArNO.ttl spells disovery in the label of foundAtDiscoverySite (corrected in the figure)"
-  - "Licence of the old picture: Mattis thor Straten et al., CC BY 4.0; the new figure is a redraw, say so in the caption"
+  - 'Differences to the old picture (to be checked with Mattis thor Straten): only the Discovery Site has a geometry in poseidon2lod (the old picture also gave the Site a WKT point); ArNO.ttl spells disovery
+    in the label of foundAtDiscoverySite (corrected in the figure)'
+  - 'Licence of the old picture: Mattis thor Straten et al., CC BY 4.0; the new figure is a redraw, say so in the caption'
 additions:
 - id: z2
-  new: z2_one_stone_five_models
-  title: One Ogham stone in five modelling styles
+  new: z2_one_stone_six_models
+  title: One Ogham stone in six modelling styles
   section: §3 or §4 (placement open)
   status: done
   notes:
   - Panel A read from data/wd/ (fetch_wd.py, run on the Windows machine)
+  - Six models (Wikidata, fuzzy-sl Wikibase, RDF/GeoSPARQL, LPG, HIN, SPARQL-ready); OpenStreetMap map column, credit printed in the figure
 - id: z3
   new: z3_showcase_map
   title: Where the showcases are
