@@ -63,16 +63,22 @@ def build():
     cv = g.Canvas()
     W, pad, gap = 1016, 18, 16
     cw = (W - 2 * pad - 2 * gap) / 3
-    # --- heading of the whole figure (NFDI context)
-    ht = need(W - 60, "NFDI Working Group Research Software Engineering", ["Research Software Engineering in the Research Data Infrastructure (RDI)"], pad=22)
-    cv.add(cbox(0, 0, W, ht, "NFDI Working Group Research Software Engineering", ["Research Software Engineering in the Research Data Infrastructure (RDI)"], MUTE, "#ffffff", ink=MUTE_INK, sw=2), 0, 0, W, ht)
-    y = ht + 18
-    # --- ONE grey block with all other activities
-    rows = [("Cross-cutting topics", [("Research Software Metadata", []), ("Research Software (Quality) Criteria", []), ("Research Software Infrastructure / Archiving", [])]),
-            ("Supporting activities", [("RSE Training + Guidelines", []), ("RSE Community", [])])]
-    gy = y
-    head = 40
-    y = gy + head
+    SHAFT = "#d5dae1"
+    # --- heading (NFDI context)
+    HT, HB = "NFDI Working Group Research Software Engineering", ["Research Software Engineering in the Research Data Infrastructure (RDI)"]
+    ht = need(W, HT, HB, pad=22)
+    cv.add(cbox(0, 0, W, ht, HT, HB, MUTE, "#ffffff", ink=MUTE_INK, sw=2), 0, 0, W, ht)
+    # --- the three pillars, labelled in bold above
+    ly = ht + 34
+    cv.add(g.text(W / 2, ly, "Pillars", 19, bold=True, anchor="middle"), 0, ht, W, ly + 8)
+    py_ = ly + 16
+    pil = [("Research Software", ["as Research Data"]), ("Research Software", ["as FAIRification Service"]), ("Research Software", ["as NFDI Basic Service"])]
+    ph = max(need(cw, t, b, pad=30) for t, b in pil)
+    # --- grey block (no title): cross-cutting topics + supporting activities
+    rows = [("Cross-cutting topics", [("Research Software", ["Metadata"]), ("Research Software", ["(Quality) Criteria"]), ("Research Software", ["Infrastructure & Archiving"])]),
+            ("Supporting activities", [("RSE Training & Guidelines", []), ("RSE Community", [])])]
+    gy = py_ + ph + 34
+    y = gy + 12
     placed = []
     for label, chips in rows:
         n = len(chips)
@@ -80,48 +86,34 @@ def build():
         h = max(need(w, t, b, pad=26) for t, b in chips)
         placed.append((label, y, h, w, chips))
         y += 22 + h + 12
-    gh = y - gy + 6
-    cv.add(g.rect(0, gy, W, gh, fill=MUTE_BG, stroke=MUTE, sw=2, rx=12), 0, gy, W, gy + gh)
-    t = "Other activities of the Working Group"
-    cv.add(g.text(W / 2, gy + 27, t, 17, bold=True, fill=MUTE_INK, anchor="middle"), 0, gy, W, gy + head)
-    for label, ry, h, w, chips in placed:
-        cv.add(g.text(pad + 4, ry + 16, label, 14, fill=MUTE_INK), pad, ry, pad + 200, ry + 20)
-        for i, (t, b) in enumerate(chips):
-            x = pad + i * (w + gap)
-            cv.add(cbox(x, ry + 22, w, h, t, b, MUTE, CHIP_BG, ink=MUTE_INK, sw=2), x, ry + 22, x + w, ry + 22 + h)
-    # --- interplay arrows
-    ay0 = gy + gh
-    ym = ay0 + 62
-    ac = "#5b6472"
-    cv.add(fs._arrow(W / 2 - 60, ay0 + 2, W / 2 - 60, ym - 2, ac, 3), W / 2 - 72, ay0, W / 2 - 48, ym)
-    cv.add(fs._arrow(W / 2 + 60, ym - 2, W / 2 + 60, ay0 + 2, ac, 3), W / 2 + 48, ay0, W / 2 + 72, ym)
-    # --- marketplace (the only coloured part)
+    gh = y - gy + 2
+    ym = gy + gh + 34
     lv = [("Generic Level", ["reach across all disciplines:", "Wikidata, find.software"], FOUR_STEPS[0]["color"]),
           ("NFDI Level", ["shared standards, crosswalks,", "links between consortia"], FOUR_STEPS[1]["color"]),
           ("Domain Level", ["task vocabulary and curation:", "chublets.software"], FOUR_STEPS[2]["color"])]
     ibw = (W - 2 * pad - 2 * gap) / 3
     ih = max(need(ibw, t, ls, pad=34) for t, ls, _ in lv)
     mh = 52 + ih + pad
+    # pillar shafts run behind block and marketplace frame (everything rests on them)
+    for i in range(3):
+        x = pad + i * (cw + gap)
+        cv.add(g.rect(x + 14, py_ + ph - 6, cw - 28, ym - (py_ + ph - 6) + 4, fill=SHAFT), x, py_, x + cw, ym)
+    for i, (t, b) in enumerate(pil):
+        x = pad + i * (cw + gap)
+        cv.add(cbox(x, py_, cw, ph, t, b, "#6b7686", CHIP_BG, ink=INK, sw=2.5), x, py_, x + cw, py_ + ph)
+    cv.add(g.rect(0, gy, W, gh, fill=MUTE_BG, stroke=MUTE, sw=2, rx=12), 0, gy, W, gy + gh)
+    for label, ry, h, w, chips in placed:
+        cv.add(g.text(pad + 4, ry + 16, label, 14, fill=MUTE_INK), pad, ry, pad + 200, ry + 20)
+        for i, (t, b) in enumerate(chips):
+            x = pad + i * (w + gap)
+            cv.add(cbox(x, ry + 22, w, h, t, b, MUTE, CHIP_BG, ink=MUTE_INK, sw=2), x, ry + 22, x + w, ry + 22 + h)
+    # --- marketplace (the only coloured part)
     c = FOUR_STEPS[3]["color"]
     cv.add(g.rect(0, ym, W, mh, fill="#d9e4ee", stroke=c, sw=4, rx=12), 0, ym, W, ym + mh)
     cv.add(g.text(W / 2, ym + 33, "Research Software Marketplace", 20, bold=True, anchor="middle"), 0, ym, W, ym + 48)
     for i, (t, ls, col) in enumerate(lv):
         x = pad + i * (ibw + gap)
         cv.add(cbox(x, ym + 52, ibw, ih, t, ls, col, fs.tint(col, 0.9), sw=4 if i == 2 else 2.5), x, ym + 52, x + ibw, ym + 52 + ih)
-    # --- the three pillars everything rests on (foundation, arrows point up)
-    py_ = ym + mh + 56
-    pil = [("Research Software", ["as Research Data"]), ("Research Software", ["as FAIRification Service"]), ("Research Software", ["as NFDI Basic Service"])]
-    ph = max(need(cw, t, b, pad=30) for t, b in pil)
-    for i, (t, b) in enumerate(pil):
-        x = pad + i * (cw + gap)
-        cx = x + cw / 2
-        cv.add(fs._arrow(cx, py_ - 2, cx, ym + mh + 2, ac, 3), cx - 12, ym + mh, cx + 12, py_)
-    fy = py_ + ph + 18
-    cv.add(g.rect(0, py_ - 14, W, ph + 28 + 30, fill="#e3e7ec", stroke=MUTE, sw=2, rx=12), 0, py_ - 14, W, fy + 30)
-    for i, (t, b) in enumerate(pil):
-        x = pad + i * (cw + gap)
-        cv.add(cbox(x, py_, cw, ph, t, b, "#6b7686", CHIP_BG, ink=INK, sw=2.5), x, py_, x + cw, py_ + ph)
-    cv.add(g.text(W / 2, py_ + ph + 22, "The three pillars of the Working Group", 14, fill=MUTE_INK, anchor="middle"), 0, py_ + ph, W, py_ + ph + 28)
     return cv
 
 
