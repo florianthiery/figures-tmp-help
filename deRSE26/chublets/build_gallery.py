@@ -6,7 +6,7 @@ import html, os, shutil, sys, yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = yaml.safe_load(open(os.path.join(HERE, 'figures.yaml'), encoding='utf8'))
 C = yaml.safe_load(open(os.path.join(HERE, 'captions.yaml'), encoding='utf8'))
-CP = {}
+CP = yaml.safe_load(open(os.path.join(HERE, 'captions_proposed.yaml'), encoding='utf8'))
 CO = yaml.safe_load(open(os.path.join(HERE, 'captions_old.yaml'), encoding='utf8'))
 FONTS = os.path.join(HERE, '..', 'geographs', 'fonts')
 E = html.escape
