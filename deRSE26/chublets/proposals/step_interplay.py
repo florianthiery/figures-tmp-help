@@ -61,6 +61,9 @@ def build():
     arrow(cv, [(R(3), Y[2] + H / 2), (L(4), Y[2] + H / 2)])
     # federation: the Wikibase refers to Wikidata
     arrow(cv, [(X[4] + W / 2, Y[2] + H), (X[4] + W / 2, Y[3])])
+    # the static pages link to Wikidata: around the Wikibase on the right
+    ox = R(4) + 44
+    arrow(cv, [(R(4), Y[0] + H / 2), (ox, Y[0] + H / 2), (ox, Y[3] + H / 2), (R(4), Y[3] + H / 2)])
     # route: from the sources, down to the route, across to Wikidata
     arrow(cv, [(X[0] + W / 2, Y[1] + H), (X[0] + W / 2, Y[3])])
     arrow(cv, [(R(0), Y[3] + H / 2), (L(4), Y[3] + H / 2)])
