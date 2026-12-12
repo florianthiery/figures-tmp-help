@@ -17,7 +17,9 @@ TS, BS = 18, 15.5   # title / body size
 
 
 def lines_of(w, title, body, tsize=TS, size=BS):
-    tl = g.wrap(title, tsize, w - 24, bold=True) if title else []
+    tl = []
+    for t in ([title] if isinstance(title, str) else title or []):
+        tl += g.wrap(t, tsize, w - 24, bold=True)
     bl = []
     for ln in body:
         bl += g.wrap(ln, size, w - 24)
@@ -75,7 +77,7 @@ def build():
     pil = [("Research Software", ["as Research Data"]), ("Research Software", ["as FAIRification Service"]), ("Research Software", ["as NFDI Basic Service"])]
     ph = max(need(cw, t, b, pad=30) for t, b in pil)
     # --- grey block (no title): cross-cutting topics + supporting activities
-    rows = [("Cross-cutting topics", [("Research Software", ["Metadata"]), ("Research Software", ["(Quality) Criteria"]), ("Research Software", ["Infrastructure & Archiving"])]),
+    rows = [("Cross-cutting topics", [(["Research Software", "Metadata"], []), (["Research Software", "(Quality) Criteria"], []), (["Research Software", "Infrastructure & Archiving"], [])]),
             ("Supporting activities", [("RSE Training & Guidelines", []), ("RSE Community", [])])]
     gy = py_ + ph + 34
     y = gy + 12
@@ -87,7 +89,7 @@ def build():
         placed.append((label, y, h, w, chips))
         y += 22 + h + 12
     gh = y - gy + 2
-    ym = gy + gh + 34
+    ym = gy + gh + 56
     lv = [("Generic Level", ["reach across all disciplines:", "Wikidata, find.software"], FOUR_STEPS[0]["color"]),
           ("NFDI Level", ["shared standards, crosswalks,", "links between consortia"], FOUR_STEPS[1]["color"]),
           ("Domain Level", ["task vocabulary and curation:", "chublets.software"], FOUR_STEPS[2]["color"])]
@@ -107,6 +109,10 @@ def build():
         for i, (t, b) in enumerate(chips):
             x = pad + i * (w + gap)
             cv.add(cbox(x, ry + 22, w, h, t, b, MUTE, CHIP_BG, ink=MUTE_INK, sw=2), x, ry + 22, x + w, ry + 22 + h)
+    # --- interplay arrows between block and marketplace, in the gaps between the pillar shafts
+    xa, xb = pad + cw + gap / 2, pad + 2 * cw + 1.5 * gap
+    cv.add(fs._arrow(xa, gy + gh + 2, xa, ym - 2, "#5b6472", 3), xa - 12, gy + gh, xa + 12, ym)
+    cv.add(fs._arrow(xb, ym - 2, xb, gy + gh + 2, "#5b6472", 3), xb - 12, gy + gh, xb + 12, ym)
     # --- marketplace (the only coloured part)
     c = FOUR_STEPS[3]["color"]
     cv.add(g.rect(0, ym, W, mh, fill="#d9e4ee", stroke=c, sw=4, rx=12), 0, ym, W, ym + mh)
