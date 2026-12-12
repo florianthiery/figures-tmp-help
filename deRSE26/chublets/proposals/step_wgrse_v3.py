@@ -123,5 +123,16 @@ def build():
     return cv
 
 
+def flatten(name):
+    """PNG of the redrawn figures of this revision: always on a white background."""
+    from PIL import Image
+    p = Path(__file__).resolve().parent.parent / "img" / f"{name}.png"
+    im = Image.open(p).convert("RGBA")
+    bg = Image.new("RGBA", im.size, "white")
+    bg.alpha_composite(im)
+    bg.convert("RGB").save(p)
+
+
 if __name__ == "__main__":
     print(g.save(NAME, build()))
+    flatten(NAME)

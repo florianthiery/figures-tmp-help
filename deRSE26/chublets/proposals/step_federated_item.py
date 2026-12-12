@@ -48,6 +48,13 @@ def build():
     e = ents[SRC]
     cv = g.Canvas()
     # --- Wikibase interface: tabs, title, description (drawn in the style of the Wikibase item page)
+    bar = ""
+    for dy in (6, 14, 22):
+        bar += g.line([(0, dy), (22, dy)], INK, sw=2.4)
+    bar += g.text(40, 22, "Chublets", 17, bold=True, fill="#6a4fa3")
+    bar += g.rect(230, 0, 520, 30, fill="#ffffff", stroke="#8a8f98", sw=1.5)
+    bar += g.text(248, 21, "Search Chublets", 14, fill="#72777d") + g.rect(660, 0, 90, 30, fill="#f8f9fa", stroke="#8a8f98", sw=1.5)
+    bar += g.text(705, 21, "Search", 14, bold=True, fill=INK, anchor="middle")
     out = g.text(0, 20, "Item", 14, fill=INK) + g.text(g.text_w("Item", 14) + 22, 20, "Discussion", 14, fill=LINK)
     out += g.line([(0, 30), (g.text_w("Item", 14), 30)], INK, sw=2)
     rx = W
@@ -69,8 +76,9 @@ def build():
     out += g.text(0, 162, "Alligator", 14.5, fill=MUTED)
     out += tri(2, 186, 4.5, down=True) + g.text(18, 194, "In more languages", 13, fill=LINK)
     out += g.text(W - 26 - g.text_w("edit", 13.5), 118, "edit", 13.5, fill=LINK) + pencil(W - 24 - g.text_w("edit", 13.5) - 18, 108)
-    cv.add(out, 0, 0, W, 204)
-    y = 244
+    out = bar + '<g transform="translate(0,56)">' + out + "</g>"
+    cv.add(out, 0, 0, W, 260)
+    y = 300
     cv.add(g.text(0, y, "Statements", 26, bold=True, fill=INK), 0, y - 26, W, y + 6)
     y += 22
     for name in SHOWN:
@@ -108,5 +116,16 @@ def build():
     return cv
 
 
+def flatten(name):
+    """PNG of the redrawn figures of this revision: always on a white background."""
+    from PIL import Image
+    p = Path(__file__).resolve().parent.parent / "img" / f"{name}.png"
+    im = Image.open(p).convert("RGBA")
+    bg = Image.new("RGBA", im.size, "white")
+    bg.alpha_composite(im)
+    bg.convert("RGB").save(p)
+
+
 if __name__ == "__main__":
     print(g.save(NAME, build()))
+    flatten(NAME)

@@ -92,5 +92,5 @@ proposals:
   section: "§4 Design (replaces Fig. 7)"
   title: "Alligator (Q811) in the federated Wikibase chublets-wikibase.de, redrawn"
   notes:
-  - "Sharp redraw in the style of the official Wikibase interface (tabs, edit links, references, add value) instead of the unreadable screenshot (Reviewer B Fig. 7); federated values carry the Wikidata badge. Fig. 8 (static copy) is deliberately drawn in our own repository style, so the two look different"
+  - "Sharp redraw in the style of the official Wikibase interface (tabs, edit links, references, add value) instead of the unreadable screenshot (Reviewer B Fig. 7); federated values carry the Wikidata badge. the Wikibase site header (menu, Chublets, search) makes clear that this is a real Wikibase page; Fig. 8 (static copy) is deliberately drawn in our own repository style, so the two look different. PNG on a white background"
   - "Data from the demo CSV item Q359, which is Q811 in chublets-wikibase.de (idmap-chublets-wikibase.de.csv); generated with proposals/step_federated_item.py"
