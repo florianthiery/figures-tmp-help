@@ -11,17 +11,34 @@ import four_steps as fs  # noqa: E402
 from visuals_utils import MUTED, CATEGORY_COLORS  # noqa: E402
 
 NAME = "chublets-interplay"
-TEAL, PURPLE, BLUE, GREY = CATEGORY_COLORS[2], CATEGORY_COLORS[0], CATEGORY_COLORS[4], CATEGORY_COLORS[5]
+TEAL, PURPLE, GOLD, BLUE, GREY = CATEGORY_COLORS[2], CATEGORY_COLORS[0], CATEGORY_COLORS[1], CATEGORY_COLORS[4], CATEGORY_COLORS[5]
 W, H, GX = 250, 96, 62
 X = [i * (W + GX) for i in range(5)]
-Y = [0, 150, 300, 470]            # build row, main row, push row, Wikidata row
+Y = [44, 194, 344, 514, 664]            # build row, main row, push row, Wikidata row
 TS, DS = 17, 14.5
 
 
-def box(cv, x, y, title, lines, col):
+def box(cv, x, y, title, lines, col, dash=None):
     """Same box style as the former architecture figure: tinted fill, coloured frame, dark text."""
-    svg, _ = fs._box(x, y, W, title, lines, col, fill=0.9, size=15.5, min_h=H)
+    if dash is None:
+        svg, _ = fs._box(x, y, W, title, lines, col, fill=0.9, size=15.5, min_h=H)
+    else:  # planned component: same look, dashed frame
+        svg = g.rect(x, y, W, H, fill=fs.tint(col, 0.9), stroke=col, sw=2.5, rx=10, dash=dash)
+        yy = y + 14 + 18 * 0.85
+        svg += g.text(x + W / 2, yy, title, 18, bold=True, fill=fs.INK, anchor="middle")
+        yy += 18 + 8
+        for ln in lines:
+            svg += g.text(x + W / 2, yy, ln, 15.5, fill=fs.INK, anchor="middle")
+            yy += 21.5
     cv.add(svg, x, y, x + W, y + H)
+
+
+def frame(cv, x0, y0, x1, y1, col, title, sub):
+    """Light group frame (Outputs) drawn behind its boxes."""
+    svg = g.rect(x0, y0, x1 - x0, y1 - y0, fill=fs.tint(col, 0.97), stroke=col, sw=1.6, rx=14, dash="7 5")
+    svg += g.text(x0 + 16, y0 + 24, title, 18, bold=True, fill=col, anchor="start")
+    svg += g.text(x0 + 16 + 82, y0 + 24, sub, 15.5, fill=fs.INK, anchor="start")
+    cv.add(svg, x0, y0, x1, y1)
 
 
 def arrow(cv, pts, dash=None):
@@ -37,6 +54,9 @@ def arrow(cv, pts, dash=None):
 
 def build():
     cv = g.Canvas()
+    frame(cv, X[3] - 22, Y[0] - 38, X[4] + W + 22, Y[2] + H + 18, BLUE, "Outputs", "Wikibase prototype, static site, RDF and SPARQL")
+    box(cv, X[2], Y[0], "Data model", ["168 properties, 13 classes,", "Wikidata links"], GOLD)
+    box(cv, X[4], Y[4], "Discovery (planned)", ["through Wikidata", "to find.software"], GREY, dash="9 6")
     box(cv, X[0], Y[1], "Sources", ["open-archaeo CSV,", "Wikidata entities"], TEAL)
     box(cv, X[1], Y[1], "Importers", ["Python"], PURPLE)
     box(cv, X[2], Y[1], "Tables", ["entities, statements,", "references, merges"], PURPLE)
@@ -64,6 +84,10 @@ def build():
     # route: from the sources, down to the route, across to Wikidata
     arrow(cv, [(X[0] + W / 2, Y[1] + H), (X[0] + W / 2, Y[3])])
     arrow(cv, [(R(0), Y[3] + H / 2), (L(4), Y[3] + H / 2)])
+    # the data model gives the tables their structure
+    arrow(cv, [(X[2] + W / 2, Y[0] + H), (X[2] + W / 2, Y[1])])
+    # planned: discovery through Wikidata
+    arrow(cv, [(X[4] + W / 2, Y[3] + H), (X[4] + W / 2, Y[4])])
     return cv
 
 
