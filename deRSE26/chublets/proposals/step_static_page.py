@@ -17,7 +17,7 @@ DEMO = Path(os.environ.get("CHUBLETS_DEMO", model_data.DEMO))
 BG, SURF, HEAD, TEXT, MUTED, BORDER, SOFT = "#FBF7F4", "#FFFFFF", "#EFE3DC", "#2B1B24", "#6A5560", "#C9B7AE", "#E0D2CA"
 PRIMARY, LINK, DOT = "#8E3A63", "#7A3157", "#C2B0A8"
 SB, W = 150, 1060
-SHOWN = ["instance of", "Wikidata equivalent", "collection", "developer"]
+SHOWN = ["instance of", "Wikidata equivalent", "collection", "developer", "readable file format", "writable file format"]
 
 
 def item_statements(D, item):
@@ -110,7 +110,7 @@ def build():
     cv.add(g.text(MX, y, "Statements", 26, fill=PRIMARY), MX, y - 26, W, y + 8)
     y += 20
     ROW = 62
-    for name in SHOWN:
+    for name in sorted(SHOWN, key=lambda n: int(prop_id[n][1:])):
         ss = by[name]
         rows = []
         for s in ss:
@@ -139,7 +139,7 @@ def build():
         cv.add(out, MX, y, W, y + h)
         y += h + 20
     rest = len(by) - len(SHOWN)
-    cv.add(g.text(MX, y + 12, f"and {rest} more kinds of statements, such as copyright license, exact match, main subject and part of", 14, italic=True, fill=MUTED), MX, y, W, y + 22)
+    cv.add(g.text(MX, y + 12, f"and {rest} more kinds of statements, such as copyright license, main subject, source code repository URL and software version identifier", 14, italic=True, fill=MUTED), MX, y, W, y + 22)
     return cv
 
 

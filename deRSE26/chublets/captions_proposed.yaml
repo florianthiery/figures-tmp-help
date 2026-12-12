@@ -3,4 +3,4 @@ wgrse-pillars-nfdi:
 federated-item:
   caption: Redrawn after the item page of Alligator (Q811) in the federated Wikibase chublets-wikibase.de (excerpt; drawn in the style of the Wikibase interface). Values marked Wikidata are federated items that stay in Wikidata. Licence – Florian Thiery, CC BY 4.0.
 static-page:
-  caption: Redrawn after the page of Alligator (Q359) in the static copy created with wikibase-static (excerpt; the layout of the static site, not the Wikibase interface). The page links to the same entity in the federated Wikibase (Q811, Figure 7). Licence – Florian Thiery, CC BY 4.0.
+  caption: Redrawn after the page of Alligator (Q359) in the static copy created with wikibase-static (excerpt; the layout of the static site, not the Wikibase interface), including the file formats that connect it to the Linked Pipes of Alligator. The page links to the same entity in the federated Wikibase (Q811, Figure 7). Licence – Florian Thiery, CC BY 4.0.

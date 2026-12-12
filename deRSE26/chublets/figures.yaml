@@ -100,5 +100,5 @@ proposals:
   title: "Alligator (Q359) in the static copy, redrawn after its page"
   notes:
   - "Drawn after the page of wikibase-static (berry colours, sidebar with the raven, download links, CIDOC CRM class, link to the same entity in chublets-wikibase.de), so it is clearly not a Wikibase page (compare Fig. 7). PNG on a white background"
-  - "Data: the demo repository n4o-rse/chublets-wikibase-demo at its current state, including merges.csv (Q381 into Q359), set with CHUBLETS_DEMO; the snapshot vendored in chublets-visuals (87c1a7d) is older and lacks the merged statements (application software, Florian Thiery, Allard Mees)"
+  - "Data: the demo repository n4o-rse/chublets-wikibase-demo at its current state (ac73444, 6 December 2026: includes the readable and writable file formats of the Alligator pipe tools, referenced to w3id.org/linkedpipes/pipe/alligator), including merges.csv (Q381 into Q359), set with CHUBLETS_DEMO; the snapshot vendored in chublets-visuals (87c1a7d) is older and lacks the merged statements (application software, Florian Thiery, Allard Mees)"
   - "Generated with proposals/step_static_page.py"
