@@ -7,24 +7,21 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import model_graphics as g  # noqa: E402
-from visuals_utils import MUTED  # noqa: E402
+import four_steps as fs  # noqa: E402
+from visuals_utils import MUTED, CATEGORY_COLORS  # noqa: E402
 
 NAME = "chublets-interplay"
-STROKE, TEAL, DATA = "#3b1a4a", "#0f766e", "#eef1f5"
-W, H, GX = 200, 92, 62
+TEAL, PURPLE, BLUE, GREY = CATEGORY_COLORS[2], CATEGORY_COLORS[0], CATEGORY_COLORS[4], CATEGORY_COLORS[5]
+W, H, GX = 250, 96, 62
 X = [i * (W + GX) for i in range(5)]
-Y = [0, 140, 280, 440]            # build row, main row, push row, Wikidata row
+Y = [0, 150, 300, 470]            # build row, main row, push row, Wikidata row
 TS, DS = 17, 14.5
 
 
-def box(cv, x, y, title, lines, fill="#ffffff", dash=None):
-    s = g.rect(x, y, W, H, fill=fill, stroke=STROKE, sw=2.4, rx=11, dash=dash)
-    cx = x + W / 2
-    top = y + (H - (TS + 6 + 18 * len(lines))) / 2 + TS * 0.8
-    s += g.text(cx, top, title, TS, bold=True, fill=STROKE, anchor="middle")
-    for i, ln in enumerate(lines):
-        s += g.text(cx, top + 8 + TS * 0.2 + 18 * (i + 1) - 6, ln, DS, fill=TEAL, anchor="middle")
-    cv.add(s, x, y, x + W, y + H)
+def box(cv, x, y, title, lines, col):
+    """Same box style as the former architecture figure: tinted fill, coloured frame, dark text."""
+    svg, _ = fs._box(x, y, W, title, lines, col, fill=0.9, size=15.5, min_h=H)
+    cv.add(svg, x, y, x + W, y + H)
 
 
 def arrow(cv, pts, dash=None):
@@ -33,22 +30,22 @@ def arrow(cv, pts, dash=None):
     n = ((xb - xa) ** 2 + (yb - ya) ** 2) ** 0.5
     ux, uy = (xb - xa) / n, (yb - ya) / n
     body = pts[:-1] + [(xb - ux * 9, yb - uy * 9)]
-    s = g.line(body, stroke=MUTED, sw=2.6, dash=dash) + g.arrowhead(xb, yb, ux, uy, size=14, fill=MUTED)
+    s = g.line(body, MUTED, sw=3.5) + g.arrowhead(xb, yb, ux, uy, 13, MUTED)
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     cv.add(s, min(xs), min(ys), max(xs), max(ys))
 
 
 def build():
     cv = g.Canvas()
-    box(cv, X[0], Y[1], "Sources", ["open-archaeo CSV,", "Wikidata entities"], fill=DATA)
-    box(cv, X[1], Y[1], "Importers", ["Python"])
-    box(cv, X[2], Y[1], "Tables", ["entities, statements,", "references, merges"], fill=DATA)
-    box(cv, X[3], Y[0], "Build", ["Python; rdflib", "under Pyodide"])
-    box(cv, X[4], Y[0], "Static copy", ["pages, search index,", "RDF, query page"], fill=DATA)
-    box(cv, X[3], Y[2], "Push", ["Python; Wikibase and", "MediaWiki Action API"])
-    box(cv, X[4], Y[2], "Wikibase prototype", ["Query Service,", "SPARQL endpoint"], fill=DATA)
-    box(cv, X[0], Y[3], "Route to Wikidata", ["Python,", "OpenRefine"])
-    box(cv, X[4], Y[3], "Wikidata", ["reference for identity", "and vocabulary"], fill=DATA)
+    box(cv, X[0], Y[1], "Sources", ["open-archaeo CSV,", "Wikidata entities"], TEAL)
+    box(cv, X[1], Y[1], "Importers", ["Python"], PURPLE)
+    box(cv, X[2], Y[1], "Tables", ["entities, statements,", "references, merges"], PURPLE)
+    box(cv, X[3], Y[0], "Build", ["Python; rdflib", "under Pyodide"], BLUE)
+    box(cv, X[4], Y[0], "Static copy", ["pages, search index,", "RDF, query page"], BLUE)
+    box(cv, X[3], Y[2], "Push", ["Python; Wikibase and", "MediaWiki Action API"], BLUE)
+    box(cv, X[4], Y[2], "Wikibase prototype", ["Query Service,", "SPARQL endpoint"], BLUE)
+    box(cv, X[0], Y[3], "Route to Wikidata", ["Python,", "OpenRefine"], GREY)
+    box(cv, X[4], Y[3], "Wikidata", ["reference for identity", "and vocabulary"], GREY)
     mid = lambda i, r: (X[i] + W / 2, Y[r] + H / 2)
     R, L = lambda i: X[i] + W, lambda i: X[i]
     ym = Y[1] + H / 2
