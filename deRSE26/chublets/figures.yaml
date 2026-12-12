@@ -85,5 +85,5 @@ proposals:
   section: "§2 Background (replaces Fig. 3)"
   title: "Pillars and cross-cutting topics of the NFDI WG RSE (all pillars kept, as one context block)"
   notes:
-  - 'All other WG RSE activities (pillars, cross-cutting topics, training, community) in ONE grey block; the marketplace is the only coloured part; labels centred on measured cap height; NFDI context named in the heading box -- answer to Reviewer B (p. 7: other WG activities distracting)'
+  - 'Cross-cutting topics, training and community in ONE grey block; the three pillars as the foundation below the marketplace (everything rests on them); the marketplace is the only coloured part; labels centred on measured cap height; NFDI context named in the heading box -- answer to Reviewer B (p. 7: other WG activities distracting)'
   - 'Generated with proposals/step_wgrse_v3.py inside a copy of chublets-visuals (87c1a7d); it uses the helpers of that repository'

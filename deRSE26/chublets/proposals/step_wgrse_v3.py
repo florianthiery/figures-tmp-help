@@ -68,8 +68,7 @@ def build():
     cv.add(cbox(0, 0, W, ht, "NFDI Working Group Research Software Engineering", ["Research Software Engineering in the Research Data Infrastructure (RDI)"], MUTE, "#ffffff", ink=MUTE_INK, sw=2), 0, 0, W, ht)
     y = ht + 18
     # --- ONE grey block with all other activities
-    rows = [("Pillars", [("Research Software", ["as Research Data"]), ("Research Software", ["as FAIRification Service"]), ("Research Software", ["as NFDI Basic Service"])]),
-            ("Cross-cutting topics", [("Research Software Metadata", []), ("Research Software (Quality) Criteria", []), ("Research Software Infrastructure / Archiving", [])]),
+    rows = [("Cross-cutting topics", [("Research Software Metadata", []), ("Research Software (Quality) Criteria", []), ("Research Software Infrastructure / Archiving", [])]),
             ("Supporting activities", [("RSE Training + Guidelines", []), ("RSE Community", [])])]
     gy = y
     head = 40
@@ -109,6 +108,20 @@ def build():
     for i, (t, ls, col) in enumerate(lv):
         x = pad + i * (ibw + gap)
         cv.add(cbox(x, ym + 52, ibw, ih, t, ls, col, fs.tint(col, 0.9), sw=4 if i == 2 else 2.5), x, ym + 52, x + ibw, ym + 52 + ih)
+    # --- the three pillars everything rests on (foundation, arrows point up)
+    py_ = ym + mh + 56
+    pil = [("Research Software", ["as Research Data"]), ("Research Software", ["as FAIRification Service"]), ("Research Software", ["as NFDI Basic Service"])]
+    ph = max(need(cw, t, b, pad=30) for t, b in pil)
+    for i, (t, b) in enumerate(pil):
+        x = pad + i * (cw + gap)
+        cx = x + cw / 2
+        cv.add(fs._arrow(cx, py_ - 2, cx, ym + mh + 2, ac, 3), cx - 12, ym + mh, cx + 12, py_)
+    fy = py_ + ph + 18
+    cv.add(g.rect(0, py_ - 14, W, ph + 28 + 30, fill="#e3e7ec", stroke=MUTE, sw=2, rx=12), 0, py_ - 14, W, fy + 30)
+    for i, (t, b) in enumerate(pil):
+        x = pad + i * (cw + gap)
+        cv.add(cbox(x, py_, cw, ph, t, b, "#6b7686", CHIP_BG, ink=INK, sw=2.5), x, py_, x + cw, py_ + ph)
+    cv.add(g.text(W / 2, py_ + ph + 22, "The three pillars of the Working Group", 14, fill=MUTE_INK, anchor="middle"), 0, py_ + ph, W, py_ + ph + 28)
     return cv
 
 
