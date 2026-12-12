@@ -1,6 +1,6 @@
 """Proposal for the revision (deRSE26): how the components of the prototype work together.
 A component diagram: boxes are components with their technology, arrows show the direction of the data, no edge labels.
-Dashed = partly in use. White PNG, English, no header or footer.
+White PNG, English, no header or footer.
 Run: python3 py/step_interplay.py"""
 from __future__ import annotations
 import sys
@@ -47,7 +47,7 @@ def build():
     box(cv, X[4], Y[0], "Static copy", ["pages, search index,", "RDF, query page"], fill=DATA)
     box(cv, X[3], Y[2], "Push", ["Python; Wikibase and", "MediaWiki Action API"])
     box(cv, X[4], Y[2], "Wikibase prototype", ["Query Service,", "SPARQL endpoint"], fill=DATA)
-    box(cv, X[0], Y[3], "Route to Wikidata", ["Python, OpenRefine;", "partly in use"], dash="9 6")
+    box(cv, X[0], Y[3], "Route to Wikidata", ["Python,", "OpenRefine"])
     box(cv, X[4], Y[3], "Wikidata", ["reference for identity", "and vocabulary"], fill=DATA)
     mid = lambda i, r: (X[i] + W / 2, Y[r] + H / 2)
     R, L = lambda i: X[i] + W, lambda i: X[i]
@@ -62,8 +62,8 @@ def build():
     # federation: the Wikibase refers to Wikidata
     arrow(cv, [(X[4] + W / 2, Y[2] + H), (X[4] + W / 2, Y[3])])
     # route: from the sources, down to the route, across to Wikidata
-    arrow(cv, [(X[0] + W / 2, Y[1] + H), (X[0] + W / 2, Y[3])], dash="9 6")
-    arrow(cv, [(R(0), Y[3] + H / 2), (L(4), Y[3] + H / 2)], dash="9 6")
+    arrow(cv, [(X[0] + W / 2, Y[1] + H), (X[0] + W / 2, Y[3])])
+    arrow(cv, [(R(0), Y[3] + H / 2), (L(4), Y[3] + H / 2)])
     return cv
 
 
