@@ -1,2 +1,2 @@
-wgrse-marketplace:
-  caption: The Research Software Marketplace of the NFDI Working Group RSE and the topics it builds on. Metadata, quality criteria and infrastructure feed the marketplace, which works on three levels; chublets.software is the domain level. Training and guidelines and the RSE community support it. Reduced from the pillar figure of the first revision. Licence – Florian Thiery / INFRA-WG-RSE, CC BY 4.0; adapted from [Thiery 2025].
+wgrse-pillars-nfdi:
+  caption: The pillars and cross-cutting topics of the NFDI Working Group RSE. The three pillars (research data, FAIRification service, NFDI basic service) run through metadata, quality criteria and infrastructure; the Research Software Marketplace works on three levels, with chublets.software at the domain level. Licence – Florian Thiery / INFRA-WG-RSE, CC BY 4.0; adapted from [Thiery 2025].

@@ -81,9 +81,9 @@ figures:
 additions: []
 proposals:
 - id: prop-fig3
-  new: wgrse-marketplace
+  new: wgrse-pillars-nfdi
   section: "§2 Background (replaces Fig. 3)"
-  title: "Marketplace and the WG RSE topics it builds on"
+  title: "Pillars and cross-cutting topics of the NFDI WG RSE (all three pillars kept)"
   notes:
-  - 'Draft for Reviewer B (p. 7): the three pillars (research data, FAIRification service, basic service) are dropped; the interplay stays, the other WG activities become supporting boxes'
-  - 'Generated with proposals/step_wgrse_reduced.py inside a copy of chublets-visuals (87c1a7d); it uses the helpers of that repository'
+  - 'Same structure as the submitted Fig. 3 (wgrse-pillars); all labels now centred horizontally and vertically, NFDI context named in the top box, marketplace frame emphasised'
+  - 'Generated with proposals/step_wgrse_v3.py inside a copy of chublets-visuals (87c1a7d); it uses the helpers of that repository'
