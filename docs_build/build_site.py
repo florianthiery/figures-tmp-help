@@ -77,6 +77,8 @@ CATALOGUE = [
              title='From Relations to Graphs: (Geo-)Spatial data in the Cultural Heritage Domain', tag='Gallery, submitted and new', yaml=('deRSE26', 'geographs')),
         dict(slug='derse26_geolod', thumb='out/paper-workflow.png', alt='geo-lod in one picture',
              title='Two Sides of the FAIR4RS Coin: Reproducible Computation and Semantic Interoperability', tag='Gallery, submitted and new', yaml=('deRSE26', 'geolod')),
+        dict(slug='derse26_chublets', thumb='out/chublets-software-architecture.png', alt='chublets.software architecture',
+             title='chublets.software: Building a FAIR Software Marketplace for Cultural Heritage', tag='Gallery, v2 and current', yaml=('deRSE26', 'chublets')),
     ]),
     ('CAA 2026', 'Figures for the CAA 2026 proceedings papers and the chublets.software contribution.', [
         dict(slug='caa2026_crosswalks', thumb='img/fig-architecture.png', alt='The three Crossys',

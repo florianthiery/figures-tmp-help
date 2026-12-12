@@ -1,0 +1,20 @@
+fig01_hungry_squirrels:
+  caption: 'The Hungry Squirrels Ontology models a little minion as a first-class entity: a class hierarchy (left) placing the minion under software / tool, with object properties (centre) and data properties (right) for inputs, outputs, status, repository, and identifiers such as the Wikidata Q-ID. Licence – Florian Thiery, CC BY 4.0.'
+fig02_efforts:
+  caption: Community efforts towards visible software in cultural heritage and the place of chublets.software among them. Licence – Florian Thiery, CC BY 4.0.
+fig03_wgrse_pillars:
+  caption: The pillars and cross-cutting topics of the NFDI Working Group RSE. Licence – Florian Thiery / INFRA-WG-RSE, CC BY 4.0; adapted from [Thiery 2025].
+fig04_architecture:
+  caption: 'Architecture of chublets.software: open-archaeo and selected Wikidata items are imported into tables, built into the data model and published as a Wikibase prototype and a static site. Licence – Florian Thiery, CC BY 4.0.'
+fig05_class_tree:
+  caption: The 13 classes of the data model. Licence – Florian Thiery, CC BY 4.0.
+fig06_statement_graph:
+  caption: 'Statement graph of Alligator: every statement with its qualifiers, and the two sources that most of them share. Licence – Florian Thiery, CC BY 4.0.'
+fig07_federated_item:
+  caption: Alligator (Q811) in the Wikibase prototype, with federated items marked as Wikidata. Licence – Florian Thiery, CC BY 4.0.
+fig08_item_page:
+  caption: The Alligator page in the static copy, with its description, classes and Wikidata counterpart. Licence – Florian Thiery, CC BY 4.0.
+fig09_query_editor:
+  caption: The query of Listing \ref{lst:query} in the browser-based query editor of the static copy. Licence – Florian Thiery, CC BY 4.0.
+fig10_repository_export:
+  caption: Route from a repository to machine-actionable records, shown with real output for SPARQLing Unicorn QGIS Plugin. Wikidata logo CC0; ConnOSS logo by the ConnOSS project. Licence – Florian Thiery, CC BY 4.0.

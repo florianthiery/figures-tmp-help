@@ -1,0 +1,81 @@
+# Numbers are those of the submitted PDF (v2 of the repository, revision of 7 November 2026).
+# "new" = current state of chublets-visuals (commit 87c1a7d, 6 December 2026); none = no counterpart there.
+figures:
+- n: 1
+  old: fig01_hungry_squirrels
+  section: "§2 Background"
+  status: keep
+  title: "Hungry Squirrels Ontology"
+  notes:
+  - 'No counterpart in chublets-visuals (screenshot of the ontology tree). Reviewer A asks how the ontology connects to Wikidata and what the arrows of the "Figure 3" boxes mean; check against this figure and Fig. 2'
+- n: 2
+  old: fig02_efforts
+  section: "§2 Background"
+  status: keep
+  new: chublets-community-efforts
+  title: "Community efforts"
+  notes:
+  - 'Same content as chublets-community-efforts in chublets-visuals (re-rendered, file differs byte-wise). Reviewer B: chronology unclear, years only for 2019 (p. 4/5)'
+- n: 3
+  old: fig03_wgrse_pillars
+  section: "§2 Background"
+  status: keep
+  new: wgrse-pillars
+  title: "Pillars of the NFDI WG RSE"
+  notes:
+  - 'Same content as wgrse-pillars. Reviewer B (p. 7, "Figure 3"): put the marketplace part into the text, drop the other WG activities'
+- n: 4
+  old: fig04_architecture
+  section: "§4 Design and Architecture"
+  status: keep
+  new: chublets-software-architecture
+  title: "Architecture"
+  notes:
+  - 'Same content as chublets-software-architecture. Reviewer A: reads like a workflow, role of Alligator unclear; Reviewer B (p. 14/15): wants an additional interplay diagram for federation, ingestion, curation, outputs'
+- n: 5
+  old: fig05_class_tree
+  section: "§4.2 Data Model"
+  status: done
+  new: class-tree
+  title: "Class tree"
+  notes:
+  - 'Changed: chublets-visuals now marks the classes that Alligator is an instance of and states CIDOC CRM crmdig:D14 for software. Reviewer B (p. 12): position of "little minion" under software unclear'
+- n: 6
+  old: fig06_statement_graph
+  section: "§4.2 Data Model"
+  status: todo
+  new: statement-provenance
+  title: "Statement graph / statement provenance"
+  notes:
+  - 'Not the same graphic: v2 shows the full statement graph of Alligator, chublets-visuals has statement-provenance (anatomy of one statement plus origin bars). Choose one'
+- n: 7
+  old: fig07_federated_item
+  section: "§4.3 Federation"
+  status: todo
+  title: "Federated item (Alligator, Q811)"
+  notes:
+  - 'Screenshot, no counterpart in chublets-visuals. Reviewer B (p. 16/17): small text, barely readable, consider removing and linking the demo page'
+- n: 8
+  old: fig08_item_page
+  section: "§5 Prototype"
+  status: todo
+  new: chublet-item
+  title: "Item page"
+  notes:
+  - 'v2 is a screenshot of the static Alligator page; chublet-item in chublets-visuals is a drawn item card (SPARQLing Unicorn QGIS Plugin, Q360). Reviewer B: link https://n4o-rse.github.io/chublets-wikibase-demo/Q359.html instead'
+- n: 9
+  old: fig09_query_editor
+  section: "§5 Prototype"
+  status: todo
+  title: "Query editor"
+  notes:
+  - 'Screenshot, no counterpart. Reviewer B (p. 19): replace by the result table or a listing plus a link to the full query'
+- n: 10
+  old: fig10_repository_export
+  section: "§7 Conclusion and Outlook"
+  status: keep
+  new: chublets-repository-export
+  title: "Repository export"
+  notes:
+  - 'Byte-identical to chublets-repository-export in chublets-visuals'
+additions: []
