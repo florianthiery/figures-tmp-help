@@ -49,6 +49,16 @@ def idmap():
     return {r["source_id"]: r["target_id"] for r in csv.DictReader(open(p, encoding="utf8"))}
 
 
+def logo(x, y, h):
+    import base64, io
+    from PIL import Image
+    im = Image.open(DEMO / "assets" / "logo.png").convert("RGBA")
+    w = int(im.size[0] * h / im.size[1])
+    im = im.resize((w * 3, h * 3))
+    buf = io.BytesIO(); im.save(buf, "PNG")
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"/>', w
+
+
 def tri(x, y, size=6, down=False, fill=LINK):
     pts = f"{x},{y} {x + 2 * size},{y} {x + size},{y + size * 1.1}" if down else f"{x},{y} {x},{y + 2 * size} {x + size * 1.1},{y + size}"
     return f'<polygon points="{pts}" fill="{fill}"/>'
@@ -75,7 +85,8 @@ def build():
     bar = ""
     for dy in (6, 14, 22):
         bar += g.line([(0, dy), (22, dy)], INK, sw=2.4)
-    bar += g.text(40, 22, "Chublets", 17, bold=True, fill="#6a4fa3")
+    lg, lw = logo(36, -4, 42)
+    bar += lg + g.text(36 + lw + 8, 22, "Chublets", 17, bold=True, fill="#6a4fa3")
     bar += g.rect(230, 0, 520, 30, fill="#ffffff", stroke="#8a8f98", sw=1.5)
     bar += g.text(248, 21, "Search Chublets", 14, fill="#72777d") + g.rect(660, 0, 90, 30, fill="#f8f9fa", stroke="#8a8f98", sw=1.5)
     bar += g.text(705, 21, "Search", 14, bold=True, fill=INK, anchor="middle")
@@ -100,9 +111,9 @@ def build():
     out += g.text(0, 162, "Alligator", 14.5, fill=MUTED)
     out += tri(2, 186, 4.5, down=True) + g.text(18, 194, "In more languages", 13, fill=LINK)
     out += g.text(W - 26 - g.text_w("edit", 13.5), 118, "edit", 13.5, fill=LINK) + pencil(W - 24 - g.text_w("edit", 13.5) - 18, 108)
-    out = bar + '<g transform="translate(0,56)">' + out + "</g>"
-    cv.add(out, 0, 0, W, 260)
-    y = 300
+    out = '<g transform="translate(0,8)">' + bar + "</g>" + '<g transform="translate(0,64)">' + out + "</g>"
+    cv.add(out, 0, 0, W, 268)
+    y = 308
     cv.add(g.text(0, y, "Statements", 26, bold=True, fill=INK), 0, y - 26, W, y + 6)
     y += 22
     for name in SHOWN:
