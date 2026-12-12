@@ -25,6 +25,15 @@ def idmap():
     return {r["source_id"]: r["target_id"] for r in csv.DictReader(open(p, encoding="utf8"))}
 
 
+def tri(x, y, size=6, down=False, fill=LINK):
+    pts = f"{x},{y} {x + 2 * size},{y} {x + size},{y + size * 1.1}" if down else f"{x},{y} {x},{y + 2 * size} {x + size * 1.1},{y + size}"
+    return f'<polygon points="{pts}" fill="{fill}"/>'
+
+
+def pencil(x, y):
+    return f'<polygon points="{x},{y + 10} {x + 2},{y + 6} {x + 9},{y - 1} {x + 12},{y + 2} {x + 5},{y + 9}" fill="#444"/>'
+
+
 def build():
     assert idmap()[SRC] == TARGET_ID, "idmap changed"
     D = model_data.DEMO / "data" / "csv"
@@ -38,41 +47,64 @@ def build():
         by[ents[s["property"]]["label_en"]].append(s)
     e = ents[SRC]
     cv = g.Canvas()
-    # header
-    out = g.text(0, 34, e["label_en"], 28, bold=True, fill=INK)
-    out += g.text(g.text_w(e["label_en"], 28, True) + 12, 34, f"({TARGET_ID})", 17, fill=MUTED)
-    for i, ln in enumerate(g.wrap(e["description_en"], 14.5, 700)):
-        out += g.text(0, 62 + 20 * i, ln, 14.5, fill=INK)
-    out += g.text(0, 106, "Also known as: Alligator", 13.5, fill=MUTED)
-    cv.add(out, 0, 0, W, 112)
-    y = 140
-    cv.add(g.text(0, y, "Statements", 24, bold=True, fill=INK), 0, y - 24, W, y + 6)
-    y += 20
+    # --- Wikibase interface: tabs, title, description (drawn in the style of the Wikibase item page)
+    out = g.text(0, 20, "Item", 14, fill=INK) + g.text(g.text_w("Item", 14) + 22, 20, "Discussion", 14, fill=LINK)
+    out += g.line([(0, 30), (g.text_w("Item", 14), 30)], INK, sw=2)
+    rx = W
+    for lab, act in (("Tools", False), ("View history", False), ("Read", True)):
+        if lab == "Tools":
+            rx -= 14
+            out += tri(rx - 12, 14, 4.5, down=True, fill=INK)
+            rx -= 12
+        w = g.text_w(lab, 14)
+        out += g.text(rx - w, 20, lab, 14, fill=INK if act else LINK)
+        if act:
+            out += g.line([(rx - w, 30), (rx, 30)], INK, sw=2)
+        rx -= w + 22
+    out += g.line([(0, 32), (W, 32)], "#c8ccd1", sw=1)
+    out += g.text(0, 84, e["label_en"], 30, bold=True, fill=INK)
+    out += g.text(g.text_w(e["label_en"], 30, True) + 12, 84, f"({TARGET_ID})", 17, fill=MUTED)
+    for i, ln in enumerate(g.wrap(e["description_en"], 14.5, 720)):
+        out += g.text(0, 118 + 20 * i, ln, 14.5, fill=INK)
+    out += g.text(0, 162, "Alligator", 14.5, fill=MUTED)
+    out += tri(2, 186, 4.5, down=True) + g.text(18, 194, "In more languages", 13, fill=LINK)
+    out += g.text(W - 26 - g.text_w("edit", 13.5), 118, "edit", 13.5, fill=LINK) + pencil(W - 24 - g.text_w("edit", 13.5) - 18, 108)
+    cv.add(out, 0, 0, W, 204)
+    y = 244
+    cv.add(g.text(0, y, "Statements", 26, bold=True, fill=INK), 0, y - 26, W, y + 6)
+    y += 22
     for name in SHOWN:
         ss = by[name]
-        h = 18 + 40 * len(ss)
+        h = 54 * len(ss) + 34
         out = g.rect(0, y, W, h, fill="#ffffff", stroke="#c8ccd1", sw=1.5)
         out += g.rect(0, y, 270, h, fill=HEAD_BG, stroke="#c8ccd1", sw=1.5)
-        out += g.text(XP, y + 28, name, 16, fill=LINK)
-        yy = y + 8
-        for s in ss:
+        out += g.rect(270, y + h - 34, W - 270, 34, fill=HEAD_BG, stroke="none")
+        out += g.text(XP, y + 30, name, 16, fill=LINK)
+        yy = y
+        for k, s in enumerate(ss):
             v = s["value"]
             ve = ents.get(v)
             text = ve["label_en"] if ve else v
             fed = bool(ve) and ve["origin"] == "wikidata-stub"
-            out += g.text(XV, yy + 22, text, 16, fill=LINK)
-            x = XV + g.text_w(text, 16) + 10
+            if k:
+                out += g.line([(270, yy), (W, yy)], "#e1e3e7", sw=1)
+            for dy in (14, 22, 30):   # drag handle
+                out += f'<circle cx="{XV - 24}" cy="{yy + dy}" r="2" fill="#777"/>'
+            out += g.text(XV - 8, yy + 26, text, 16, fill=LINK)
+            x = XV - 8 + g.text_w(text, 16) + 10
             if fed:
-                svg, cw = g.chip(x, yy + 6, "Wikidata", 11.5, fill="#ffffff", stroke="#8a8f98", color="#444")
+                svg, cw = g.chip(x, yy + 10, "Wikidata", 11.5, fill="#ffffff", stroke="#8a8f98", color="#444")
                 out += svg
+            out += g.text(W - 56, yy + 26, "edit", 13.5, fill=LINK) + pencil(W - 76, yy + 15)
             n = len(refs.get(s["sid"], ()))
-            if n:
-                out += g.text(XV + 18, yy + 40, f"{n} reference" + ("s" if n > 1 else ""), 12.5, fill=LINK)
-            yy += 40
+            lab = f"{n} reference" + ("s" if n > 1 else "") if n else "0 references"
+            out += tri(XV + 4, yy + 36, 4.5) + g.text(XV + 16, yy + 46, lab, 12.5, fill=LINK)
+            yy += 54
+        out += g.text(W - 20, yy + 22, "+ add value", 13.5, fill=LINK, anchor="end")
         cv.add(out, 0, y, W, y + h)
         y += h + 16
     rest = len(stm) - sum(len(by[n]) for n in SHOWN)
-    cv.add(g.text(0, y + 14, f"and {rest} more statements; values marked Wikidata are federated items that stay in Wikidata", 14, italic=True, fill=MUTED), 0, y, W, y + 22)
+    cv.add(g.text(0, y + 14, f"and {rest} more statements. Values marked Wikidata are federated items that stay in Wikidata.", 14, italic=True, fill=MUTED), 0, y, W, y + 22)
     return cv
 
 

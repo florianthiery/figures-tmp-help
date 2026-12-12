@@ -1,4 +1,4 @@
 wgrse-pillars-nfdi:
   caption: The Research Software Marketplace in the context of the NFDI Working Group RSE. The marketplace (coloured) works on three levels, with chublets.software at the domain level. Everything rests on the three pillars of the working group (research data, FAIRification service, NFDI basic service); the marketplace interacts with the other activities (cross-cutting topics, training, community; grey). Licence – Florian Thiery / INFRA-WG-RSE, CC BY 4.0; adapted from [Thiery 2025].
 federated-item:
-  caption: Excerpt of the item page of Alligator (Q811) in the federated Wikibase chublets-wikibase.de. Values marked Wikidata are federated items that stay in Wikidata. Licence – Florian Thiery, CC BY 4.0.
+  caption: Excerpt of the item page of Alligator (Q811) in the federated Wikibase chublets-wikibase.de, redrawn in the style of the Wikibase interface. Values marked Wikidata are federated items that stay in Wikidata. Licence – Florian Thiery, CC BY 4.0.
