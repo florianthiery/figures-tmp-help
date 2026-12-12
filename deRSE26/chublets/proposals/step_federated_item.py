@@ -9,7 +9,9 @@ import csv, sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import os
 import model_data  # noqa: E402
+DEMO = Path(os.environ.get("CHUBLETS_DEMO", model_data.DEMO))   # current demo repository (the vendored snapshot may be older)
 import model_graphics as g  # noqa: E402
 from visuals_utils import INK, MUTED, tint  # noqa: E402
 
@@ -19,6 +21,28 @@ SHOWN = ["instance of", "collection", "copyright license", "developer"]
 LINK, HEAD_BG = "#2a5db0", "#eaecf0"
 W, XP, XV = 1060, 20, 300
 
+
+def item_statements(D, item):
+    """Statements of an item as the static copy shows them: its own, then those of the entries merged into it (merges.csv);
+    item values that were merged away point to their target; duplicates collapse and keep references and qualifiers of both."""
+    import csv as _csv
+    mp = D / "merges.csv"
+    rows = list(_csv.DictReader(open(mp, encoding="utf8"))) if mp.exists() else []
+    to = {r["from"]: r["to"] for r in rows if r.get("from")}
+    subj = [item] + [r["from"] for r in rows if r.get("to") == item and r.get("from")]
+    seen, out = {}, []
+    for sb in subj:
+        for s in model_data.read_csv(D / "statements.csv"):
+            if s["subject"] != sb:
+                continue
+            v = to.get(s["value"], s["value"])
+            key = (s["property"], v)
+            if key in seen:
+                seen[key]["_sids"].append(s["sid"])
+                continue
+            s = dict(s, value=v, _sids=[s["sid"]])
+            seen[key] = s; out.append(s)
+    return out
 
 def idmap():
     p = Path(__file__).resolve().parent.parent / "data/raw/wikibase-federation/usecases/chublets/idmap-chublets-wikibase.de.csv"
@@ -36,9 +60,9 @@ def pencil(x, y):
 
 def build():
     assert idmap()[SRC] == TARGET_ID, "idmap changed"
-    D = model_data.DEMO / "data" / "csv"
+    D = DEMO / "data" / "csv"
     ents = {e["id"]: e for e in model_data.read_csv(D / "entities.csv") + model_data.read_csv(model_data.STATIC_KERNEL / "entities.csv")}
-    stm = [s for s in model_data.read_csv(D / "statements.csv") if s["subject"] == SRC]
+    stm = item_statements(D, SRC)
     refs = defaultdict(set)
     for x in model_data.read_csv(D / "references.csv"):
         refs[x["sid"]].add(x["group"])
@@ -104,7 +128,7 @@ def build():
                 svg, cw = g.chip(x, yy + 10, "Wikidata", 11.5, fill="#ffffff", stroke="#8a8f98", color="#444")
                 out += svg
             out += g.text(W - 56, yy + 26, "edit", 13.5, fill=LINK) + pencil(W - 76, yy + 15)
-            n = len(refs.get(s["sid"], ()))
+            n = sum(len(refs.get(x, ())) for x in s["_sids"])
             lab = f"{n} reference" + ("s" if n > 1 else "") if n else "0 references"
             out += tri(XV + 4, yy + 36, 4.5) + g.text(XV + 16, yy + 46, lab, 12.5, fill=LINK)
             yy += 54
