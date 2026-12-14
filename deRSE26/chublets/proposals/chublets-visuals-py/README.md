@@ -12,3 +12,6 @@ These are the versions of the `chublets-visuals` scripts (`py/`) that produced t
 | `four_steps.py` | shared box function, new option `vcenter` | – |
 
 The PNG files in `../../out/` are the white copies used in the paper.
+
+## Revision round 14.12.2026 (Figures 5/7 of the paper)
+`step_interplay_v4.py` and `step_curation_v4.py` redraw the interplay and curation figures in three columns (larger text at print size); `step_pipeline_ab.py` joins both to one figure with panels A and B (output `out/chublets-pipeline-ab.png`, in the paper as `img/fig_pipeline.png`).
