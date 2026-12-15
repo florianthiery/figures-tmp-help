@@ -21,7 +21,7 @@ MIN_TYPE = 24
 INST, CLS, TERM, AMB = '#e2e8f0', '#9a3412', '#4c1d95', '#fbbf24'
 INK, MUT, RED = '#1f1f1d', '#55544f', '#dc2626'
 SEA, LAND, COAST = '#dce9f1', '#f3f0e7', '#b3b0a4'
-PANEL_FILL, PANEL_LINE = '#f6f8fb', '#c5cdd9'            # one frame for every panel of a multi-panel figure: rounded, pastel fill, 4 px line
+PANEL_FILL, PANEL_LINE = '#fff', '#c5cdd9'               # one frame for every panel of a multi-panel figure: rounded, white, 4 px line; a pastel fill only where the panels are different kinds of thing (Fig. 5: GLM, CM)
 
 _fonts = {}
 def tw(s, size, w=400):
@@ -64,11 +64,11 @@ def shifted(f, dx, bands):
     f.w = W + 2 * dx
     for y0, y1 in bands: pframe(f, 6, y0, f.w - 12, y1 - y0)
 
-def pframe(f, x, y, w, h, r=18):
+def pframe(f, x, y, w, h, r=18, fill=None):
     """panel frame (same in every multi-panel figure); inserted below the content, after a white background rect if there is one"""
     i = 0
     while i < len(f.o) and f.o[i].startswith('<rect x="0" y="0"'): i += 1
-    f.o.insert(i, f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{PANEL_FILL}" stroke="{PANEL_LINE}" stroke-width="4"/>')
+    f.o.insert(i, f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill or PANEL_FILL}" stroke="{PANEL_LINE}" stroke-width="4"/>')
 
 # ---------------------------------------------------------------- data
 GL, GEO = Namespace('http://w3id.org/geo-lod/'), Namespace('http://www.opengis.net/ont/geosparql#')
@@ -768,11 +768,11 @@ def fig3():
         f.o.append(f'<rect x="{x}" y="{y}" width="{bw:.1f}" height="40" rx="6" fill="#000"/>')
         f.text(x + bw / 2, y + 29, tag, 26, 500, '#fff')
         f.text(x + bw + 16, y + 30, text, 28, 500, INK, 'start')
-    def frame(y0, y1):
-        pframe(f, 20, y0, 1660, y1 - y0)
+    def frame(y0, y1, fill=None):
+        pframe(f, 20, y0, 1660, y1 - y0, fill=fill)
 
     # ---- GLM (top)
-    frame(20, 930); title(44, 40, 'GLM', 'Geolocation Metadata')
+    frame(20, 930, '#eaf1fa'); title(44, 40, 'GLM', 'Geolocation Metadata')
     yl, yd, ye = 140, 215, 290
     node(BX - 130, yl, 260, 'label (en)', 'lit'); node(BX - 130, yd, 260, 'description (en)', 'lit'); node(BX - 130, ye, 260, 'fuzzy-sl Entity', 'inst')
     line(BX, ye - NH / 2, BX, yd + NH / 2 + 2); line(BX, yd - NH / 2, BX, yl + NH / 2 + 2)
@@ -800,7 +800,7 @@ def fig3():
         line(lx0 + 30, y, lx0 + 100, y, d); f.text(lx0 + 118, y + 8, t, 24, 400, INK, 'start', maxw=lw - 130)
 
     # ---- CM (bottom)
-    frame(950, 1610); title(44, 970, 'CM', 'Coordinate Metadata')
+    frame(950, 1610, '#f8f1e2'); title(44, 970, 'CM', 'Coordinate Metadata')
     yc = 1110
     node(BX - 130, yc, 260, '@LAT/LON', 'wkt')
     edge(BX, rows[-1][0], BX, yc - NH / 2, pr('', 'P4'))

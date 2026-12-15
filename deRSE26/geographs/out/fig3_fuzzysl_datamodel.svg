@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1630" viewBox="0 0 1700 1630"><rect width="1700" height="1630" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20.0" y="950.0" width="1660.0" height="660.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
-<rect x="20.0" y="20.0" width="1660.0" height="910.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1630" viewBox="0 0 1700 1630"><rect width="1700" height="1630" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20.0" y="950.0" width="1660.0" height="660.0" rx="18" fill="#f8f1e2" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="20.0" y="20.0" width="1660.0" height="910.0" rx="18" fill="#eaf1fa" stroke="#c5cdd9" stroke-width="4"/>
 <rect x="44" y="40" width="73.0" height="40" rx="6" fill="#000"/>
 <text x="80.5" y="69.0" font-family="Fira Sans" font-size="26" font-weight="500" fill="#fff" text-anchor="middle">GLM</text>
 <text x="133.0" y="70.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Geolocation Metadata</text>
