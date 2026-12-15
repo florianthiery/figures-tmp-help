@@ -64,6 +64,13 @@ def shifted(f, dx, bands):
     f.w = W + 2 * dx
     for y0, y1 in bands: pframe(f, 6, y0, f.w - 12, y1 - y0)
 
+def down(f, dy):
+    """move all content below a leading white background rect down by dy (more room above the panel titles) and grow the canvas"""
+    i = 0
+    while i < len(f.o) and f.o[i].startswith('<rect x="0" y="0"'): i += 1
+    f.o = f.o[:i] + [f'<g transform="translate(0,{dy})">'] + f.o[i:] + ['</g>']
+    f.h += dy
+
 def pframe(f, x, y, w, h, r=18, fill=None):
     """panel frame (same in every multi-panel figure); inserted below the content, after a white background rect if there is one"""
     i = 0
@@ -235,7 +242,7 @@ def fig4():
         f.box(bx0, y_, bw, h_, fl, vals, tc=tc_, size=MIN_TYPE)
         f.arrow(bus, ty, bx0, ty)
         f.chip((bus + bx0) / 2, ty, lab)
-    pframe(f, 20, 6, 770, H - 12); pframe(f, 806, 6, 874, H - 12)
+    down(f, 18); pframe(f, 20, 6, 770, f.h - 12); pframe(f, 806, 6, 874, f.h - 12)
     f.done()
     return S
 
@@ -362,7 +369,7 @@ def z3():
     ent(top + 244, C_SL, RD, 'SISAL caves', 0, 0.8, D_SL)
     f.o.append(f'<text x="{lx - 9}" y="{80 + mh + 36:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth (public domain)</text>')
     f.h = int(80 + mh + 64)
-    pframe(f, 20, 6, 972, f.h - 12); pframe(f, 1008, 6, 672, f.h - 12)
+    down(f, 18); pframe(f, 20, 6, 972, f.h - 12); pframe(f, 1008, 6, 672, f.h - 12)
     f.done()
 
 # ---------------------------------------------------------------- Z2: one finding, five modelling styles
@@ -445,7 +452,7 @@ def z2_six():
     lat, lon = round(v['latitude'], 4), round(v['longitude'], 4)
     quals = [(wb_label(p), snak_text(st['qualifiers'][p][0])) for p in ('P5', 'P7', 'P23', 'P24')]
     wd, wdl = wd_data()
-    AH, GY = 1345, 1388                                       # end of the six panels, top of panel G (location)
+    AH, GY = 1385, 1428                                       # end of the six panels, top of panel G (location)
     H, W = 1850, 1440
     f = Fig('z2_one_stone_six_models', H, W)
     def panel_title(x, y, letter, text):
@@ -471,9 +478,9 @@ def z2_six():
     def note(cx, y, text, w=400):
         y += 26
         for k_, t_ in enumerate(wrap(text, w)): f.text(cx, y + 32 * k_, t_, MIN_TYPE, 400, MUT)
-    cols = (20, 485, 950, 1415); rows = (16, 780); BW, PAD = 392, 36      # panel region 465 px wide, box 392 px: 36 px of white space on both sides
+    cols = (20, 485, 950, 1415); rows = (34, 820); BW, PAD = 392, 36      # panel region 465 px wide, box 392 px: 36 px of white space on both sides
     for ci in range(3):                                         # one frame per panel A-F
-        pframe(f, cols[ci] + 8, 6, 449, rows[1] - 18 - 6); pframe(f, cols[ci] + 8, rows[1] - 6, 449, AH - 6 - (rows[1] - 6))
+        pframe(f, cols[ci] + 8, 6, 449, rows[1] - 40 - 6); pframe(f, cols[ci] + 8, rows[1] - 28, 449, AH - 6 - (rows[1] - 28))
     # A: Wikidata (read from data/wd/, see fetch_wd.py)
     x0, w = cols[0] + PAD, BW; cx = x0 + w / 2; y = rows[0]
     panel_title(cols[0] + PAD, y, 'A', 'Wikidata')
@@ -579,7 +586,7 @@ def z2_six():
     f.text(x0 + tw_ + 16, ly + 208, 'how it is modelled', MIN_TYPE, 400, INK, 'start')
     f.chip(x0 + (tw('edge label', MIN_TYPE) + 28) / 2, ly + 258, 'edge label')
     gb = my + max(ih, jh) + 38 + 24                                     # bottom of panel G (below the credit line)
-    pframe(f, cols[0] + 8, GY - 24, 3 * 449 + 2 * 16, gb - (GY - 24)); f.h = int(gb + 6)
+    pframe(f, cols[0] + 8, GY - 28, 3 * 449 + 2 * 16, gb - (GY - 28)); f.h = int(gb + 6)
     f.done()
 
 
@@ -599,7 +606,7 @@ def fig7():
             'http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit')
     arch_iri = URIRef('http://w3id.org/geo-lod/CIArchaeologicalSite')
     for s_ in S: s_['arch'] = (s_['iri'], RDFT, arch_iri) in g
-    PH = 800; H = 2 * PH + 66
+    PH = 800; H = 2 * PH + 100
     f = Fig('fig7_ci_instances', H)
     def panel(y0, letter, n):
         site = [x for x in S if x['id'] == n][0]; iri = site['iri']; gi = g.value(iri, GEO.hasGeometry)
@@ -642,8 +649,8 @@ def fig7():
                 f.arrow(bus, c, bx0, c); f.chip((bus + bx0) / 2, c, lab)
                 f.box(1380, a, 300, h_, '#fff', [wkt], size=MIN_TYPE)
                 f.arrow(bx0 + 250, c, 1380, c); f.chip((bx0 + 250 + 1380) / 2, c, 'geo:asWKT')
-    panel(16, 'A', 44); panel(16 + PH + 40, 'B', 45)
-    shifted(f, 14, [(6, PH + 30), (PH + 46, H - 6)])
+    panel(34, 'A', 44); panel(PH + 90, 'B', 45)
+    shifted(f, 14, [(6, PH + 50), (PH + 62, H - 6)])
     f.done()
 
 # ---------------------------------------------------------------- Fig. 6: place classes and the geometry pattern
@@ -711,7 +718,7 @@ def fig6():
     f.o.append(f'<rect x="520" y="{ly - 16}" width="44" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>'); f.text(576, ly + 8, 'external class', MIN_TYPE, 400, INK, 'start')
     f.o.append(f'<polygon points="860,{ly - 14} 845,{ly + 13} 875,{ly + 13}" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>'); f.text(895, ly + 8, 'inherits from (rdfs:subClassOf)', MIN_TYPE, 400, INK, 'start')
     f.o.append(f'<rect x="1360" y="{ly - 20}" width="60" height="40" rx="20" fill="{AMB}" stroke="#000" stroke-width="1.5"/>'); f.text(1436, ly + 8, 'property', MIN_TYPE, 400, INK, 'start')
-    shifted(f, 14, [(6, yb - 30), (yb - 14, H - 90)])
+    down(f, 18); shifted(f, 14, [(6, yb - 12), (yb + 4, H - 72)])
     f.done()
 
 # ---------------------------------------------------------------- Fig. 3: data model of the fuzzy-sl Wikibase

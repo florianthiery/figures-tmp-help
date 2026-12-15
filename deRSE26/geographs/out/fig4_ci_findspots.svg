@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="990" viewBox="0 0 1700 990"><rect width="1700" height="990" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="806.0" y="6.0" width="874.0" height="978.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
-<rect x="20.0" y="6.0" width="770.0" height="978.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1008" viewBox="0 0 1700 1008"><rect width="1700" height="1008" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="806.0" y="6.0" width="874.0" height="996.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="20.0" y="6.0" width="770.0" height="996.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
+<g transform="translate(0,18)">
 <clipPath id="mc"><rect x="92" y="80" width="674" height="580.0"/></clipPath>
 <rect x="92" y="80" width="674" height="580.0" fill="#dce9f1"/><g clip-path="url(#mc)">
 <path d="M390.8,43.8 L391.9,44.4 L393.0,44.2 L394.0,43.8 L396.3,44.2 L401.6,46.9 L402.1,47.6 L398.9,48.0 L398.2,48.8 L397.5,49.4 L396.6,49.6 L395.1,50.7 L393.0,51.9 L392.6,52.5 L388.9,52.4 L386.8,52.8 L385.2,54.1 L384.5,56.5 L383.3,58.4 L382.1,59.1 L380.8,59.2 L380.5,58.5 L380.6,57.8 L383.3,55.1 L383.9,54.2 L382.5,53.9 L381.4,52.9 L379.0,51.8 L378.5,51.0 L379.1,50.9 L379.6,50.6 L380.3,49.9 L380.6,49.1 L378.6,46.6 L379.6,46.2 L380.9,46.3 L382.2,47.0 L383.6,46.2 L384.2,46.1 L385.1,46.4 L386.1,44.7 L388.5,44.2 L389.6,43.7 L390.8,43.8Z" fill="#f3f0e7" stroke="#b3b0a4" stroke-width="1.2"/>
@@ -5254,4 +5255,5 @@
 <text x="1490.0" y="942.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">doi.org/10.3390/quat7020017</text>
 <line x1="1054.0" y1="934.0" x2="1320.0" y2="934.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="1097.0" y="912.0" width="180.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
-<text x="1187.0" y="942.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">reference URL</text></svg>
+<text x="1187.0" y="942.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">reference URL</text>
+</g></svg>

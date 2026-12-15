@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1728" height="1620" viewBox="0 0 1728 1620"><rect width="1728" height="1620" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="6.0" y="906.0" width="1716.0" height="624.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
-<rect x="6.0" y="6.0" width="1716.0" height="884.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1728" height="1638" viewBox="0 0 1728 1638"><rect width="1728" height="1638" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="6.0" y="924.0" width="1716.0" height="624.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="6.0" y="6.0" width="1716.0" height="902.0" rx="18" fill="#fff" stroke="#c5cdd9" stroke-width="4"/>
 <g transform="translate(14,0)">
+<g transform="translate(0,18)">
 <rect x="20" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
 <text x="40.0" y="46.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">A</text>
 <text x="76.0" y="46.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Place classes and their anchors</text>
@@ -95,4 +96,5 @@
 <text x="895.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">inherits from (rdfs:subClassOf)</text>
 <rect x="1360" y="1545" width="60" height="40" rx="20" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
 <text x="1436.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">property</text>
+</g>
 </g></svg>
