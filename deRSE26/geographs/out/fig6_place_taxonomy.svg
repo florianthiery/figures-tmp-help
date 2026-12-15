@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1560" viewBox="0 0 1700 1560"><rect width="1700" height="1560" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1728" height="1620" viewBox="0 0 1728 1620"><rect width="1728" height="1620" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="6.0" y="906.0" width="1716.0" height="624.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="6.0" y="6.0" width="1716.0" height="884.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<g transform="translate(14,0)">
+<rect x="20" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
 <text x="40.0" y="46.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">A</text>
 <text x="76.0" y="46.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Place classes and their anchors</text>
 <rect x="51.0" y="100.0" width="198.0" height="80.0" rx="14" fill="#fff" stroke="#000" stroke-width="2"/>
@@ -55,7 +58,6 @@
 <polygon points="1000,650 985,677 1015,677" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <line x1="1230" y1="770" x2="1230" y2="426" stroke="#000" stroke-width="2.5"/>
 <polygon points="1230,400 1215,427 1245,427" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-<line x1="20" y1="890" x2="1680" y2="890" stroke="#d4d4d0" stroke-width="2"/>
 <rect x="20" y="920" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
 <text x="40.0" y="950.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">B</text>
 <text x="76.0" y="950.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Geometry pattern (GeoSPARQL, Simple Features, CRMgeo)</text>
@@ -85,11 +87,12 @@
 <polygon points="970,1250 955,1277 985,1277" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <line x1="1430" y1="1320" x2="1430" y2="1276" stroke="#000" stroke-width="2.5"/>
 <polygon points="1430,1250 1415,1277 1445,1277" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="20" y="1489" width="44" height="32" rx="8" fill="#9a3412" stroke="#000" stroke-width="2"/>
-<text x="76.0" y="1513.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">class of the geo-lod ontologies</text>
-<rect x="520" y="1489" width="44" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
-<text x="576.0" y="1513.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">external class</text>
-<polygon points="860,1491 845,1518 875,1518" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="895.0" y="1513.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">inherits from (rdfs:subClassOf)</text>
-<rect x="1360" y="1485" width="60" height="40" rx="20" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
-<text x="1436.0" y="1513.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">property</text></svg>
+<rect x="20" y="1549" width="44" height="32" rx="8" fill="#9a3412" stroke="#000" stroke-width="2"/>
+<text x="76.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">class of the geo-lod ontologies</text>
+<rect x="520" y="1549" width="44" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="576.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">external class</text>
+<polygon points="860,1551 845,1578 875,1578" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="895.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">inherits from (rdfs:subClassOf)</text>
+<rect x="1360" y="1545" width="60" height="40" rx="20" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="1436.0" y="1573.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">property</text>
+</g></svg>

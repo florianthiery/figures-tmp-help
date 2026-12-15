@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1977" viewBox="0 0 1700 1977"><rect width="1700" height="1977" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="44" y="28" width="40" height="40" rx="6" fill="#000"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1977" viewBox="0 0 1700 1977"><rect width="1700" height="1977" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20.0" y="1318.0" width="1660.0" height="639.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="20.0" y="10.0" width="1660.0" height="1288.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="44" y="28" width="40" height="40" rx="6" fill="#000"/>
 <text x="64.0" y="58.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">A</text>
 <text x="100.0" y="58.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Spatial classes of the BB-5KBC ontology</text>
 <rect x="620.0" y="90" width="460" height="90" rx="10" fill="#9a3412" stroke="#000" stroke-width="2"/>
@@ -63,7 +65,6 @@
 <text x="1216.0" y="835.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">fsl:hasSourceTypeDetail : SourceType</text>
 <text x="1216.0" y="866.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">fsl:georeferencingBy : Person</text>
 <text x="1216.0" y="897.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">fsl:hasReference : URI, string</text>
-<rect x="20" y="10" width="1660" height="1288" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>
 <rect x="620" y="847" width="460" height="190" rx="12" fill="#fafaf8" stroke="#d4d4d0" stroke-width="2" stroke-dasharray="10 6"/>
 <text x="640.0" y="885.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">Key</text>
 <rect x="650.0" y="903.0" width="150.0" height="44.0" rx="10" fill="#9a3412" stroke="#000" stroke-width="2"/>
@@ -3062,5 +3063,4 @@
 <text x="1185.0" y="1880.5" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">wurdeGeoreferenziertDurch</text>
 <rect x="1370.0" y="1831.3" width="300.0" height="82.0" rx="8" fill="#e2e8f0" stroke="#000" stroke-width="2"/>
 <text x="1520.0" y="1865.1" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="middle">Georeferenzierung von</text>
-<text x="1520.0" y="1895.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">Fundstelle 80</text>
-<rect x="20" y="1318" width="1660" height="639" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/></svg>
+<text x="1520.0" y="1895.9" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">Fundstelle 80</text></svg>

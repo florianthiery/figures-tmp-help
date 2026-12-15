@@ -125,7 +125,7 @@ additions:
   notes:
   - Panel A read from data/wd/ (fetch_wd.py, run on the Windows machine)
   - Six models (Wikidata, fuzzy-sl Wikibase, RDF/GeoSPARQL, LPG, HIN, SPARQL-ready); OpenStreetMap map column, credit printed in the figure
-  - 15 Dec 2026 (comment of S. on the PDF): map moved from a fourth column to its own panel G below the six panels (Ireland with focus frame, close-up of the Dingle peninsula with the coordinate, legend); regional middle level dropped; figure now 1440 x 1850 px (type about 7.5 pt in print instead of 5.3 pt)
+  - '15 Dec 2026, comment on the PDF: map moved from a fourth column to its own panel G below the six panels (Ireland with focus frame, close-up of the Dingle peninsula with the coordinate, legend); regional middle level dropped; figure now 1440 x 1850 px (type about 7.5 pt in print instead of 5.3 pt)'
 - id: z3
   new: z3_showcase_map
   title: Where the showcases are

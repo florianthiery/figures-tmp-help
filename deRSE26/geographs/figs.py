@@ -21,6 +21,7 @@ MIN_TYPE = 24
 INST, CLS, TERM, AMB = '#e2e8f0', '#9a3412', '#4c1d95', '#fbbf24'
 INK, MUT, RED = '#1f1f1d', '#55544f', '#dc2626'
 SEA, LAND, COAST = '#dce9f1', '#f3f0e7', '#b3b0a4'
+PANEL_FILL, PANEL_LINE = '#f6f8fb', '#c5cdd9'            # one frame for every panel of a multi-panel figure: rounded, pastel fill, 4 px line
 
 _fonts = {}
 def tw(s, size, w=400):
@@ -56,6 +57,18 @@ class Fig:
         open(os.path.join(HERE, f'out/{s.name}.svg'), 'w', encoding='utf8').write(svg)
         open(os.path.join(HERE, f'out/{s.name}.png'), 'wb').write(bytes(resvg_py.svg_to_bytes(svg_string=svg, font_files=[F4, F5, F7], skip_system_fonts=True, zoom=1.0)))
         print('wrote', s.name, f'{s.w}x{s.h}')
+
+def shifted(f, dx, bands):
+    """for figures whose content runs from x=20 to x=W-20: move it right by dx, widen the canvas by 2 dx and put one panel frame around each band (y0, y1)"""
+    f.o = [f'<g transform="translate({dx},0)">'] + f.o + ['</g>']
+    f.w = W + 2 * dx
+    for y0, y1 in bands: pframe(f, 6, y0, f.w - 12, y1 - y0)
+
+def pframe(f, x, y, w, h, r=18):
+    """panel frame (same in every multi-panel figure); inserted below the content, after a white background rect if there is one"""
+    i = 0
+    while i < len(f.o) and f.o[i].startswith('<rect x="0" y="0"'): i += 1
+    f.o.insert(i, f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{PANEL_FILL}" stroke="{PANEL_LINE}" stroke-width="4"/>')
 
 # ---------------------------------------------------------------- data
 GL, GEO = Namespace('http://w3id.org/geo-lod/'), Namespace('http://www.opengis.net/ont/geosparql#')
@@ -109,7 +122,7 @@ def fig4():
     au3 = [s_ for s_ in S if s_['label'] == 'Auel Maar AU3'][0]
     assert abs(au3['lon'] - cv['longitude']) < 1e-6 and abs(au3['lat'] - cv['latitude']) < 1e-6, 'graph and Wikibase disagree on AU3'
     # --- panel A: map
-    mx, my, mw = 90, 80, 710
+    mx, my, mw = 92, 80, 674
     LON0, LON1, LAT0, LAT1, LATC = 4.0, 46.0, 31.0, 57.0, 44.0
     X, Y, mh = basemap(f, mx, my, mw, LON0, LON1, LAT0, LAT1, LATC, 'mc', grid=(5, 5), detail=(4, True))
     f.o.append(f'<text x="{mx + mw - 10}" y="{my + mh - 12:.1f}" text-anchor="end" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth</text>')
@@ -153,9 +166,9 @@ def fig4():
         f.o.append(f'<rect x="{x}" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
         f.text(x + 20, 46, letter, 28, 500, '#fff'); f.text(x + 56, 46, text, 28, 500, INK, 'start')
     na = sum(1 for s_ in S if s_['arch'])
-    panel_title(90, 'A', '74 exemplary Campanian Ignimbrite findspots')
-    panel_title(840, 'B', 'One coordinate statement: Auel Maar AU3')
-    lx0, lx1, lt, lb = 90, 800, my + mh + 70, my + mh + 70 + 190          # legend card under the map, same width as the map
+    panel_title(92, 'A', '74 exemplary Campanian Ignimbrite findspots')
+    panel_title(830, 'B', 'One coordinate statement: Auel Maar AU3')
+    lx0, lx1, lt, lb = 92, 766, my + mh + 70, my + mh + 70 + 190          # legend card under the map, same width as the map
     f.o.append(f'<rect x="{lx0}" y="{lt}" width="{lx1 - lx0}" height="{lb - lt}" rx="14" fill="#fff" stroke="#d4d4d0" stroke-width="2"/>')
     def lbadge(y, letter):
         f.o.append(f'<rect x="{lx0 + 20}" y="{y - 18}" width="36" height="36" rx="6" fill="#000"/>'); f.text(lx0 + 38, y + 8, letter, 26, 500, '#fff')
@@ -189,7 +202,7 @@ def fig4():
     ys = []; y = top
     for h_ in heights: ys.append(y); y += h_ + gap
     centres = [y_ + h_ / 2 for y_, h_ in zip(ys, heights)]
-    bx0, bw, cx0, cw = 1330, 340, 840, 200
+    bx0, bw, cx0, cw = 1320, 340, 830, 200
     cy_mid = (centres[0] + centres[-1]) / 2 + 20
     nm = it['labels']['en']['value']; part = nm.rsplit(' ', 1)
     NCY = 210                                                    # coordinate node on top, the item below it, the minimap at the bottom of the column
@@ -222,6 +235,7 @@ def fig4():
         f.box(bx0, y_, bw, h_, fl, vals, tc=tc_, size=MIN_TYPE)
         f.arrow(bus, ty, bx0, ty)
         f.chip((bus + bx0) / 2, ty, lab)
+    pframe(f, 20, 6, 770, H - 12); pframe(f, 806, 6, 874, H - 12)
     f.done()
     return S
 
@@ -313,7 +327,7 @@ def basemap_osm(f, mx, my, mw, lon0, lon1, lat0, lat1, latc, clip_id, datafile, 
 
 def z3():
     f = Fig('z3_showcase_map', 900)
-    f.o.append(f'<rect x="0" y="0" width="{W}" height="900" fill="#fff"/>')
+    f.o.append(f'<rect x="0" y="0" width="{W}" height="1200" fill="#fff"/>')
     bb, sl, wbk = pts('bb5kbc'), pts('sisal'), pts('fuzzysl')
     D_BB, D_CI, D_SL = '#5c1e0b', '#2a0f55', '#0c3a1f'      # darker outline of each colour (a white outline reads as a halo on the map but disappears in the legend)
     RD = 4.6                                                  # one dot size for all sources, on both maps and in the legend
@@ -322,22 +336,22 @@ def z3():
     def panel_title(x, letter, text):
         f.o.append(f'<rect x="{x}" y="16" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
         f.text(x + 20, 46, letter, 28, 500, '#fff'); f.text(x + 56, 46, text, 28, 500, INK, 'start')
-    panel_title(90, 'A', 'Europe and the Mediterranean')
-    X, Y, mh = basemap(f, 90, 80, 930, -13, 46, 30, 57, 44, 'za', grid=(10, 5), detail=(4, True))
+    panel_title(92, 'A', 'Europe and the Mediterranean')
+    X, Y, mh = basemap(f, 92, 80, 880, -13, 46, 30, 57, 44, 'za', grid=(10, 5), detail=(4, True))
     for lon, lat, _ in bb: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_BB}" stroke="{D_BB}" stroke-width="0.8"/>')
     for lon, lat, _ in sl:
         if -13 <= lon <= 46 and 30 <= lat <= 57: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_SL}" stroke="{D_SL}" stroke-width="0.8"/>')
     for lon, lat, _ in ci: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{C_CI}" stroke="{D_CI}" stroke-width="0.8"/>')
     for lon, lat, _ in wbk:
         if -13 <= lon <= 46 and 30 <= lat <= 57: f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="{RD}" fill="{WBK}" stroke="#000" stroke-width="0.8"/>')
-    panel_title(1100, 'B', 'World: SISAL caves')
-    X2, Y2, mh2 = basemap(f, 1140, 80, 540, -170, 180, -58, 80, 0, 'zb', 0.8, grid=(60, 30))
+    panel_title(1080, 'B', 'World: SISAL caves')
+    X2, Y2, mh2 = basemap(f, 1080, 80, 548, -170, 180, -58, 80, 0, 'zb', 0.8, grid=(60, 30))
     for lon, lat, _ in sl: f.o.append(f'<circle cx="{X2(lon):.1f}" cy="{Y2(lat):.1f}" r="{RD}" fill="{C_SL}" stroke="{D_SL}" stroke-width="0.8"/>')
     ex0, ex1, ey0, ey1 = X2(-13), X2(46), Y2(57), Y2(30)
     f.o.append(f'<rect x="{ex0:.1f}" y="{ey0:.1f}" width="{ex1 - ex0:.1f}" height="{ey1 - ey0:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
     badge(f, ex0, ey0 - 44, 'A')                      # the red frame is panel A
     # legend, right column below panel B, vertically centred between the map B and the lower edge; dot sizes as on the maps
-    lx = 1150; H_ = int(80 + mh + 52); top = (80 + mh2 + 56 + H_) / 2 - 140
+    lx = 1090; H_ = int(80 + mh + 52); top = (80 + mh2 + 56 + H_) / 2 - 140
     def ent(y, fill, r, text, ind=0, sw=1.4, ec='#000'):
         f.o.append(f'<circle cx="{lx + ind}" cy="{y}" r="{r}" fill="{fill}" stroke="{ec}" stroke-width="{sw}"/>'); f.text(lx + ind + 26, y + 8, text, MIN_TYPE, 400, INK, 'start')
     f.text(lx - 9, top, 'Legend', 28, 700, INK, 'start')
@@ -347,7 +361,8 @@ def z3():
     ent(top + 200, C_CI, RD, 'CI findspots', 0, 0.8, D_CI)
     ent(top + 244, C_SL, RD, 'SISAL caves', 0, 0.8, D_SL)
     f.o.append(f'<text x="{lx - 9}" y="{80 + mh + 36:.1f}" font-family="Fira Sans" font-size="19" font-style="italic" fill="{MUT}">Map data: Natural Earth (public domain)</text>')
-    f.h = int(80 + mh + 52)
+    f.h = int(80 + mh + 64)
+    pframe(f, 20, 6, 972, f.h - 12); pframe(f, 1008, 6, 672, f.h - 12)
     f.done()
 
 # ---------------------------------------------------------------- Z2: one finding, five modelling styles
@@ -430,7 +445,7 @@ def z2_six():
     lat, lon = round(v['latitude'], 4), round(v['longitude'], 4)
     quals = [(wb_label(p), snak_text(st['qualifiers'][p][0])) for p in ('P5', 'P7', 'P23', 'P24')]
     wd, wdl = wd_data()
-    AH, GY = 1345, 1380                                       # end of the six panels, top of panel G (location)
+    AH, GY = 1345, 1388                                       # end of the six panels, top of panel G (location)
     H, W = 1850, 1440
     f = Fig('z2_one_stone_six_models', H, W)
     def panel_title(x, y, letter, text):
@@ -457,8 +472,8 @@ def z2_six():
         y += 26
         for k_, t_ in enumerate(wrap(text, w)): f.text(cx, y + 32 * k_, t_, MIN_TYPE, 400, MUT)
     cols = (20, 485, 950, 1415); rows = (16, 780); BW, PAD = 392, 36      # panel region 465 px wide, box 392 px: 36 px of white space on both sides
-    for x in (490, 955): f.o.append(f'<line x1="{x - 5}" y1="20" x2="{x - 5}" y2="{AH - 10}" stroke="#d4d4d0" stroke-width="2"/>')
-    f.o.append(f'<line x1="20" y1="{rows[1] - 20}" x2="{W - 20}" y2="{rows[1] - 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    for ci in range(3):                                         # one frame per panel A-F
+        pframe(f, cols[ci] + 8, 6, 449, rows[1] - 18 - 6); pframe(f, cols[ci] + 8, rows[1] - 6, 449, AH - 6 - (rows[1] - 6))
     # A: Wikidata (read from data/wd/, see fetch_wd.py)
     x0, w = cols[0] + PAD, BW; cx = x0 + w / 2; y = rows[0]
     panel_title(cols[0] + PAD, y, 'A', 'Wikidata')
@@ -527,7 +542,6 @@ def z2_six():
         if peak: (out if out is not None else f.o).append(f'<path d="M{px_ - 8:.1f},{py_ + 6:.1f} L{px_:.1f},{py_ - 9:.1f} L{px_ + 8:.1f},{py_ + 6:.1f}Z" fill="#8a5a2b" stroke="#fff" stroke-width="1.5"/>')
         else: (out if out is not None else f.o).append(f'<rect x="{px_ - 5:.1f}" y="{py_ - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
     # panel G: where the stone is: Ireland with the focus frame, close-up of the Dingle peninsula with the coordinate, legend
-    f.o.append(f'<line x1="20" y1="{GY - 20}" x2="{W - 20}" y2="{GY - 20}" stroke="#d4d4d0" stroke-width="2"/>')
     panel_title(cols[0] + PAD, GY, 'G', 'Location of the example')
     my = GY + 76; latc = 52.1
     m0, m1, n0, n1 = -10.60, -10.10, 52.03, 52.26                      # extent of the close-up
@@ -564,6 +578,8 @@ def z2_six():
     f.o.append(f'<rect x="{x0}" y="{ly + 181}" width="{tw_:.1f}" height="36" rx="18" fill="{RED}"/>'); f.text(x0 + tw_ / 2, ly + 207, tg, MIN_TYPE, 500, '#fff')
     f.text(x0 + tw_ + 16, ly + 208, 'how it is modelled', MIN_TYPE, 400, INK, 'start')
     f.chip(x0 + (tw('edge label', MIN_TYPE) + 28) / 2, ly + 258, 'edge label')
+    gb = my + max(ih, jh) + 38 + 24                                     # bottom of panel G (below the credit line)
+    pframe(f, cols[0] + 8, GY - 24, 3 * 449 + 2 * 16, gb - (GY - 24)); f.h = int(gb + 6)
     f.done()
 
 
@@ -583,7 +599,7 @@ def fig7():
             'http://www.cidoc-crm.org/extensions/crmarchaeo/A2_Stratigraphic_Volume_Unit')
     arch_iri = URIRef('http://w3id.org/geo-lod/CIArchaeologicalSite')
     for s_ in S: s_['arch'] = (s_['iri'], RDFT, arch_iri) in g
-    PH = 800; H = 2 * PH + 40
+    PH = 800; H = 2 * PH + 66
     f = Fig('fig7_ci_instances', H)
     def panel(y0, letter, n):
         site = [x for x in S if x['id'] == n][0]; iri = site['iri']; gi = g.value(iri, GEO.hasGeometry)
@@ -627,7 +643,7 @@ def fig7():
                 f.box(1380, a, 300, h_, '#fff', [wkt], size=MIN_TYPE)
                 f.arrow(bx0 + 250, c, 1380, c); f.chip((bx0 + 250 + 1380) / 2, c, 'geo:asWKT')
     panel(16, 'A', 44); panel(16 + PH + 40, 'B', 45)
-    f.o.append(f'<line x1="20" y1="{PH + 20}" x2="{W - 20}" y2="{PH + 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    shifted(f, 14, [(6, PH + 30), (PH + 46, H - 6)])
     f.done()
 
 # ---------------------------------------------------------------- Fig. 6: place classes and the geometry pattern
@@ -640,7 +656,7 @@ def fig6():
           'geo:': 'http://www.opengis.net/ont/geosparql#', 'fsl:': 'http://fuzzy-sl.squirrel.link/ontology/', 'crmgeo:': 'http://www.ics.forth.gr/isl/CRMgeo/', 'sf:': 'http://www.opengis.net/ont/sf#'}
     def iri(q): return URIRef(next(v + q[len(k):] for k, v in EX.items() if q.startswith(k)))
     RS = URIRef('http://www.w3.org/2000/01/rdf-schema#subClassOf')
-    H = 1560
+    H = 1620
     f = Fig('fig6_place_taxonomy', H)
     GRP = '<marker id="h" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1"/>'
     def box(cx, y, label, kind, lines=None, h=80):
@@ -679,7 +695,6 @@ def fig6():
     inherit(1230, y4, y2 + 80)                         # CIArchaeologicalSite -> CIFindspot (passes between A2 and the right margin)
     # ---- B: how the geometry is modelled; starts at geolod:SamplingLocation of panel A, which inherits from geo:Feature
     yb = 920
-    f.o.append(f'<line x1="20" y1="{yb - 30}" x2="{W - 20}" y2="{yb - 30}" stroke="#d4d4d0" stroke-width="2"/>')
     title(20, yb, 'B', 'Geometry pattern (GeoSPARQL, Simple Features, CRMgeo)')
     r0, r1, r2 = yb + 90, yb + 250, yb + 470
     ft = box(250, r0, 'geo:Feature', 'x'); sl = box(250, r1, 'geolod:SamplingLocation', 'c')
@@ -696,6 +711,7 @@ def fig6():
     f.o.append(f'<rect x="520" y="{ly - 16}" width="44" height="32" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>'); f.text(576, ly + 8, 'external class', MIN_TYPE, 400, INK, 'start')
     f.o.append(f'<polygon points="860,{ly - 14} 845,{ly + 13} 875,{ly + 13}" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>'); f.text(895, ly + 8, 'inherits from (rdfs:subClassOf)', MIN_TYPE, 400, INK, 'start')
     f.o.append(f'<rect x="1360" y="{ly - 20}" width="60" height="40" rx="20" fill="{AMB}" stroke="#000" stroke-width="1.5"/>'); f.text(1436, ly + 8, 'property', MIN_TYPE, 400, INK, 'start')
+    shifted(f, 14, [(6, yb - 30), (yb - 14, H - 90)])
     f.done()
 
 # ---------------------------------------------------------------- Fig. 3: data model of the fuzzy-sl Wikibase
@@ -753,7 +769,7 @@ def fig3():
         f.text(x + bw / 2, y + 29, tag, 26, 500, '#fff')
         f.text(x + bw + 16, y + 30, text, 28, 500, INK, 'start')
     def frame(y0, y1):
-        f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
+        pframe(f, 20, y0, 1660, y1 - y0)
 
     # ---- GLM (top)
     frame(20, 930); title(44, 40, 'GLM', 'Geolocation Metadata')
@@ -831,7 +847,7 @@ def fig10():
         for c in cs: sub(N[c][0], N[p][0])
     ARNO_CLS = {'cty', 'plc', 'ds', 'site'}
     f = Fig('fig10_arno_spatial', 1690)
-    def frame(y0, y1): f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
+    def frame(y0, y1): pframe(f, 20, y0, 1660, y1 - y0)
     def title(x, y, tag, text):
         f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000"/>'); f.text(x + 20, y + 30, tag, 28, 500, '#fff'); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
     def node(cx, cy, text, fill, tc, red=False, dash=False, w=None):
@@ -930,7 +946,7 @@ def fig5(osm=False):
         lit = next(o for o in g.objects(None, U(prop)) if isinstance(o, Literal))
         return str(lit.datatype).split('#')[-1] if lit.datatype else 'string'
     f = Fig('fig5_bb5kbc_spatial_osm' if osm else 'fig5_bb5kbc_spatial', 1900)
-    def frame(y0, y1): f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
+    def frame(y0, y1): pframe(f, 20, y0, 1660, y1 - y0)
     def title(x, y, tag, text):
         f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000"/>'); f.text(x + 20, y + 30, tag, 28, 500, '#fff'); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
     def line(x1, y1, x2, y2, mk=True):
@@ -1072,7 +1088,7 @@ def fig2():
     D = os.path.join(HERE, 'data/ogham')
     def load(n): return Image.open(os.path.join(D, n + '.png')).convert('RGB')
     f = Fig('fig2_ogham_ciic81', 2000)
-    def frame(y0, y1): f.o.append(f'<rect x="20" y="{y0}" width="1660" height="{y1 - y0}" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>')
+    def frame(y0, y1): pframe(f, 20, y0, 1660, y1 - y0)
     def title(x, y, tag, text):
         f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000"/>'); f.text(x + 20, y + 30, tag, 28, 500, '#fff'); f.text(x + 56, y + 30, text, 28, 500, INK, 'start')
     def put(im, x, y, w, letter):

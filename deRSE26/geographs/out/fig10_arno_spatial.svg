@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1690" viewBox="0 0 1700 1690"><rect width="1700" height="1690" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20" y="10" width="1660" height="830" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1700" height="1690" viewBox="0 0 1700 1690"><rect width="1700" height="1690" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="20.0" y="860.0" width="1660.0" height="810.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
+<rect x="20.0" y="10.0" width="1660.0" height="830.0" rx="18" fill="#f6f8fb" stroke="#c5cdd9" stroke-width="4"/>
 <rect x="44" y="28" width="40" height="40" rx="6" fill="#000"/>
 <text x="64.0" y="58.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">A</text>
 <text x="100.0" y="58.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">ArNO class hierarchy, spatial part</text>
@@ -93,7 +94,6 @@
 <text x="150.0" y="316.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">is a subclass of</text>
 <text x="280.0" y="206.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">class of an ontology</text>
 <text x="280.0" y="264.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">defined in ArNO</text>
-<rect x="20" y="860" width="1660" height="810" rx="16" fill="none" stroke="#d4d4d0" stroke-width="3"/>
 <rect x="44" y="878" width="40" height="40" rx="6" fill="#000"/>
 <text x="64.0" y="908.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">B</text>
 <text x="100.0" y="908.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Network schema of the Poseidon data, spatial part</text>

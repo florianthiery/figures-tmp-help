@@ -13,7 +13,8 @@ uses these building blocks instead of inventing its own.
 ## Panels
 - A panel title is a black rounded square (40 x 40 px, radius 6) with a white upper-case letter and a bold 28 px title next to it.
 - Texts that refer to a panel use the same badge (never "panel A" as running text inside the image).
-- Several panels: separated by a thin grey line (#d4d4d0); same structure in mirrored panels so that differences show.
+- Several panels: every panel sits in the same frame, `pframe()` in `figs.py` (rounded rectangle, radius 18, pastel fill #f6f8fb, 4 px line #c5cdd9; 16 px gap between frames; at least 24 px between frame and content). Single-panel figures have no frame. Same structure in mirrored panels so that differences show.
+- Figures whose content runs to the edge of the 1700 px page are moved by 14 px and the canvas is widened to 1728 px (`shifted()`), so that the frame fits; in print this reduces the type by 1.6 %.
 
 ## Colour roles (semantic, not decorative)
 | Role | Fill | Text |
