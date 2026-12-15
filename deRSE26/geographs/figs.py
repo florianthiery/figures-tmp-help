@@ -1165,17 +1165,17 @@ def fig2():
     def heads(y):
         for x, w, t in ((xw, ww, 'Wikidata'), (xf, wf, 'fuzzy-sl Wikibase')): f.text(x, y, t, 30, 700, INK, 'start')
     # ---- frame 1: present location
-    y0 = 10; title(44, y0 + 18, '1', 'Present location: exhibition, University College Cork'); heads(y0 + 114); yi = y0 + 130
+    y0 = 10; title(44, y0 + 18, 'A', 'Present location: exhibition, University College Cork'); heads(y0 + 114); yi = y0 + 130
     ya = stmt(xw, yi, ww, 230, WDQ, WL['P625'], cv(WDc[K1]), wd_rows(WDc[K1]))
     yb_ = stmt(xf, yi, wf, 380, FSQ, wb_label('P4'), cv(FSc[K1]), fs_rows(FSc[K1]))
-    hp = put(load('B'), xw, ya + 10, 400, 'A')
+    hp = put(load('B'), xw, ya + 10, 400, 'i')
     yE = max(ya + 10 + hp, yb_) + 10; frame(y0, yE)
     # ---- frame 2: findspot
-    y0 = yE + 20; title(44, y0 + 18, '2', 'Findspot: Garranes, Co. Cork'); heads(y0 + 114); yi = y0 + 130
+    y0 = yE + 20; title(44, y0 + 18, 'B', 'Findspot: Garranes, Co. Cork'); heads(y0 + 114); yi = y0 + 130
     ya = stmt(xw, yi, ww, 230, WDQ, WL['P625'], cv(WDc[K2]), wd_rows(WDc[K2]))
     yb_ = stmt(xf, yi, wf, 380, FSQ, wb_label('P4'), cv(FSc[K2]), fs_rows(FSc[K2]))
     Dm = load('D'); free = max(yb_ - ya - 10, 200); wD = 400; hD = round(free); Dm = Dm.crop((0, 230, Dm.width, 230 + min(Dm.height - 230, round(Dm.width * hD / wD))))
-    hp = put(Dm, xw, ya + 10, wD, 'B')
+    hp = put(Dm, xw, ya + 10, wD, 'ii')
     yE = max(ya + 10 + hp, yb_) + 10; frame(y0, yE)
     f.h = int(yE + 20)
     f.done()

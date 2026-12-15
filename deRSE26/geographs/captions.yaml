@@ -35,7 +35,7 @@ fig9_arno_modules:
 fig2_ogham_ciic81:
   replaces: Fig. 2
   caption: Ogham Stone CIIC 81 [Macalister 1945, pp. 83–84] and its two spatial locations, modelled for the physical stone in Wikidata (item Q130529871) and in the fuzzy-sl Wikibase (item Q74). Licence
-    – Florian Thiery, CC BY 4.0; (A) Florian Thiery, CC BY-NC-SA 4.0; (B) © Ó Ríordáin and Ryan [\'O} R\'{\i}ord\'ain and Ryan 1941, Fig. 2; p. 80].
+    – Florian Thiery, CC BY 4.0; (i) Florian Thiery, CC BY-NC-SA 4.0; (ii) © Ó Ríordáin and Ryan [\'O} R\'{\i}ord\'ain and Ryan 1941, Fig. 2; p. 80].
 z4_bb5kbc_pipeline:
   replaces: new (Section 5.3)
   caption: BB-5KBC pipeline. Licence – Florian Thiery & Sophie C. Schmidt, CC BY 4.0.
