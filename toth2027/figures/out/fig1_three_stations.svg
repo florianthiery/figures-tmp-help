@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="880" viewBox="0 0 1760 880" font-family="Fira Sans">
+<rect width="1760" height="880" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker><marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#fff" stroke="#111" stroke-width="1.4"/></marker><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#111"/></marker></defs>
+<rect x="20.0" y="20.0" width="480.0" height="690.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="44.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Station one: the term emerges</text>
+<text x="44.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">R1 Meaning: labels and a definition</text>
+<rect x="40.0" y="100.0" width="210.0" height="190.0" rx="6" fill="#a7d9a5" stroke="#000" stroke-width="1.2"/>
+<text x="52.0" y="145.6" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">Grown</text>
+<text x="52.0" y="170.9" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">Ogham concepts,</text>
+<text x="52.0" y="195.6" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">EpiDoc, Wikidata</text>
+<text x="52.0" y="220.3" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">crm:E32 Authority</text>
+<text x="52.0" y="245.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">Document</text>
+<rect x="270.0" y="100.0" width="210.0" height="190.0" rx="6" fill="#a7d9a5" stroke="#000" stroke-width="1.2"/>
+<text x="282.0" y="133.2" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">Designed</text>
+<text x="282.0" y="158.6" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">Minimal Brick</text>
+<text x="282.0" y="183.3" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">Ontology, SKOS</text>
+<text x="282.0" y="208.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">thesaurus</text>
+<text x="282.0" y="232.7" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">crm:E32 Authority</text>
+<text x="282.0" y="257.4" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">Document</text>
+<rect x="110.0" y="390.0" width="300.0" height="104.0" rx="6" fill="#4c1d95" stroke="#000" stroke-width="1.2"/>
+<text x="122.0" y="428.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">Ogham stone</text>
+<text x="122.0" y="456.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">crm:E55 Type, skos:Concept</text>
+<rect x="80.0" y="570.0" width="360.0" height="104.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>
+<text x="92.0" y="609.6" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">Labels and definition</text>
+<text x="92.0" y="635.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">crm:E41 Appellation, SKOS labels</text>
+<path d="M145.0 290.0 L260.0 390.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="156.2" y="323.0" width="92.6" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="202.5" y="340.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P71 lists</text>
+<path d="M375.0 290.0 L350.0 390.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="316.2" y="323.0" width="92.6" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="362.5" y="340.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P71 lists</text>
+<path d="M260.0 494.0 L260.0 570.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="173.3" y="515.0" width="173.4" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="260.0" y="532.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P1 is identified by</text>
+<rect x="530.0" y="20.0" width="700.0" height="690.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="554.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Station two: the term is anchored</text>
+<text x="554.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">R2 Anchor: a class of CIDOC CRM</text>
+<rect x="560.0" y="100.0" width="250.0" height="104.0" rx="6" fill="#9a3412" stroke="#000" stroke-width="1.2"/>
+<text x="572.0" y="138.3" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">crm:E22</text>
+<text x="572.0" y="166.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">Human-Made Object</text>
+<rect x="970.0" y="100.0" width="230.0" height="104.0" rx="6" fill="#4c1d95" stroke="#000" stroke-width="1.2"/>
+<text x="982.0" y="138.3" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">Ogham stone</text>
+<text x="982.0" y="166.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">crm:E55 Type</text>
+<path d="M810.0 152.0 L970.0 152.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="829.1" y="135.0" width="121.8" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="890.0" y="152.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P2 has type</text>
+<rect x="560.0" y="250.0" width="250.0" height="104.0" rx="6" fill="#9a3412" stroke="#000" stroke-width="1.2"/>
+<text x="572.0" y="288.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">crm:E26</text>
+<text x="572.0" y="316.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">Physical Feature</text>
+<rect x="970.0" y="250.0" width="230.0" height="104.0" rx="6" fill="#4c1d95" stroke="#000" stroke-width="1.2"/>
+<text x="982.0" y="288.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">holy well</text>
+<text x="982.0" y="316.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">crm:E55 Type</text>
+<path d="M810.0 302.0 L970.0 302.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="829.1" y="285.0" width="121.8" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="890.0" y="302.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P2 has type</text>
+<rect x="560.0" y="400.0" width="250.0" height="104.0" rx="6" fill="#9a3412" stroke="#000" stroke-width="1.2"/>
+<text x="572.0" y="438.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">crm:E25</text>
+<text x="572.0" y="466.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">Human-Made Feature</text>
+<rect x="970.0" y="400.0" width="230.0" height="104.0" rx="6" fill="#4c1d95" stroke="#000" stroke-width="1.2"/>
+<text x="982.0" y="438.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">water well</text>
+<text x="982.0" y="466.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">crm:E55 Type</text>
+<path d="M810.0 452.0 L970.0 452.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="829.1" y="435.0" width="121.8" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="890.0" y="452.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P2 has type</text>
+<text x="560.0" y="570.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#55544f">The class follows the essential characteristics of the concept (ISO 704): a</text>
+<text x="560.0" y="598.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#55544f">holy well and a water well are anchored differently.</text>
+<rect x="1260.0" y="20.0" width="480.0" height="690.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="1284.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Station three: the term becomes findable</text>
+<text x="1284.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">R3 Findability: DCAT-AP record, facets</text>
+<rect x="1300.0" y="100.0" width="400.0" height="112.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>
+<text x="1312.0" y="143.7" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">Registry record</text>
+<text x="1312.0" y="169.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">dcat:Dataset (DCAT-AP), crm:E31 Document</text>
+<rect x="1350.0" y="300.0" width="300.0" height="104.0" rx="6" fill="#4c1d95" stroke="#000" stroke-width="1.2"/>
+<text x="1362.0" y="338.4" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#fff">Ogham stone</text>
+<text x="1362.0" y="366.3" text-anchor="start" dominant-baseline="central" font-size="21" fill="#fff">crm:E55 Type, skos:Concept</text>
+<rect x="1300.0" y="490.0" width="400.0" height="140.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>
+<text x="1312.0" y="523.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">Facet search</text>
+<text x="1312.0" y="548.3" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">instance, region, CIDOC CRM class, source</text>
+<text x="1312.0" y="573.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">type</text>
+<text x="1312.0" y="597.7" text-anchor="start" dominant-baseline="central" font-size="19" fill="#1f1f1d">crm:E73 Information Object</text>
+<path d="M1500.0 212.0 L1500.0 300.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1423.7" y="239.0" width="152.6" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1500.0" y="256.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P70 documents</text>
+<path d="M1500.0 490.0 L1500.0 404.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1432.2" y="430.0" width="135.6" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1500.0" y="447.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P129 is about</text>
+<rect x="20.0" y="735.0" width="1720.0" height="72.0" rx="14" fill="#ffffff" stroke="#000" stroke-width="1.6" stroke-dasharray="9 7"/>
+<text x="880.0" y="771.0" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="500" fill="#1f1f1d">SHACL gate: every term needs a label and a definition (R1), a CRM anchor (R2) and a catalogue record (R3)</text>
+<rect x="30" y="835" width="26" height="16" fill="#4c1d95" stroke="#000"/>
+<text x="64.0" y="843.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">term</text>
+<rect x="128.9" y="835" width="26" height="16" fill="#9a3412" stroke="#000"/>
+<text x="162.9" y="843.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">CIDOC CRM class</text>
+<rect x="324.1" y="835" width="26" height="16" fill="#e2e8f0" stroke="#000"/>
+<text x="358.1" y="843.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">record or label</text>
+<rect x="505.8" y="835" width="26" height="16" fill="#a7d9a5" stroke="#000"/>
+<text x="539.8" y="843.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">source vocabulary</text>
+<rect x="715.0" y="835" width="26" height="16" fill="#fbbf24" stroke="#000"/>
+<text x="749.0" y="843.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">CIDOC CRM property</text>
+</svg>
