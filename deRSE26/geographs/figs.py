@@ -430,8 +430,9 @@ def z2_six():
     lat, lon = round(v['latitude'], 4), round(v['longitude'], 4)
     quals = [(wb_label(p), snak_text(st['qualifiers'][p][0])) for p in ('P5', 'P7', 'P23', 'P24')]
     wd, wdl = wd_data()
-    H = 1365
-    f = Fig('z2_one_stone_six_models', H, 2060)
+    AH, GY = 1345, 1380                                       # end of the six panels, top of panel G (location)
+    H, W = 1850, 1440
+    f = Fig('z2_one_stone_six_models', H, W)
     def panel_title(x, y, letter, text):
         if letter:
             f.o.append(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>')
@@ -456,8 +457,8 @@ def z2_six():
         y += 26
         for k_, t_ in enumerate(wrap(text, w)): f.text(cx, y + 32 * k_, t_, MIN_TYPE, 400, MUT)
     cols = (20, 485, 950, 1415); rows = (16, 780); BW, PAD = 392, 36      # panel region 465 px wide, box 392 px: 36 px of white space on both sides
-    for x in (490, 955, 1420): f.o.append(f'<line x1="{x - 5}" y1="20" x2="{x - 5}" y2="{H - 30}" stroke="#d4d4d0" stroke-width="2"/>')
-    f.o.append(f'<line x1="20" y1="{rows[1] - 20}" x2="{cols[3] - 10}" y2="{rows[1] - 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    for x in (490, 955): f.o.append(f'<line x1="{x - 5}" y1="20" x2="{x - 5}" y2="{AH - 10}" stroke="#d4d4d0" stroke-width="2"/>')
+    f.o.append(f'<line x1="20" y1="{rows[1] - 20}" x2="{W - 20}" y2="{rows[1] - 20}" stroke="#d4d4d0" stroke-width="2"/>')
     # A: Wikidata (read from data/wd/, see fetch_wd.py)
     x0, w = cols[0] + PAD, BW; cx = x0 + w / 2; y = rows[0]
     panel_title(cols[0] + PAD, y, 'A', 'Wikidata')
@@ -525,60 +526,44 @@ def z2_six():
         (out if out is not None else f.o).append(f'<text x="{bx_ + w_ / 2:.1f}" y="{by_ + 25:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{MIN_TYPE}" font-weight="400" fill="{INK}">{esc(txt)}</text>')
         if peak: (out if out is not None else f.o).append(f'<path d="M{px_ - 8:.1f},{py_ + 6:.1f} L{px_:.1f},{py_ - 9:.1f} L{px_ + 8:.1f},{py_ + 6:.1f}Z" fill="#8a5a2b" stroke="#fff" stroke-width="1.5"/>')
         else: (out if out is not None else f.o).append(f'<rect x="{px_ - 5:.1f}" y="{py_ - 5:.1f}" width="10" height="10" fill="{MUT}" stroke="#fff" stroke-width="1.5"/>')
-    x0 = cols[3] + 25; mw = 600; my = 20; mbot = 1060
-    lon0, lon1 = -10.72, -9.12; latc = 52.1
-    ky = (mw / (lon1 - lon0)) / math.cos(math.radians(latc)); lat1 = 52.80; lat0 = lat1 - (mbot - my) / ky
-    BLUE = '#1d4ed8'
-    X, Y, mh = basemap(f, x0, my, mw, lon0, lon1, lat0, lat1, latc, 'mk6', 1.0, grid=(1, 1), labels=False, detail=(3, False), cities=None, landfile=LF)
-    f.o.append('<g clip-path="url(#mk6)">')
-    for n, anc, o in (('Tralee', 'start', None), ('Killarney', 'start', (50, 38)), ('Cahersiveen', 'start', (100, 34)), ('Kenmare', 'start', (84, 34)), ('Listowel', 'end', None), ('Killorglin', 'start', (-10, 46))): mark(X, Y, pl(n), anc, off=o, out=late)
-    f.o.append('</g>')
-    f.o.append(f'<rect x="{x0}" y="{my}" width="{mw}" height="{mh:.1f}" fill="none" stroke="{BLUE}" stroke-width="4"/>')   # frame = extent shown in the Ireland overview
-    m0, m1, n0, n1 = -10.60, -10.10, 51.99, 52.27                       # extent of the close-up
-    fx0, fx1, fy0, fy1 = X(m0), X(m1), Y(n1), Y(n0)
-    iw = 330; kx2 = iw / (m1 - m0); ky2 = kx2 / math.cos(math.radians(latc)); ih = (n1 - n0) * ky2
-    ix, iy = x0 + 16, my + mh - ih - 16
-    for ax, bx in ((fx0, ix), (fx1, ix + iw)):
-        f.o.append(f'<line x1="{ax:.1f}" y1="{fy1:.1f}" x2="{bx:.1f}" y2="{iy - 6:.1f}" stroke="{RED}" stroke-width="2" stroke-dasharray="8 5"/>')
-    f.o.append(f'<rect x="{fx0:.1f}" y="{fy0:.1f}" width="{fx1 - fx0:.1f}" height="{fy1 - fy0:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
-    f.o.extend(late)
-    for k_, t_ in enumerate(('Map data', '© OpenStreetMap contributors')):
-        f.o.append(f'<text x="{x0 + 18}" y="{my + 40 + 30 * k_}" font-family="Fira Sans" font-size="{MIN_TYPE}" font-style="italic" fill="{MUT}">{t_}</text>')
-    f.o.append(f'<rect x="{ix - 6}" y="{iy - 6:.1f}" width="{iw + 12}" height="{ih + 12:.1f}" fill="#fff"/>')
-    X2, Y2, ih2 = basemap(f, ix, iy, iw, m0, m1, n0, n1, latc, 'mk6b', 1.2, grid=None, labels=False, detail=None, cities=None, landfile=LF)
+    # panel G: where the stone is: Ireland with the focus frame, close-up of the Dingle peninsula with the coordinate, legend
+    f.o.append(f'<line x1="20" y1="{GY - 20}" x2="{W - 20}" y2="{GY - 20}" stroke="#d4d4d0" stroke-width="2"/>')
+    panel_title(cols[0] + PAD, GY, 'G', 'Location of the example')
+    my = GY + 76; latc = 52.1
+    m0, m1, n0, n1 = -10.60, -10.10, 52.03, 52.26                      # extent of the close-up
+    jw = 215; jlon0, jlon1, jlat0, jlat1 = -11.0, -5.3, 50.9, 55.5      # Ireland as overview
+    jx = cols[0] + PAD
+    JX, JY, jh = basemap(f, jx, my, jw, jlon0, jlon1, jlat0, jlat1, 53.4, 'mk6c', 0.8, grid=None, labels=False, detail=None, cities=None)
+    iw = 440; ix = jx + jw + 90
+    X2, Y2, ih = basemap(f, ix, my, iw, m0, m1, n0, n1, latc, 'mk6b', 1.2, grid=None, labels=False, detail=None, cities=None, landfile=LF)
+    fx0, fx1, fy0, fy1 = JX(m0), JX(m1), JY(n1), JY(n0)                  # focus frame in Ireland = extent of the close-up
+    for ay_, by_ in ((fy0, my), (fy1, my + ih)):
+        f.o.append(f'<line x1="{fx1:.1f}" y1="{ay_:.1f}" x2="{ix}" y2="{by_:.1f}" stroke="{RED}" stroke-width="2" stroke-dasharray="8 5"/>')
+    f.o.append(f'<rect x="{fx0 - 2:.1f}" y="{fy0 - 2:.1f}" width="{fx1 - fx0 + 4:.1f}" height="{fy1 - fy0 + 4:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
     f.o.append('<g clip-path="url(#mk6b)">')
     mark(X2, Y2, pl('Mount Brandon'), 'start', peak=True, off=(-110, 8)); mark(X2, Y2, pl('Dunquin'), 'end', off=(-26, -38))
     mark(X2, Y2, pl('Ventry'), 'middle', off=(26, 58)); mark(X2, Y2, pl('Dingle'), 'middle', off=(28, -40))
     f.o.append('</g>')
-    f.o.append(f'<rect x="{ix}" y="{iy:.1f}" width="{iw}" height="{ih2:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
+    f.o.append(f'<rect x="{ix}" y="{my}" width="{iw}" height="{ih:.1f}" fill="none" stroke="{RED}" stroke-width="3"/>')
     qx, qy = X2(lon), Y2(lat)
-    ct = f'{lat} N, {abs(lon)} W'; cw = tw(ct, MIN_TYPE, 500) + 24; cy = qy + 92
+    ct = f'{lat} N, {abs(lon)} W'; cw = tw(ct, MIN_TYPE, 500) + 24; cy = qy + 80
     f.o.append(f'<line x1="{qx:.1f}" y1="{cy - 20:.1f}" x2="{qx:.1f}" y2="{qy:.1f}" stroke="{RED}" stroke-width="3"/>')
     cx0 = max(qx - cw / 2, ix + 10)
     f.o.append(f'<rect x="{cx0:.1f}" y="{cy - 20:.1f}" width="{cw:.1f}" height="40" rx="10" fill="#fff" stroke="{RED}" stroke-width="3"/>')
     f.text(cx0 + cw / 2, cy + 8, ct, MIN_TYPE, 500)
     f.o.append(f'<circle cx="{qx:.1f}" cy="{qy:.1f}" r="10" fill="{RED}" stroke="#fff" stroke-width="3"/>')
-    f.o.append(f'<circle cx="{X(lon):.1f}" cy="{Y(lat):.1f}" r="6" fill="{RED}" stroke="#fff" stroke-width="2"/>')
-    # Ireland as an overview in the lower right corner of the map
-    jw = 190; jlon0, jlon1, jlat0, jlat1 = -11.0, -5.3, 50.9, 55.5
-    jh = (jlat1 - jlat0) * (jw / (jlon1 - jlon0)) / math.cos(math.radians(53.4))
-    jx, jy = x0 + mw - jw - 14, my + mh - jh - 14
-    f.o.append(f'<rect x="{jx - 6}" y="{jy - 6}" width="{jw + 12}" height="{jh + 12:.1f}" fill="#fff"/>')
-    JX, JY, jh = basemap(f, jx, jy, jw, jlon0, jlon1, jlat0, jlat1, 53.4, 'mk6c', 0.8, grid=None, labels=False, detail=None, cities=None)
-    f.o.append(f'<rect x="{JX(lon0):.1f}" y="{JY(lat1):.1f}" width="{JX(lon1) - JX(lon0):.1f}" height="{JY(lat0) - JY(lat1):.1f}" fill="none" stroke="{BLUE}" stroke-width="4"/>')
-    # fourth column, bottom: legend, three boxes on the left, tag and edge label beside them
-    y = mbot + 40; x0 = cols[3] + 25
-    f.o.append(f'<line x1="{cols[3] - 5}" y1="{y - 20}" x2="{2060 - 20}" y2="{y - 20}" stroke="#d4d4d0" stroke-width="2"/>')
-    f.text(x0, y + 24, 'Legend', 26, 700, INK, 'start')
-    ly = y + 56
+    f.o.extend(late)
+    f.o.append(f'<text x="{jx}" y="{my + max(ih, jh) + 38:.1f}" font-family="Fira Sans" font-size="{MIN_TYPE}" font-style="italic" fill="{MUT}">Map data: © OpenStreetMap contributors (close-up), Natural Earth (Ireland)</text>')
+    # legend, one column right of the close-up
+    x0 = ix + iw + 100; ly = my
+    f.text(x0, ly + 24, 'Legend', 26, 700, INK, 'start'); ly += 44
     f.box(x0, ly, 70, 50, INST, [''], r=14); f.text(x0 + 90, ly + 34, 'node', MIN_TYPE, 400, INK, 'start')
-    f.box(x0, ly + 64, 70, 50, '#fff', [''], r=0); f.text(x0 + 90, ly + 98, 'literal or value', MIN_TYPE, 400, INK, 'start')
-    f.o.append(f'<rect x="{x0}" y="{ly + 128}" width="70" height="50" fill="#fff" stroke="{RED}" stroke-width="4"/>'); f.text(x0 + 90, ly + 162, 'carries the coordinate', MIN_TYPE, 400, INK, 'start')
-    x1 = x0 + 300
+    f.box(x0, ly + 58, 70, 50, '#fff', [''], r=0); f.text(x0 + 90, ly + 92, 'literal or value', MIN_TYPE, 400, INK, 'start')
+    f.o.append(f'<rect x="{x0}" y="{ly + 116}" width="70" height="50" fill="#fff" stroke="{RED}" stroke-width="4"/>'); f.text(x0 + 90, ly + 150, 'carries the coordinate', MIN_TYPE, 400, INK, 'start')
     tg = 'tag'; tw_ = tw(tg, MIN_TYPE) + 24
-    f.o.append(f'<rect x="{x1}" y="{ly + 7}" width="{tw_:.1f}" height="36" rx="18" fill="{RED}"/>'); f.text(x1 + tw_ / 2, ly + 33, tg, MIN_TYPE, 500, '#fff')
-    f.text(x1 + tw_ + 16, ly + 34, 'how it is modelled', MIN_TYPE, 400, INK, 'start')
-    f.chip(x1 + (tw('edge label', MIN_TYPE) + 28) / 2, ly + 89, 'edge label')
+    f.o.append(f'<rect x="{x0}" y="{ly + 181}" width="{tw_:.1f}" height="36" rx="18" fill="{RED}"/>'); f.text(x0 + tw_ / 2, ly + 207, tg, MIN_TYPE, 500, '#fff')
+    f.text(x0 + tw_ + 16, ly + 208, 'how it is modelled', MIN_TYPE, 400, INK, 'start')
+    f.chip(x0 + (tw('edge label', MIN_TYPE) + 28) / 2, ly + 258, 'edge label')
     f.done()
 
 
