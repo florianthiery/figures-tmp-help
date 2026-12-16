@@ -22,6 +22,6 @@ First draft. The class anchors for holy well (E26) and water well (E25) follow t
 
 ## fig_case_stone.py (Fig. 1 candidate: Ogham stone CIIC 178 as a case)
 
-(A) photographs (whole, no cut-outs; originals in `data_case/photos/`), (B) regional map and close-up, (C) the stone in the TEI/EpiDoc to CIDOC CRM crosswalk, read from `data_case/ogham_stone_046.ttl` (excerpt of `out/places.crm.ttl`, tei--epidoc-crosswalk, commit 0617f40). Building blocks in `geo_blocks.py` come from `deRSE26/geographs/figs.py`. Maps: OpenStreetMap contributors (ODbL), Natural Earth (public domain).
+(A) photographs (whole, no cut-outs; originals in `data_case/photos/`), (B) regional map and close-up, (C) the stone in the TEI/EpiDoc to CIDOC CRM crosswalk, read from `data_case/ogham_stone_046.ttl` (excerpt of `out/places.crm.ttl`, tei--epidoc-crosswalk, commit 0617f40). Building blocks in `geo_blocks.py` come from `deRSE26/geographs/figs.py`. Photographs: Florian and Peter Thiery, CC BY 4.0. Maps: OpenStreetMap contributors (ODbL), Natural Earth (public domain).
 Run (Windows cmd): `cd /d C:\git\figures-tmp-help\toth2027\figures && pip install resvg_py pillow rdflib && python fig_case_stone.py`
 This repository is the working place; the LaTeX repository only gets the final image (`img/fig_case_stone.png`/`.pdf`).
