@@ -112,7 +112,7 @@ def main():
     gb.pframe(f, xa, ROW, wa, H1)
     title(f, xa + PAD, ROW + 22, 'A', 'Ogham stone CIIC 178')
     collage(f, xa + PAD, ROW + TH, wa - 2 * PAD, CH)
-    f.text(xa + wa / 2, ROW + TH + CH + 40, 'Coumeenoole North, Dunmore Head', gb.MIN_TYPE, 400, MUT)
+    f.text(xa + wa / 2, ROW + TH + CH + 40, 'Photos: Florian and Peter Thiery, CC BY 4.0', gb.MIN_TYPE, 400, MUT)
     # ---- B
     xb, wb = 782, gb.W - 782 - 6
     gb.pframe(f, xb, ROW, wb, H1)
