@@ -1,11 +1,11 @@
 """ToTh 2027 extended abstract: figures (Words that Hold the Graph Together).
 
-Fig. 1: the biography of one Ogham stone in four stations (community hubs, FAIR Digital Object, designed ontology, SHACL gate).
+Fig. 1: the biography of one Ogham stone in five stations (archaeology and hubs, geoscience, software, designed ontology, SHACL gate).
 Edge labels are CIDOC CRM properties (amber chips centred on the arrows), colours follow the house scheme
 (term purple, CRM class orange, real object green, records and files grey).
 Run (Windows cmd, one line):
   cd /d C:\\git\\figures-tmp-help\\toth2027\\figures && pip install resvg_py pillow && python figures.py
-Output: out/fig1_four_stations.svg and .png (1760 px wide, Fira Sans, English, no title or footer inside the figure).
+Output: out/fig1_five_stations.svg and .png (1760 px wide, Fira Sans, English, no title or footer inside the figure).
 """
 from pathlib import Path
 
@@ -52,60 +52,53 @@ class Fig(Svg):
 def fig1():
     W, H = 1760, 800
     s = Fig(W, H)
-    top, ph, pw = 20, 690, 412
-    xs = [20, 456, 892, 1328]
+    top, ph, pw = 20, 690, 326
+    xs = [20 + i * 346 for i in range(5)]
+    sz = 18
 
-    # Station one: community hubs
-    x = xs[0]
-    s.panel(x, top, pw, ph, "Station one: community hubs", "bound by wikibase-static")
-    rec = s.node(x + 20, 100, pw - 40, 124, "Hub records", ["Wikidata item, OSM node, EpiDoc edition", "crm:E31 Document"], GREY, 20)
-    term = s.node(x + 56, 290, pw - 112, 96, "Ogham stone", ["hub term, crm:E55 Type"], PURPLE, 22)
-    cls = s.node(x + 56, 470, pw - 112, 96, "crm:E22", ["Human-Made Object"], ORANGE, 22)
-    s.link(rec, term, "P2 has type", "b", "t", 0.5)
-    s.link(cls, term, "P2 has type", "t", "b", 0.5)
-    yy = 600
-    for ln in svgkit.wrap("Subsumption keeps distinctions: a holy well is anchored to E26, a water well to E25.", 19, pw - 50):
-        s.text(x + 24, yy, ln, 19, False, MUTED, maxw=pw - 40)
-        yy += 28
+    def station(i, title, tag, rec, mid, bot, e1, e2, note):
+        x = xs[i]
+        s.panel(x, top, pw, ph, title, tag)
+        r = s.node(x + 16, 100, pw - 32, 140, rec[0], rec[1], GREY, sz)
+        m = s.node(x + 40, 300, pw - 80, 96, mid[0], mid[1], mid[2], 20)
+        c = s.node(x + 40, 470, pw - 80, 96, bot[0], bot[1], bot[2], 20)
+        s.link(r, m, e1[0], "b", "t", 0.5)
+        s.link(m, c, e2[0], "b", "t", 0.5) if e2[1] == "down" else s.link(c, m, e2[0], "t", "b", 0.5)
+        yy = 606
+        for ln in svgkit.wrap(note, 17, pw - 40):
+            s.text(x + 18, yy, ln, 17, False, MUTED, maxw=pw - 30)
+            yy += 24
 
-    # Station two: the stone as a FAIR Digital Object
-    x = xs[1]
-    s.panel(x, top, pw, ph, "Station two: FAIR Digital Object", "FDOx bundle and registry")
-    reg = s.node(x + 20, 100, pw - 40, 124, "Registry record", ["dcat:Dataset (DCAT-AP)", "crm:E31 Document"], GREY, 20)
-    bun = s.node(x + 20, 290, pw - 40, 110, "FDOx bundle", ["MD.cff, RDF, RO-Crate", "crmdig:D1 Digital Object"], GREY, 20)
-    stone = s.node(x + 56, 478, pw - 112, 96, "Ogham stone", ["the real object, CIIC 81"], GREEN, 22)
-    s.link(reg, bun, "P70 documents", "b", "t", 0.5)
-    s.link(bun, stone, "P138 represents", "b", "t", 0.5)
-    yy = 600
-    for ln in svgkit.wrap("Keywords are skos:Concept below crm:E28, never crm:E55 Type.", 19, pw - 50):
-        s.text(x + 24, yy, ln, 19, False, MUTED, maxw=pw - 40)
-        yy += 28
-
-    # Station three: a designed ontology
-    x = xs[2]
-    s.panel(x, top, pw, ph, "Station three: designed ontology", "same pipeline, LEGO pyramid")
-    prop = s.node(x + 20, 100, pw - 40, 124, "Interpretation", ["what the model represents", "crminf:I4 Proposition Set"], GREY, 20)
-    model = s.node(x + 56, 290, pw - 112, 96, "LEGO pyramid", ["the real object"], GREEN, 22)
-    bterm = s.node(x + 56, 470, pw - 112, 96, "Brick term", ["designed, crm:E55 Type"], PURPLE, 22)
-    s.link(prop, model, "P129 is about", "b", "t", 0.5)
-    s.link(model, bterm, "P2 has type", "b", "t", 0.5)
-    yy = 600
-    for ln in svgkit.wrap("Every concept names its source and a verification status; a belief carries its confidence.", 19, pw - 50):
-        s.text(x + 24, yy, ln, 19, False, MUTED, maxw=pw - 40)
-        yy += 28
-
-    # Station four: the gate
-    x = xs[3]
-    s.panel(x, top, pw, ph, "Station four: the gate", "SHACL across the stations")
-    shp = s.node(x + 20, 100, pw - 40, 124, "Shapes", ["label and definition, CRM anchor, catalogue record", "crm:E73 Information Object"], GREY, 20)
-    gr = s.node(x + 56, 290, pw - 112, 96, "Graph", ["stations one to three"], GREY, 22)
-    rep = s.node(x + 20, 470, pw - 40, 96, "Validation report", ["crm:E73 Information Object"], GREY, 22)
-    s.link(shp, gr, "P67 refers to", "b", "t", 0.5)
-    s.link(rep, gr, "P129 is about", "t", "b", 0.5)
-    yy = 600
-    for ln in svgkit.wrap("Failing output returns to curation and is not repaired downstream.", 19, pw - 50):
-        s.text(x + 24, yy, ln, 19, False, MUTED, maxw=pw - 40)
-        yy += 28
+    station(0, "1 Archaeology and hubs", "wikibase-static binds the hubs",
+            ("Hub records", ["Wikidata item, OSM node, EpiDoc edition", "crm:E31 Document"]),
+            ("Ogham stone", ["hub term, crm:E55 Type"], PURPLE),
+            ("crm:E22", ["Human-Made Object"], ORANGE),
+            ("P2 has type",), ("P2 has type", "up"),
+            "Subsumption keeps distinctions: a holy well is anchored to E26, a water well to E25.")
+    station(1, "2 Geoscience", "geo-lod as RO-Crate",
+            ("Findspot records", ["Campanian Ignimbrite findspots, RDF and GeoSPARQL", "crm:E31 Document"]),
+            ("CI findspot", ["geoscience term, crm:E55 Type"], PURPLE),
+            ("crm:E53", ["Place"], ORANGE),
+            ("P2 has type",), ("P2 has type", "up"),
+            "Findspots and Ogham sites share places, and the eruption in Wikidata links both fields.")
+    station(2, "3 Software", "Chublets and notebooks",
+            ("Software record", ["Chublet item or MD.cff of a notebook", "crm:E73 Information Object"]),
+            ("Software", ["the tool itself, crmdig:D14"], GREEN),
+            ("Keyword", ["Ogham stone, skos:Concept"], PURPLE),
+            ("P129 is about",), ("P2 has type", "down"),
+            "The same keywords tie a notebook to the stone and to the eruption.")
+    station(3, "4 Designed ontology", "for AI-made models and readings",
+            ("Interpretation", ["belief with confidence", "crminf:I4 Proposition Set"]),
+            ("LEGO pyramid", ["the real object"], GREEN),
+            ("Brick term", ["designed, crm:E55 Type"], PURPLE),
+            ("P129 is about",), ("P2 has type", "down"),
+            "Every concept names its source and a verification status; AI output stays a belief.")
+    station(4, "5 The gate", "SHACL across all stations",
+            ("Shapes", ["label, CRM anchor, record", "crm:E73 Information Object"]),
+            ("Graph", ["stations one to four"], GREY),
+            ("Validation report", ["crm:E73 Information Object"], GREY),
+            ("P67 refers to",), ("P129 is about", "up"),
+            "Failing output returns to curation and is not repaired downstream.")
 
     s.legend([(PURPLE, "term"), (ORANGE, "CIDOC CRM class"), (GREEN, "real object"), (GREY, "record or file"), (AMBER, "CIDOC CRM property")], 30, 745, 18)
     return s
@@ -114,11 +107,11 @@ def fig1():
 def main():
     OUT.mkdir(exist_ok=True)
     s = fig1()
-    svg_path = OUT / "fig1_four_stations.svg"
+    svg_path = OUT / "fig1_five_stations.svg"
     s.save(svg_path)
     svg = svg_path.read_text(encoding="utf-8")
     png = bytes(resvg_py.svg_to_bytes(svg_string=svg, font_files=FONTS, skip_system_fonts=True, zoom=1.0))
-    (OUT / "fig1_four_stations.png").write_bytes(png)
+    (OUT / "fig1_five_stations.png").write_bytes(png)
     print("written", svg_path.name, "and png")
 
 
