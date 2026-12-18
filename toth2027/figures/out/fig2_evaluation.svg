@@ -1,111 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="590" viewBox="0 0 1760 590" font-family="Fira Sans">
-<rect width="1760" height="590" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="620" viewBox="0 0 1760 620" font-family="Fira Sans">
+<rect width="1760" height="620" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker><marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#fff" stroke="#111" stroke-width="1.4"/></marker><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#111"/></marker></defs>
-<rect x="20.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="44.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">a Meaning at the anchor</text>
-<text x="44.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">terms that reach a CIDOC CRM class</text>
-<rect x="596.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="620.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">b The gate</text>
-<text x="620.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">seeded faults that were found</text>
-<rect x="1172.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="1196.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">c Doubt</text>
-<text x="1196.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">what the type and the age model keep</text>
-<text x="44.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ogham classes</text>
-<rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="508.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">38 of 38</text>
-<text x="44.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod instance types</text>
-<rect x="306.0" y="162.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="306.0" y="162.0" width="190.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="508.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">11 of 11</text>
-<text x="44.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod spatial types</text>
-<rect x="306.0" y="214.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="508.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 13</text>
-<text x="44.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO classes</text>
-<rect x="306.0" y="266.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="306.0" y="266.0" width="164.7" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="508.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">13 of 15</text>
-<text x="44.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO concept types</text>
-<rect x="306.0" y="318.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="306.0" y="318.0" width="110.8" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="508.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">7 of 12</text>
-<text x="44.0" y="390.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: reaches a CRM class. Grey: stays a label.</text>
-<text x="44.0" y="420.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">20 of 74 findspots carry the spatial type UnknownCategory.</text>
-<text x="620.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Source removed</text>
-<rect x="882.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="158.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Status removed</text>
-<rect x="882.0" y="146.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="146.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="158.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="194.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Status outside the list</text>
-<rect x="882.0" y="182.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="182.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="194.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="230.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">English label removed</text>
-<rect x="882.0" y="218.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="218.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="230.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="266.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Second English label</text>
-<rect x="882.0" y="254.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="254.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="266.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="302.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Scheme removed</text>
-<rect x="882.0" y="290.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="290.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="302.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Colour value malformed</text>
-<rect x="882.0" y="326.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="326.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<text x="620.0" y="374.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Part category removed</text>
-<rect x="882.0" y="362.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="882.0" y="362.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="374.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
-<path d="M620.0 393.0 L1128.0 393.0" fill="none" stroke="#8a8a84" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="620.0" y="416.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Parent swapped</text>
-<rect x="882.0" y="404.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="416.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 100</text>
-<text x="620.0" y="452.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Label swapped</text>
-<rect x="882.0" y="440.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1084.0" y="452.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 100</text>
-<text x="620.0" y="486.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Above the line: faults of form. Below: faults of meaning.</text>
-<text x="620.0" y="516.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Catalogue: 16 of 16 missing required fields flagged; keyword and</text>
-<text x="620.0" y="540.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">licence, 11 of 11 as warning.</text>
-<text x="1196.0" y="106.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Ogham readings by type of doubt (19 statements)</text>
-<text x="1196.0" y="142.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Uncertainty</text>
-<rect x="1396.0" y="130.0" width="240.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="142.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">10</text>
-<text x="1196.0" y="176.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Fuzzy/wobbly</text>
-<rect x="1396.0" y="164.0" width="120.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1528.0" y="176.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">5</text>
-<text x="1196.0" y="210.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Vagueness</text>
-<rect x="1396.0" y="198.0" width="72.0" height="24.0" rx="4" fill="#4c1d95" stroke="#000" stroke-width="1"/>
-<text x="1480.0" y="210.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3</text>
-<text x="1196.0" y="244.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">No doubt marked</text>
-<rect x="1396.0" y="232.0" width="24.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1432.0" y="244.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">1</text>
-<text x="1196.0" y="290.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Dingle: samples inside AD 400-700 by age model</text>
-<text x="1196.0" y="326.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Kilmore</text>
-<rect x="1396.0" y="314.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="1492.0" y="314.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="326.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">6-7</text>
-<text x="1196.0" y="360.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Crag Cave</text>
-<rect x="1396.0" y="348.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="1444.0" y="348.0" width="64.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="360.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3-7</text>
-<text x="1196.0" y="394.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">BALLIN</text>
-<rect x="1396.0" y="382.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="1396.0" y="382.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="394.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0-1</text>
-<text x="1196.0" y="428.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ballygisheen</text>
-<rect x="1396.0" y="416.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="428.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1196.0" y="462.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">All four</text>
-<rect x="1396.0" y="450.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<rect x="1540.0" y="450.0" width="96.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
-<text x="1648.0" y="462.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">9-15</text>
-<text x="1196.0" y="494.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: range across age models (grey: 0 to 15 scale).</text>
-<text x="1196.0" y="522.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Weights are a modelling rule, not probabilities.</text>
+<rect x="20.0" y="20.0" width="556.0" height="580.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<rect x="38" y="34" width="40" height="40" rx="6" fill="#000"/>
+<text x="58.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="500" fill="#fff">A</text>
+<text x="92.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Meaning at the anchor</text>
+<text x="92.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">terms that reach a CIDOC CRM class</text>
+<rect x="596.0" y="20.0" width="556.0" height="580.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<rect x="614" y="34" width="40" height="40" rx="6" fill="#000"/>
+<text x="634.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="500" fill="#fff">B</text>
+<text x="668.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Questions the graph answers</text>
+<text x="668.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">asked of the Ogham and Dingle graphs</text>
+<rect x="1172.0" y="20.0" width="556.0" height="580.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<rect x="1190" y="34" width="40" height="40" rx="6" fill="#000"/>
+<text x="1210.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="500" fill="#fff">C</text>
+<text x="1244.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Doubt</text>
+<text x="1244.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">what the type and the age model keep</text>
+<text x="44.0" y="130.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ogham classes</text>
+<rect x="306.0" y="118.0" width="170.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="118.0" width="170.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="488.0" y="130.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">38 of 38</text>
+<text x="44.0" y="182.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod instance types</text>
+<rect x="306.0" y="170.0" width="170.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="170.0" width="170.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="488.0" y="182.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">11 of 11</text>
+<text x="44.0" y="234.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod spatial types</text>
+<rect x="306.0" y="222.0" width="170.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="488.0" y="234.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 13</text>
+<text x="44.0" y="286.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO classes</text>
+<rect x="306.0" y="274.0" width="170.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="274.0" width="147.3" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="488.0" y="286.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">13 of 15</text>
+<text x="44.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO concept types</text>
+<rect x="306.0" y="326.0" width="170.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="326.0" width="99.2" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="488.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">7 of 12</text>
+<text x="44.0" y="398.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: reaches a CRM class. Grey: stays a label.</text>
+<text x="44.0" y="428.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">20 of 74 findspots carry the spatial type UnknownCategory.</text>
+<text x="44.0" y="474.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Seeded faults: all 8 faults of form found (100 of 100 each); the 2</text>
+<text x="44.0" y="498.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">faults of meaning (0 of 100) pass, because the label looks right. A</text>
+<text x="44.0" y="522.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">rule can catch one: the Dingle side-of-window rule found 1 of 1.</text>
+<text x="620.0" y="144.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ogham stones inside the Corkaguiny hub?</text>
+<rect x="1024.0" y="122.0" width="104.0" height="44.0" rx="22" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1076.0" y="144.0" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="500" fill="#fff">256</text>
+<text x="620.0" y="210.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Kilmore samples in AD 400-700: under</text>
+<text x="620.0" y="234.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">every age model, under one only?</text>
+<rect x="1024.0" y="200.0" width="104.0" height="44.0" rx="22" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1076.0" y="222.0" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="500" fill="#fff">6 | 1</text>
+<text x="620.0" y="288.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Window statements typed vagueness,</text>
+<text x="620.0" y="312.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">fuzziness/wobbliness?</text>
+<rect x="1024.0" y="278.0" width="104.0" height="44.0" rx="22" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1076.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="500" fill="#fff">12 | 2</text>
+<text x="620.0" y="366.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Findspots whose coordinate is not</text>
+<text x="620.0" y="390.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">asserted?</text>
+<rect x="1001.1" y="356.0" width="126.9" height="44.0" rx="22" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1064.5" y="378.0" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="500" fill="#fff">29 of 506</text>
+<text x="620.0" y="456.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Readings with no editor named?</text>
+<rect x="1024.0" y="434.0" width="104.0" height="44.0" rx="22" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1076.0" y="456.0" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="500" fill="#fff">3 of 19</text>
+<text x="620.0" y="512.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Each answer is a SPARQL count on the graph; two numbers</text>
+<text x="620.0" y="536.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">answer the two parts of the question.</text>
+<text x="1196.0" y="116.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Ogham readings by type of doubt (19 statements)</text>
+<text x="1196.0" y="152.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Uncertainty</text>
+<rect x="1396.0" y="140.0" width="240.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="152.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">10</text>
+<text x="1196.0" y="186.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Fuzzy/wobbly</text>
+<rect x="1396.0" y="174.0" width="120.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1528.0" y="186.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">5</text>
+<text x="1196.0" y="220.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Vagueness</text>
+<rect x="1396.0" y="208.0" width="72.0" height="24.0" rx="4" fill="#4c1d95" stroke="#000" stroke-width="1"/>
+<text x="1480.0" y="220.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3</text>
+<text x="1196.0" y="254.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">No doubt marked</text>
+<rect x="1396.0" y="242.0" width="24.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1432.0" y="254.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">1</text>
+<text x="1196.0" y="300.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Dingle: samples inside AD 400-700 by age model</text>
+<text x="1196.0" y="336.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Kilmore</text>
+<rect x="1396.0" y="324.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1492.0" y="324.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="336.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">6-7</text>
+<text x="1196.0" y="370.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Crag Cave</text>
+<rect x="1396.0" y="358.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1444.0" y="358.0" width="64.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="370.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3-7</text>
+<text x="1196.0" y="404.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">BALLIN</text>
+<rect x="1396.0" y="392.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1396.0" y="392.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="404.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0-1</text>
+<text x="1196.0" y="438.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ballygisheen</text>
+<rect x="1396.0" y="426.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="438.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1196.0" y="472.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">All four</text>
+<rect x="1396.0" y="460.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1540.0" y="460.0" width="96.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="472.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">9-15</text>
+<text x="1196.0" y="504.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: range across age models (grey: 0 to 15 scale).</text>
+<text x="1196.0" y="532.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Weights are a modelling rule, not probabilities.</text>
 </svg>

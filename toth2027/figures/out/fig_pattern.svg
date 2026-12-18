@@ -2,8 +2,10 @@
 <rect width="1760" height="900" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker><marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#fff" stroke="#111" stroke-width="1.4"/></marker><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#111"/></marker></defs>
 <rect x="20.0" y="20.0" width="1720.0" height="400.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="44.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">a Ogham: one reading of Gigha 1</text>
-<text x="44.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">doubt carried by the statement, not by the stone</text>
+<rect x="38" y="34" width="40" height="40" rx="6" fill="#000"/>
+<text x="58.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="500" fill="#fff">A</text>
+<text x="92.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Ogham: one reading of Gigha 1</text>
+<text x="92.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">doubt carried by the statement, not by the stone</text>
 <rect x="730.0" y="190.0" width="300.0" height="100.0" rx="6" fill="#9a3412" stroke="#000" stroke-width="1.2"/>
 <text x="742.0" y="227.7" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#fff">crm:E13 Attribute Assignment</text>
 <text x="742.0" y="253.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#fff">weight 0.18 (a modelling rule)</text>
@@ -39,8 +41,10 @@
 <rect x="1112.4" y="278.0" width="175.2" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1200.0" y="295.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P14 carried out by</text>
 <text x="60.0" y="402.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Five readings of this stone carry weights from 0.27 to 0.09; the type says why a weight is below 1.</text>
 <rect x="20.0" y="440.0" width="1720.0" height="400.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="44.0" y="468.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">b Dingle: one sample of Kilmore against the window</text>
-<text x="44.0" y="496.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">the same pattern, one statement for each age model</text>
+<rect x="38" y="454" width="40" height="40" rx="6" fill="#000"/>
+<text x="58.0" y="475.0" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="500" fill="#fff">B</text>
+<text x="92.0" y="468.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">Dingle: one sample of Kilmore against the window</text>
+<text x="92.0" y="496.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">the same pattern, one statement for each age model</text>
 <rect x="730.0" y="610.0" width="300.0" height="100.0" rx="6" fill="#9a3412" stroke="#000" stroke-width="1.2"/>
 <text x="742.0" y="647.6" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="500" fill="#fff">crm:E13 Attribute Assignment</text>
 <text x="742.0" y="673.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#fff">sample lies in the window?</text>

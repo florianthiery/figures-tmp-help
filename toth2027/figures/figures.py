@@ -31,10 +31,15 @@ class Fig(Svg):
                       f'<text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central" font-size="{size}" fill="#000">{svgkit.escape(t)}</text>')
         self.chips.append((t, (cx - w / 2, cy - h / 2, w, h)))
 
-    def panel(self, x, y, w, h, title, tag):
+    def panel(self, x, y, w, h, title, tag, letter=None):
         self.rect(x, y, w, h, PANEL, stroke="none", sw=0, rx=26, check=False)
-        self.text(x + 24, y + 28, title, 22, True, INK, maxw=w - 40)
-        self.text(x + 24, y + 56, tag, 18, False, MUTED, maxw=w - 40)
+        tx = x + 24
+        if letter:   # black badge with a white letter, as in Figure 1
+            self.o.append(f'<rect x="{x + 18}" y="{y + 14}" width="40" height="40" rx="6" fill="#000"/>')
+            self.text(x + 38, y + 35, letter, 26, True, "#fff", anchor="middle")
+            tx = x + 72
+        self.text(tx, y + 28, title, 22, True, INK, maxw=w - 90)
+        self.text(tx, y + 56, tag, 18, False, MUTED, maxw=w - 90)
 
     def note(self, x, y, text, w, size=17):
         """Muted note, wrapped by measured width; returns the y below it."""
@@ -123,22 +128,20 @@ def load(name):
 
 
 def fig2():
-    """Evaluation at a glance: (a) meaning at the anchor, (b) the gate with seeded faults, (c) doubt by type. Data from eval/out."""
+    """Evaluation at a glance: (A) meaning at the anchor, (B) questions the graph answers, (C) doubt by type. Data from eval/out and the graphs."""
     ret = {r["station"]: r for r in load("retention.json")}
     gate = {r["fault"]: r for r in load("gate_faults.json")}
-    cross = {r["id"]: r for r in load("cross_queries.json")}
-    br = load("bridge_wikidata.json")
-    W, H = 1760, 590
+    W, H = 1760, 620
     s = Fig(W, H)
-    top, ph, pw = 20, 550, 556
+    top, ph, pw = 20, 580, 556
     xs = [20, 596, 1172]
-    for x, t, tag in zip(xs, ("a Meaning at the anchor", "b The gate", "c Doubt"),
-                         ("terms that reach a CIDOC CRM class", "seeded faults that were found", "what the type and the age model keep")):
-        s.panel(x, top, pw, ph, t, tag)
+    for x, t, tag, L in zip(xs, ("Meaning at the anchor", "Questions the graph answers", "Doubt"),
+                            ("terms that reach a CIDOC CRM class", "asked of the Ogham and Dingle graphs", "what the type and the age model keep"), "ABC"):
+        s.panel(x, top, pw, ph, t, tag, L)
 
     def bar(x, y, w, k, n, fill, label, nums):
         s.text(x, y + 12, label, 18, False, INK, maxw=250)
-        bx, bw = x + 262, 190
+        bx, bw = x + 262, 170
         s.rect(bx, y, bw, 24, GREY, sw=1, rx=4, check=False)
         if k:
             s.rect(bx, y, bw * k / n, 24, fill, sw=1, rx=4, check=False)
@@ -147,35 +150,43 @@ def fig2():
     rows = [("Ogham classes", "1 Ogham ontology (classes)"), ("geo-lod instance types", "2a geo-lod CI (instance types)"),
             ("geo-lod spatial types", "2b geo-lod CI (spatial type values)"), ("MBO classes", "4a MBO ontology (classes)"),
             ("MBO concept types", "4b MBO thesaurus (concept types)")]
-    y = 110
+    y = 118
     for lab, key in rows:
         r = ret[key]
         bar(xs[0] + 24, y, pw, r["reach_crm"], r["terms"], ORANGE, lab, f"{r['reach_crm']} of {r['terms']}")
         y += 52
     y = s.note(xs[0] + 24, y + 20, "Orange: reaches a CRM class. Grey: stays a label.", pw - 48)
-    s.note(xs[0] + 24, y + 6, "20 of 74 findspots carry the spatial type UnknownCategory.", pw - 48)
+    y = s.note(xs[0] + 24, y + 6, "20 of 74 findspots carry the spatial type UnknownCategory.", pw - 48)
+    form = [g for k, g in gate.items() if not k.startswith(("(none)", "catalogue", "parent", "English label swapped"))]
+    meaning = [gate["parent swapped for another valid category"], gate["English label swapped with another design's label"]]
+    y = s.note(xs[0] + 24, y + 22, f"Seeded faults: all {len(form)} faults of form found ({form[0]['injected']} of {form[0]['injected']} each); "
+               f"the {len(meaning)} faults of meaning ({meaning[0]['found']} of {meaning[0]['injected']}) pass, because the label looks right. "
+               "A rule can catch one: the Dingle side-of-window rule found 1 of 1.", pw - 48)
 
-    g = [("Source removed", "source removed (dct:source)"), ("Status removed", "verification status removed"),
-         ("Status outside the list", "verification status outside the list"), ("English label removed", "English label removed"),
-         ("Second English label", "second English label added"), ("Scheme removed", "concept scheme removed"),
-         ("Colour value malformed", "colour value malformed"), ("Part category removed", "part category removed from a design"),
-         ("Parent swapped", "parent swapped for another valid category"), ("Label swapped", "English label swapped with another design's label")]
-    y = 110
-    for lab, key in g:
-        r = gate[key]
-        bar(xs[1] + 24, y, pw, r["found"], r["injected"], GREEN, lab, f"{r['found']} of {r['injected']}")
-        y += 36
-        if lab == "Part category removed":
-            s.arrow([(xs[1] + 24, y - 5), (xs[1] + pw - 24, y - 5)], head=False, color="#8a8a84", sw=1, dash="4 4")
-            y += 6
-    y = s.note(xs[1] + 24, y + 10, "Above the line: faults of form. Below: faults of meaning.", pw - 48)
-    s.note(xs[1] + 24, y + 6, "Catalogue: 16 of 16 missing required fields flagged; keyword and licence, 11 of 11 as warning.", pw - 48)
+    # panel B: questions the graph answers (counts from the graphs, Dingle: queries Q1, Q7, Q8; Ogham: AMT and crosswalk outputs)
+    qs = [("Ogham stones inside the Corkaguiny hub?", "256"),
+          ("Kilmore samples in AD 400-700: under every age model, under one only?", "6 | 1"),
+          ("Window statements typed vagueness, fuzziness/wobbliness?", "12 | 2"),
+          ("Findspots whose coordinate is not asserted?", "29 of 506"),
+          ("Readings with no editor named?", "3 of 19")]
+    qx = xs[1] + 24
+    y = 118
+    for q, a in qs:
+        lines = svgkit.wrap(q, 18, pw - 48 - 160)
+        pw_a = max(104, tw(a, 24, True) + 28)
+        mid = y + 26
+        for i, ln in enumerate(lines):
+            s.text(qx, mid - (len(lines) - 1) * 12 + i * 24, ln, 18, False, INK, maxw=pw - 48 - 150)
+        s.rect(xs[1] + pw - 24 - pw_a, mid - 22, pw_a, 44, ORANGE, sw=1, rx=22, check=False)
+        s.text(xs[1] + pw - 24 - pw_a / 2, mid, a, 24, True, "#fff", anchor="middle")
+        y += 78
+    y = s.note(qx, y + 4, "Each answer is a SPARQL count on the graph; two numbers answer the two parts of the question.", pw - 48)
 
-    # panel c: doubt by type (Ogham AMT prototype, 7 stones) and Dingle sensitivity to the age model
+    # panel C: doubt by type (Ogham AMT prototype, 7 stones) and Dingle sensitivity to the age model
     cx = xs[2] + 24
-    s.text(cx, 106, "Ogham readings by type of doubt (19 statements)", 18, True, INK, maxw=pw - 48)
+    s.text(cx, 116, "Ogham readings by type of doubt (19 statements)", 18, True, INK, maxw=pw - 48)
     types = [("Uncertainty", 10, ORANGE), ("Fuzzy/wobbly", 5, GREEN), ("Vagueness", 3, "#4c1d95"), ("No doubt marked", 1, GREY)]
-    y = 130
+    y = 140
     for lab, n, col in types:
         s.text(cx, y + 12, lab, 18, False, INK, maxw=190)
         s.rect(cx + 200, y, 24 * n, 24, col, sw=1, rx=4, check=False)
@@ -184,10 +195,9 @@ def fig2():
     s.text(cx, y + 24, "Dingle: samples inside AD 400-700 by age model", 18, True, INK, maxw=pw - 48)
     y += 48
     rng = [("Kilmore", 6, 7), ("Crag Cave", 3, 7), ("BALLIN", 0, 1), ("Ballygisheen", 0, 0), ("All four", 9, 15)]
-    ux = 24
     for lab, lo, hi in rng:
         s.text(cx, y + 12, lab, 18, lab == "All four", INK, maxw=190)
-        s.rect(cx + 200, y, ux * 15 / 1.0 * 0.0 + 15 * 16, 24, GREY, sw=1, rx=4, check=False)
+        s.rect(cx + 200, y, 15 * 16, 24, GREY, sw=1, rx=4, check=False)
         if hi:
             s.rect(cx + 200 + lo * 16, y, max((hi - lo) * 16, 6), 24, ORANGE, sw=1, rx=4, check=False)
         s.text(cx + 200 + 15 * 16 + 12, y + 12, f"{lo}-{hi}" if hi != lo else str(lo), 18, True, INK)

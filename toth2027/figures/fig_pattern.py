@@ -3,9 +3,9 @@ Edge labels are CIDOC CRM properties; fwO names appear in the node text. Run: py
 import figures as F
 from figures import Fig, GREEN, GREY, ORANGE, PURPLE, AMBER, svgkit
 
-def case(s, y0, title, tag, centre, left, right, note):
+def case(s, y0, title, tag, centre, left, right, note, letter=None):
     W, ph = 1760, 400
-    s.panel(20, y0, W - 40, ph, title, tag)
+    s.panel(20, y0, W - 40, ph, title, tag, letter)
     cx = W / 2
     c = s.node(cx - 150, y0 + 170, 300, 100, centre[0], centre[1], ORANGE, 20)
     nodes = []
@@ -23,7 +23,7 @@ def case(s, y0, title, tag, centre, left, right, note):
 
 def fig_pattern():
     s = Fig(1760, 900)
-    case(s, 20, "a Ogham: one reading of Gigha 1", "doubt carried by the statement, not by the stone",
+    case(s, 20, "Ogham: one reading of Gigha 1", "doubt carried by the statement, not by the stone",
          ("crm:E13 Attribute Assignment", ["weight 0.18 (a modelling rule)"]),
          [("Gigha 1, CIIC 506", ["crm:E22 Human-Made Object"], GREEN, "P140 assigned attribute to"),
           ("Reading, edition KF", ["crm:E33 Linguistic Object"], GREY, "P141 assigned"),
@@ -31,15 +31,15 @@ def fig_pattern():
          [("fw:FuzzinessWobbliness", ["doubt type, crm:E55 Type"], PURPLE, "P2 has type"),
           ("Confidence-agreement rule", ["crm:E29 Design or Procedure"], ORANGE, "P33 used specific technique"),
           ("Editor KF", ["crm:E39 Actor"], GREEN, "P14 carried out by")],
-         "Five readings of this stone carry weights from 0.27 to 0.09; the type says why a weight is below 1.")
-    case(s, 440, "b Dingle: one sample of Kilmore against the window", "the same pattern, one statement for each age model",
+         "Five readings of this stone carry weights from 0.27 to 0.09; the type says why a weight is below 1.", "A")
+    case(s, 440, "Dingle: one sample of Kilmore against the window", "the same pattern, one statement for each age model",
          ("crm:E13 Attribute Assignment", ["sample lies in the window?"]),
          [("Kilmore, sample at 112 cm", ["crmsci:S13 Sample"], GREEN, "P140 assigned attribute to"),
           ("Window AD 400-700", ["crm:E52 Time-Span"], GREY, "P141 assigned"),
           ("Pollen record Kilmore", ["crm:E31 Document"], GREY, "P15 was influenced by")],
          [("fw:FuzzinessWobbliness", ["doubt type, crm:E55 Type"], PURPLE, "P2 has type"),
           ("Age model Chron1 or Chron2", ["crm:E29 Design or Procedure"], ORANGE, "P33 used specific technique")],
-         "Inside the window under one chronology, outside under the other: each age model gives its own statement.")
+         "Inside the window under one chronology, outside under the other: each age model gives its own statement.", "B")
     s.legend([(PURPLE, "term"), (ORANGE, "CIDOC CRM class"), (GREEN, "real object"), (GREY, "record or file"), (AMBER, "CIDOC CRM property")], 20, 872, 18)
     return s
 
