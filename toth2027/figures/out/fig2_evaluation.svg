@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="590" viewBox="0 0 1760 590" font-family="Fira Sans">
+<rect width="1760" height="590" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#111"/></marker><marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#fff" stroke="#111" stroke-width="1.4"/></marker><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#111"/></marker></defs>
+<rect x="20.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="44.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">a Meaning at the anchor</text>
+<text x="44.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">terms that reach a CIDOC CRM class</text>
+<rect x="596.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="620.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">b The gate</text>
+<text x="620.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">seeded faults that were found</text>
+<rect x="1172.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
+<text x="1196.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">c Across stations</text>
+<text x="1196.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">what Ogham and geo-lod have in common</text>
+<text x="44.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ogham classes</text>
+<rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="508.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">38 of 38</text>
+<text x="44.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod instance types</text>
+<rect x="306.0" y="162.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="162.0" width="190.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="508.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">11 of 11</text>
+<text x="44.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">geo-lod spatial types</text>
+<rect x="306.0" y="214.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="508.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 13</text>
+<text x="44.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO classes</text>
+<rect x="306.0" y="266.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="266.0" width="164.7" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="508.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">13 of 15</text>
+<text x="44.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">MBO concept types</text>
+<rect x="306.0" y="318.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="306.0" y="318.0" width="110.8" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="508.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">7 of 12</text>
+<text x="44.0" y="390.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: reaches a CRM class. Grey: stays a label.</text>
+<text x="44.0" y="420.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">20 of 74 findspots carry the spatial type UnknownCategory.</text>
+<text x="620.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Source removed</text>
+<rect x="882.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="158.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Status removed</text>
+<rect x="882.0" y="146.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="146.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="158.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="194.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Status outside the list</text>
+<rect x="882.0" y="182.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="182.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="194.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="230.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">English label removed</text>
+<rect x="882.0" y="218.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="218.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="230.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="266.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Second English label</text>
+<rect x="882.0" y="254.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="254.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="266.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="302.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Scheme removed</text>
+<rect x="882.0" y="290.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="290.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="302.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Colour value malformed</text>
+<rect x="882.0" y="326.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="326.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="338.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<text x="620.0" y="374.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Part category removed</text>
+<rect x="882.0" y="362.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="882.0" y="362.0" width="190.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="374.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">100 of 100</text>
+<path d="M620.0 393.0 L1128.0 393.0" fill="none" stroke="#8a8a84" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="620.0" y="416.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Parent swapped</text>
+<rect x="882.0" y="404.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="416.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 100</text>
+<text x="620.0" y="452.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Label swapped</text>
+<rect x="882.0" y="440.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1084.0" y="452.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0 of 100</text>
+<text x="620.0" y="486.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Above the line: faults of form. Below: faults of meaning.</text>
+<text x="620.0" y="516.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Catalogue: 16 of 16 missing required fields flagged; keyword and</text>
+<text x="620.0" y="540.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">licence, 11 of 11 as warning.</text>
+<text x="1196.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Wikidata items</text>
+<rect x="1402.0" y="107.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="122.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1472.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">1,472 and 39 items</text>
+<text x="1196.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">OpenStreetMap objects</text>
+<rect x="1402.0" y="159.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="174.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1472.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">0 and 27 objects</text>
+<text x="1196.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Notebook keywords</text>
+<rect x="1402.0" y="211.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="226.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1472.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">7 keywords, in no graph</text>
+<text x="1196.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Instance classes</text>
+<rect x="1402.0" y="263.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="278.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1472.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">13 and 24 classes</text>
+<text x="1196.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Classes, one step up</text>
+<rect x="1402.0" y="315.0" width="54.0" height="30.0" rx="6" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="330.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#fff">1</text>
+<text x="1472.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">archaeological site</text>
+<text x="1196.0" y="382.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Countries</text>
+<rect x="1402.0" y="367.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1429.0" y="382.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1472.0" y="382.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">2 and 11 countries</text>
+<text x="1196.0" y="434.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Shared means the same entry in both graphs.</text>
+<text x="1196.0" y="464.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Questions inside one station return answers: 1,468, 74 and 9.</text>
+</svg>
