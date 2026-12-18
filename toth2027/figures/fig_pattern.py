@@ -39,7 +39,7 @@ def fig_pattern():
           ("Pollen record Kilmore", ["crm:E31 Document"], GREY, "P15 was influenced by")],
          [("fw:FuzzinessWobbliness", ["doubt type, crm:E55 Type"], PURPLE, "P2 has type"),
           ("Age model Chron1 or Chron2", ["crm:E29 Design or Procedure"], ORANGE, "P33 used specific technique")],
-         "Inside under one chronology, outside under the other. Proposed pattern: the graph holds the age model, not yet the type.")
+         "Inside the window under one chronology, outside under the other: each age model gives its own statement.")
     s.legend([(PURPLE, "term"), (ORANGE, "CIDOC CRM class"), (GREEN, "real object"), (GREY, "record or file"), (AMBER, "CIDOC CRM property")], 20, 872, 18)
     return s
 

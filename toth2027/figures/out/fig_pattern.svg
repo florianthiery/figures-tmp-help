@@ -69,7 +69,7 @@
 <text x="1382.0" y="730.4" text-anchor="start" dominant-baseline="central" font-size="18" fill="#fff">crm:E29 Design or Procedure</text>
 <path d="M1030.0 660.0 L1370.0 718.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="1072.3" y="672.0" width="255.3" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1200.0" y="689.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P33 used specific technique</text>
-<text x="60.0" y="822.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Inside under one chronology, outside under the other. Proposed pattern: the graph holds the age model, not yet the type.</text>
+<text x="60.0" y="822.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Inside the window under one chronology, outside under the other: each age model gives its own statement.</text>
 <rect x="20" y="872" width="26" height="16" fill="#4c1d95" stroke="#000"/>
 <text x="54.0" y="880.5" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">term</text>
 <rect x="118.9" y="872" width="26" height="16" fill="#9a3412" stroke="#000"/>
