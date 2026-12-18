@@ -123,7 +123,7 @@ def load(name):
 
 
 def fig2():
-    """Evaluation at a glance: (a) meaning at the anchor, (b) the gate with seeded faults, (c) what two stations share. Data from eval/out."""
+    """Evaluation at a glance: (a) meaning at the anchor, (b) the gate with seeded faults, (c) doubt by type. Data from eval/out."""
     ret = {r["station"]: r for r in load("retention.json")}
     gate = {r["fault"]: r for r in load("gate_faults.json")}
     cross = {r["id"]: r for r in load("cross_queries.json")}
@@ -132,8 +132,8 @@ def fig2():
     s = Fig(W, H)
     top, ph, pw = 20, 550, 556
     xs = [20, 596, 1172]
-    for x, t, tag in zip(xs, ("a Meaning at the anchor", "b The gate", "c Across stations"),
-                         ("terms that reach a CIDOC CRM class", "seeded faults that were found", "what Ogham and geo-lod have in common")):
+    for x, t, tag in zip(xs, ("a Meaning at the anchor", "b The gate", "c Doubt"),
+                         ("terms that reach a CIDOC CRM class", "seeded faults that were found", "what the type and the age model keep")):
         s.panel(x, top, pw, ph, t, tag)
 
     def bar(x, y, w, k, n, fill, label, nums):
@@ -171,19 +171,29 @@ def fig2():
     y = s.note(xs[1] + 24, y + 10, "Above the line: faults of form. Below: faults of meaning.", pw - 48)
     s.note(xs[1] + 24, y + 6, "Catalogue: 16 of 16 missing required fields flagged; keyword and licence, 11 of 11 as warning.", pw - 48)
 
-    t = [("Wikidata items", cross["B1n"]["answers"], "1,472 and 39 items"), ("OpenStreetMap objects", cross["B2"]["answers"], "0 and 27 objects"),
-         ("Notebook keywords", cross["B3"]["answers"] + cross["B4"]["answers"], "7 keywords, in no graph"),
-         ("Instance classes", len(br["class"]["shared"]), "13 and 24 classes"), ("Classes, one step up", len(br["up"]["shared"]), "archaeological site"),
-         ("Countries", len(br["country"]["shared"]), "2 and 11 countries")]
-    y = 110
-    for lab, n, note in t:
-        s.text(xs[2] + 24, y + 12, lab, 18, False, INK, maxw=200)
-        s.rect(xs[2] + 230, y - 3, 54, 30, GREEN if n else GREY, sw=1, rx=6, check=False)
-        s.text(xs[2] + 257, y + 12, str(n), 20, True, "#fff" if n else INK, anchor="middle")
-        s.text(xs[2] + 300, y + 12, note, 17, False, MUTED, maxw=pw - 330)
-        y += 52
-    y = s.note(xs[2] + 24, y + 12, "Shared means the same entry in both graphs.", pw - 48)
-    s.note(xs[2] + 24, y + 6, "Questions inside one station return answers: 1,468, 74 and 9.", pw - 48)
+    # panel c: doubt by type (Ogham AMT prototype, 7 stones) and Dingle sensitivity to the age model
+    cx = xs[2] + 24
+    s.text(cx, 106, "Ogham readings by type of doubt (19 statements)", 18, True, INK, maxw=pw - 48)
+    types = [("Uncertainty", 10, ORANGE), ("Fuzzy/wobbly", 5, GREEN), ("Vagueness", 3, "#4c1d95"), ("No doubt marked", 1, GREY)]
+    y = 130
+    for lab, n, col in types:
+        s.text(cx, y + 12, lab, 18, False, INK, maxw=190)
+        s.rect(cx + 200, y, 24 * n, 24, col, sw=1, rx=4, check=False)
+        s.text(cx + 200 + 24 * n + 12, y + 12, str(n), 18, True, INK)
+        y += 34
+    s.text(cx, y + 24, "Dingle: samples inside AD 400-700 by age model", 18, True, INK, maxw=pw - 48)
+    y += 48
+    rng = [("Kilmore", 6, 7), ("Crag Cave", 3, 7), ("BALLIN", 0, 1), ("Ballygisheen", 0, 0), ("All four", 9, 15)]
+    ux = 24
+    for lab, lo, hi in rng:
+        s.text(cx, y + 12, lab, 18, lab == "All four", INK, maxw=190)
+        s.rect(cx + 200, y, ux * 15 / 1.0 * 0.0 + 15 * 16, 24, GREY, sw=1, rx=4, check=False)
+        if hi:
+            s.rect(cx + 200 + lo * 16, y, max((hi - lo) * 16, 6), 24, ORANGE, sw=1, rx=4, check=False)
+        s.text(cx + 200 + 15 * 16 + 12, y + 12, f"{lo}-{hi}" if hi != lo else str(lo), 18, True, INK)
+        y += 34
+    y = s.note(cx, y + 10, "Orange: range across age models (grey: 0 to 15 scale).", pw - 48)
+    s.note(cx, y + 4, "Weights are a modelling rule, not probabilities.", pw - 48)
     return s
 
 

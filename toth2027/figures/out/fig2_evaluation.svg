@@ -8,8 +8,8 @@
 <text x="620.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">b The gate</text>
 <text x="620.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">seeded faults that were found</text>
 <rect x="1172.0" y="20.0" width="556.0" height="550.0" rx="26" fill="#f0f0ec" stroke="none" stroke-width="0"/>
-<text x="1196.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">c Across stations</text>
-<text x="1196.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">what Ogham and geo-lod have in common</text>
+<text x="1196.0" y="48.0" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="500" fill="#1f1f1d">c Doubt</text>
+<text x="1196.0" y="76.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#55544f">what the type and the age model keep</text>
 <text x="44.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ogham classes</text>
 <rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
 <rect x="306.0" y="110.0" width="190.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
@@ -73,30 +73,39 @@
 <text x="620.0" y="486.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Above the line: faults of form. Below: faults of meaning.</text>
 <text x="620.0" y="516.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Catalogue: 16 of 16 missing required fields flagged; keyword and</text>
 <text x="620.0" y="540.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">licence, 11 of 11 as warning.</text>
-<text x="1196.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Wikidata items</text>
-<rect x="1402.0" y="107.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="122.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1472.0" y="122.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">1,472 and 39 items</text>
-<text x="1196.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">OpenStreetMap objects</text>
-<rect x="1402.0" y="159.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="174.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1472.0" y="174.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">0 and 27 objects</text>
-<text x="1196.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Notebook keywords</text>
-<rect x="1402.0" y="211.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="226.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1472.0" y="226.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">7 keywords, in no graph</text>
-<text x="1196.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Instance classes</text>
-<rect x="1402.0" y="263.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="278.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1472.0" y="278.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">13 and 24 classes</text>
-<text x="1196.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Classes, one step up</text>
-<rect x="1402.0" y="315.0" width="54.0" height="30.0" rx="6" fill="#166534" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="330.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#fff">1</text>
-<text x="1472.0" y="330.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">archaeological site</text>
-<text x="1196.0" y="382.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Countries</text>
-<rect x="1402.0" y="367.0" width="54.0" height="30.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
-<text x="1429.0" y="382.0" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="500" fill="#1f1f1d">0</text>
-<text x="1472.0" y="382.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">2 and 11 countries</text>
-<text x="1196.0" y="434.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Shared means the same entry in both graphs.</text>
-<text x="1196.0" y="464.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Questions inside one station return answers: 1,468, 74 and 9.</text>
+<text x="1196.0" y="106.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Ogham readings by type of doubt (19 statements)</text>
+<text x="1196.0" y="142.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Uncertainty</text>
+<rect x="1396.0" y="130.0" width="240.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="142.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">10</text>
+<text x="1196.0" y="176.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Fuzzy/wobbly</text>
+<rect x="1396.0" y="164.0" width="120.0" height="24.0" rx="4" fill="#166534" stroke="#000" stroke-width="1"/>
+<text x="1528.0" y="176.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">5</text>
+<text x="1196.0" y="210.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Vagueness</text>
+<rect x="1396.0" y="198.0" width="72.0" height="24.0" rx="4" fill="#4c1d95" stroke="#000" stroke-width="1"/>
+<text x="1480.0" y="210.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3</text>
+<text x="1196.0" y="244.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">No doubt marked</text>
+<rect x="1396.0" y="232.0" width="24.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1432.0" y="244.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">1</text>
+<text x="1196.0" y="290.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">Dingle: samples inside AD 400-700 by age model</text>
+<text x="1196.0" y="326.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Kilmore</text>
+<rect x="1396.0" y="314.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1492.0" y="314.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="326.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">6-7</text>
+<text x="1196.0" y="360.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Crag Cave</text>
+<rect x="1396.0" y="348.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1444.0" y="348.0" width="64.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="360.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">3-7</text>
+<text x="1196.0" y="394.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">BALLIN</text>
+<rect x="1396.0" y="382.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1396.0" y="382.0" width="16.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="394.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0-1</text>
+<text x="1196.0" y="428.0" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">Ballygisheen</text>
+<rect x="1396.0" y="416.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="428.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">0</text>
+<text x="1196.0" y="462.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">All four</text>
+<rect x="1396.0" y="450.0" width="240.0" height="24.0" rx="4" fill="#e2e8f0" stroke="#000" stroke-width="1"/>
+<rect x="1540.0" y="450.0" width="96.0" height="24.0" rx="4" fill="#9a3412" stroke="#000" stroke-width="1"/>
+<text x="1648.0" y="462.0" text-anchor="start" dominant-baseline="central" font-size="18" font-weight="500" fill="#1f1f1d">9-15</text>
+<text x="1196.0" y="494.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Orange: range across age models (grey: 0 to 15 scale).</text>
+<text x="1196.0" y="522.0" text-anchor="start" dominant-baseline="central" font-size="17" fill="#55544f">Weights are a modelling rule, not probabilities.</text>
 </svg>
