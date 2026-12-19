@@ -142,6 +142,13 @@ proposals:
   - 'Additional figure, replaces the role of the old poster map (Fig. 11). (A) West Eifel Volcanic Field on the classified BGR GÜK250 (Fiona Schenk, petrography-classification) with water-filled and dry maars, volcanoes and towns from OSM, cores E1 to E3; (B) schematic cores with the CI tephra after Schenk et al. (2024), Fig. 3, aligned to the map; (C) close-ups of Auel Maar and Dehner Maar; (D) AU3 in the graph, with an arrow from the point on the map'
   - 'Core intervals: green = CI tephra interval from Schenk et al. (2024); intervals checked against the text of Sect. 3.3; distorted grains are not shown'
   - 'Required credit: geology GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL)'
+- id: p-ci-region
+  title: "Campanian Ignimbrite: all tephra findspots on shaded relief (overview, no archaeology)"
+  section: "§5 Use cases, alternative to the query map (v2 Fig. 12)"
+  new: ci_region
+  notes:
+  - 'Overview map in the style of panel A of ci_campania: all 74 findspots as white dots, the eruption point, true distance rings (500 to 2,500 km, great-circle) and shaded relief over the whole region (3 to 48 E, 30.5 to 56.5 N). No archaeological sites are marked or numbered'
+  - 'Relief: data/dem_region.json from prep_dem_region.py (Terrain Tiles on AWS Open Data); without that file the map is drawn without relief'
 reserve:
 - id: r-mis
   title: "Marine isotope stages (appendix, art): depth table and modelling figure"

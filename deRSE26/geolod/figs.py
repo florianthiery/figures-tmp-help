@@ -305,6 +305,52 @@ def ci_campania():
     rx = tb[0] + tb[2]; elbow(f, [(rx, tb[1] + tb[3] / 2), (rx + 90, tb[1] + tb[3] / 2), (rx + 90, yb - 28), (xs[0] + bw_ / 2, yb - 28), (xs[0] + bw_ / 2, yb)])
     f.h = int(ya + bh_ + 40); f.done(); print('ci_campania: findspots', len(cam), 'dist', round(d_km, 1), 'h', f.h)
 
+# ---------------------------------------------------------------- CI findspots: the whole region (style of panel A of ci_campania, no archaeology)
+def geodesic(lon, lat, d_km, n=240):
+    """points of the circle of radius d_km around (lon, lat) on a sphere (true distance rings, not circles on the flat map)"""
+    la, lo, dr = math.radians(lat), math.radians(lon), d_km / 6371.0; out = []
+    for i in range(n + 1):
+        b = 2 * math.pi * i / n
+        la2 = math.asin(math.sin(la) * math.cos(dr) + math.cos(la) * math.sin(dr) * math.cos(b))
+        lo2 = lo + math.atan2(math.sin(b) * math.sin(dr) * math.cos(la), math.cos(dr) - math.sin(la) * math.sin(la2))
+        out.append((math.degrees(lo2), math.degrees(la2)))
+    return out
+
+def ci_region():
+    g, S = G.load_ci(); SRC = (14.14, 40.83)
+    f = Fig('ci_region', 2000, 2000)
+    mx, my, mw = 150, 30, 1700; lon, lat = (3.0, 48.0), (30.5, 56.5)
+    X, Y, mh, ky = mapview(f, mx, my, mw, *lon, *lat, 'mapR', SEA)
+    for ring in G.land():
+        for r_ in ring[:1]: f.o.append(f'<path d="{P(X, Y, r_)}Z" fill="{LAND}" stroke="none"/>')
+    dem = os.path.join(HERE, 'data', 'dem_region.json')
+    if os.path.exists(dem):
+        DM = J('dem_region.json'); bb = DM['b']
+        f.o.append(f'<image x="{X(bb[0]):.1f}" y="{Y(bb[3]):.1f}" width="{X(bb[2]) - X(bb[0]):.1f}" height="{Y(bb[1]) - Y(bb[3]):.1f}" preserveAspectRatio="none" href="data:image/png;base64,{DM["png"]}"/>')
+    else: print('ci_region: data/dem_region.json is missing, map is drawn WITHOUT relief (run prep_dem_region.py)')
+    for ring in G.land():
+        for r_ in ring[:1]: f.o.append(f'<path d="{P(X, Y, r_)}Z" fill="none" stroke="{COAST}" stroke-width="1.6"/>')
+    graticule(f, X, Y, mx, my, mw, mh, *lon, *lat, 5, 5)
+    sx, sy = X(SRC[0]), Y(SRC[1]); pts = [(X(s_['lon']), Y(s_['lat'])) for s_ in S]; used = []
+    for r_km in (500, 1000, 1500, 2000, 2500):
+        f.o.append(f'<path d="{P(X, Y, geodesic(*SRC, r_km))}" fill="none" stroke="#8a877d" stroke-width="2" stroke-dasharray="9 7"/>')
+        order = sorted(range(180, 361, 5), key=lambda a: abs(a - 215)) + sorted(range(0, 180, 5), key=lambda a: abs(a - 215))     # south-west first, where the sea is quiet
+        for ang in order:
+            la_, lo_ = geodesic(*SRC, r_km, 360)[ang]
+            lx, ly = X(la_), Y(lo_)
+            if mx + 60 < lx < mx + mw - 60 and my + 30 < ly < my + mh - 30 and all(math.hypot(lx - px, ly - py) > 45 for px, py in pts + used):
+                halo(f, lx, ly + 8, f'{r_km:,} km', 'middle', '#3f3e3a', w=700, bg='#fff'); used.append((lx, ly)); break
+        else: raise SystemExit(f'ring label {r_km} has no place')
+    area_label(f, X(17.5), Y(35.0), 'Mediterranean Sea', '#6b8fa8'); area_label(f, X(34.2), Y(43.2), 'Black Sea', '#6b8fa8')
+    for s_ in S:
+        x_, y_ = X(s_['lon']), Y(s_['lat'])
+        f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="12" fill="#fff" fill-opacity="0.85"/>'); f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="7.5" fill="#fff" stroke="#000" stroke-width="2.2"/>')
+    icon(f, 'erupt', sx, sy); halo(f, sx - 22, sy + 40, 'Phlegraean Fields', 'end', INK, bg='#fff')
+    endmap(f, mx, my, mw, mh); ticks(f, X, Y, mx, my, mw, mh, *lon, *lat, 5, 5)
+    credit_chip(f, mx + 10, my + mh - 14, 'Base map: Natural Earth; relief: Terrain Tiles (AWS Open Data, SRTM, GMTED2010, ETOPO1), modified', 'start')
+    yl = legend_box(f, 150, my + mh + 70, 1700, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', f'tephra findspot ({len(S)})'), ('ring', 'distance from the eruption point'), ('relief', 'relief (higher = darker beige)')])])
+    f.h = int(yl + 30); f.done(); print('ci_region: findspots', len(S), 'h', f.h)
+
 CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60), smp=69.60),      # CI interval from Schenk et al. (2024), Sect. 3.3
          'AU4': dict(r=(68.0, 70.0), green=(69.05, 69.70)),
          'DE3': dict(r=(49.5, 50.5), green=(50.00, 50.40))}
@@ -544,4 +590,5 @@ if __name__ == '__main__':
     if 'mis_model' in want: mis_model()
     if 'ci_campania' in want: ci_campania()
     if 'ci_eifel' in want: ci_eifel()
+    if 'ci_region' in want: ci_region()
     if 'wd1_core' in want: wd1_core()
