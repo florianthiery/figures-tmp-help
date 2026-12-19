@@ -342,14 +342,20 @@ def ci_region():
                 halo(f, lx, ly + 8, f'{r_km:,} km', 'middle', '#3f3e3a', w=700, bg='#fff'); used.append((lx, ly)); break
         else: raise SystemExit(f'ring label {r_km} has no place')
     area_label(f, X(17.5), Y(35.0), 'Mediterranean Sea', '#6b8fa8'); area_label(f, X(34.2), Y(43.2), 'Black Sea', '#6b8fa8')
+    EIF = [s_ for s_ in S if s_['id'] in (201, 202, 203)]; URL_ = [s_ for s_ in S if s_['label'].startswith('Urluia')][0]      # the three Eifel cores are shown as one star, Urluia is marked on its own
+    assert len(EIF) == 3
     for s_ in S:
+        if s_ in EIF or s_ is URL_: continue
         x_, y_ = X(s_['lon']), Y(s_['lat'])
-        f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="12" fill="#fff" fill-opacity="0.85"/>'); f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="7.5" fill="#fff" stroke="#000" stroke-width="2.2"/>')
-    icon(f, 'erupt', sx, sy); halo(f, sx - 22, sy + 40, 'Phlegraean Fields', 'end', INK, bg='#fff')
+        f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="8.5" fill="#fff" fill-opacity="0.85"/>'); f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="5" fill="#fff" stroke="#000" stroke-width="1.6"/>')
+    icon(f, 'erupt', sx, sy); halo(f, sx - 22, sy + 40, 'Campi Flegrei', 'end', INK, bg='#fff')
+    ex, ey = X(sum(s_['lon'] for s_ in EIF) / 3), Y(sum(s_['lat'] for s_ in EIF) / 3)
+    pts_ = ' '.join(f'{ex + (22 if i % 2 == 0 else 10) * math.sin(math.pi * i / 5):.1f},{ey - (22 if i % 2 == 0 else 10) * math.cos(math.pi * i / 5):.1f}' for i in range(10))
+    f.o.append(f'<polygon points="{pts_}" fill="{RED}" stroke="#000" stroke-width="1.5"/>'); halo(f, ex + 30, ey + 8, 'Eifel', 'start', INK, bg='#fff')
+    ux, uy = X(URL_['lon']), Y(URL_['lat']); dot(f, ux, uy, 9, INK); halo(f, ux - 16, uy + 8, 'Urluia', 'end', INK, bg='#fff')
     endmap(f, mx, my, mw, mh); ticks(f, X, Y, mx, my, mw, mh, *lon, *lat, 5, 5)
     credit_chip(f, mx + 10, my + mh - 14, 'Base map: Natural Earth; relief: Terrain Tiles (AWS Open Data, SRTM, GMTED2010, ETOPO1), modified', 'start')
-    yl = legend_box(f, 150, my + mh + 70, 1700, [(None, [('erupt', 'eruption point (Phlegraean Fields)'), ('fs', f'tephra findspot ({len(S)})'), ('ring', 'distance from the eruption point'), ('relief', 'relief (higher = darker beige)')])])
-    f.h = int(yl + 30); f.done(); print('ci_region: findspots', len(S), 'h', f.h)
+    f.h = int(my + mh + 56); f.done(); print('ci_region: findspots', len(S), 'h', f.h)
 
 CORES = {'AU3': dict(r=(68.0, 70.0), green=(68.60, 69.60), smp=69.60),      # CI interval from Schenk et al. (2024), Sect. 3.3
          'AU4': dict(r=(68.0, 70.0), green=(69.05, 69.70)),

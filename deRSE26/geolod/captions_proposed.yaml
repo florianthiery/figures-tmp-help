@@ -16,5 +16,5 @@ ci_eifel:
     Geology: GÜK250 © BGR, Hannover, 2026, modified (GeoNutzV); map data © OpenStreetMap contributors (ODbL); relief: contains modified Copernicus DEM GLO-30/GLO-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.
 ci_region:
   caption: >-
-    Campanian Ignimbrite tephra findspots of the curated inventory (white circles) around the eruption point in the Phlegraean Fields (triangle), on shaded relief. Dashed lines: great-circle distance from the eruption point.
+    Campanian Ignimbrite tephra findspots of the curated inventory on shaded relief. Triangle: eruption point in the Campi Flegrei; star: the three West Eifel cores (Auel Maar AU3 and AU4, Dehner Maar DE3); black dot: Urluia; white circles: other findspots. Dashed lines: great-circle distance from the eruption point (500 to 2,500 km).
     Base map: Natural Earth (public domain); relief: Terrain Tiles on AWS Open Data (SRTM, GMTED2010, ETOPO1 and others), modified. Licence – Florian Thiery and Fiona Schenk, CC BY 4.0.
