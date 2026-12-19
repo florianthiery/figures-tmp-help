@@ -147,7 +147,7 @@ proposals:
   section: "§5 Use cases, alternative to the query map (v2 Fig. 12)"
   new: ci_region
   notes:
-  - 'Overview map in the style of panel A of ci_campania: the findspots as small white dots, the eruption point (Campi Flegrei), the three Eifel cores as one star, Urluia as a dot, no legend (symbols are explained in the caption), true distance rings (500 to 2,500 km, great-circle) and shaded relief over the whole region (3 to 48 E, 30.5 to 56.5 N). No archaeological sites are marked or numbered'
+  - 'Overview map in the style of panel A of ci_campania: the findspots as small white dots, the eruption point (Campi Flegrei, orange dot), the three Eifel cores as one star, Urluia as a dot, no legend (symbols are explained in the caption), true distance rings (500 to 2,500 km, great-circle) and shaded relief over the whole region (3 to 48 E, 30.5 to 56.5 N). No archaeological sites are marked or numbered'
   - 'Relief: data/dem_region.json from prep_dem_region.py (Terrain Tiles on AWS Open Data); without that file the map is drawn without relief'
 reserve:
 - id: r-mis
