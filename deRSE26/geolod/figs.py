@@ -347,12 +347,12 @@ def ci_region():
     for s_ in S:
         if s_ in EIF or s_ is URL_: continue
         x_, y_ = X(s_['lon']), Y(s_['lat'])
-        f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="8.5" fill="#fff" fill-opacity="0.85"/>'); f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="5" fill="#fff" stroke="#000" stroke-width="1.6"/>')
-    dot(f, sx, sy, 10, '#ee8a1b'); halo(f, sx - 22, sy + 40, 'Campi Flegrei', 'end', INK, bg='#fff')
+        f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="9.5" fill="#fff" fill-opacity="0.85"/>'); f.o.append(f'<circle cx="{x_:.1f}" cy="{y_:.1f}" r="6" fill="#fff" stroke="#000" stroke-width="1.6"/>')
+    dot(f, sx, sy, 6, '#ee8a1b'); halo(f, sx - 22, sy + 40, 'Campi Flegrei', 'end', INK, bg='#fff')
     ex, ey = X(sum(s_['lon'] for s_ in EIF) / 3), Y(sum(s_['lat'] for s_ in EIF) / 3)
     pts_ = ' '.join(f'{ex + (22 if i % 2 == 0 else 10) * math.sin(math.pi * i / 5):.1f},{ey - (22 if i % 2 == 0 else 10) * math.cos(math.pi * i / 5):.1f}' for i in range(10))
     f.o.append(f'<polygon points="{pts_}" fill="{RED}" stroke="#000" stroke-width="1.5"/>'); halo(f, ex + 30, ey + 8, 'Eifel', 'start', INK, bg='#fff')
-    ux, uy = X(URL_['lon']), Y(URL_['lat']); dot(f, ux, uy, 9, INK); f.o.append(f'<line x1="{ux + 10:.1f}" y1="{uy:.1f}" x2="{ux + 56:.1f}" y2="{uy:.1f}" stroke="#000" stroke-width="2"/>'); halo(f, ux + 64, uy + 8, 'Urluia', 'start', INK, bg='#fff')      # label in the Black Sea
+    ux, uy = X(URL_['lon']), Y(URL_['lat']); dot(f, ux, uy, 6, INK); f.o.append(f'<line x1="{ux + 10:.1f}" y1="{uy:.1f}" x2="{ux + 56:.1f}" y2="{uy:.1f}" stroke="#000" stroke-width="2"/>'); halo(f, ux + 64, uy + 8, 'Urluia', 'start', INK, bg='#fff')      # label in the Black Sea
     endmap(f, mx, my, mw, mh); ticks(f, X, Y, mx, my, mw, mh, *lon, *lat, 5, 5)
     credit_chip(f, mx + 10, my + mh - 14, 'Base map: Natural Earth; relief: Terrain Tiles (AWS Open Data, SRTM, GMTED2010, ETOPO1), modified', 'start')
     f.h = int(my + mh + 56); f.done(); print('ci_region: findspots', len(S), 'h', f.h)
