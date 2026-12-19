@@ -49,3 +49,6 @@ If only `figures.yaml` (notes, mapping) changed, `python build_gallery.py` is en
 
 ## Additional CI figures (December 2026)
 `python figs.py ci_campania ci_eifel` builds `out/ci_campania.*` (Campania map and Castelcivita Cave in the graph) and `out/ci_eifel.*` (West Eifel map on GÜK250, schematic cores AU3/AU4/DE3, Auel Maar close-up, AU3 in the graph). Inputs: `data/ci_findspots.ttl`, `data/osm_*.json` (see `data/overpass_queries.md`), `data/wevf_geology.json`. The MIS modelling figure (`mis_model`) is kept as a reserve for an appendix.
+
+## Overview map of all CI findspots (December 2026)
+`python prep_dem_region.py` loads the Terrain Tiles (about 70 tiles, cached in `data/dem_cache/`) and writes `data/dem_region.json`; `python figs.py ci_region` builds `out/ci_region.*` (all 74 tephra findspots, great-circle distance rings, shaded relief, no archaeology). Without the relief file the map is drawn without relief.
