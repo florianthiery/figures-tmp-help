@@ -188,7 +188,6 @@ def main():
     edge(f, ST, ID, ['P1 is identified by'], 'v')
     f.arrow(FS['cx'] - 125, FS['y1'], TY['cx'], TY['y0']); chip2(f, TY['cx'], (FS['y1'] + TY['y0']) / 2, ['P2 has type'])
     f.arrow(FS['cx'] + 175, FS['y1'], WK['cx'], WK['y0']); chip2(f, WK['cx'], (FS['y1'] + WK['y0']) / 2, ['geo:asWKT'])
-    f.text(1750 - 28, CY + HC - 18, 'Excerpt of out/places.crm.ttl, tei--epidoc-crosswalk', gb.MIN_TYPE, 400, MUT, 'end')
     f.done()
 
 

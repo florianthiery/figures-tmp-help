@@ -15,7 +15,7 @@
 <path d="M730.0 240.0 L390.0 142.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="439.1" y="174.0" width="241.8" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="560.0" y="191.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P140 assigned attribute to</text>
 <rect x="60.0" y="204.0" width="330.0" height="84.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>
-<text x="72.0" y="234.3" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="500" fill="#1f1f1d">Reading, edition KF</text>
+<text x="72.0" y="234.3" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="500" fill="#1f1f1d">Reading, OG(H)AM edition</text>
 <text x="72.0" y="258.3" text-anchor="start" dominant-baseline="central" font-size="18" fill="#1f1f1d">crm:E33 Linguistic Object</text>
 <path d="M730.0 240.0 L390.0 246.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="489.6" y="226.0" width="140.7" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="560.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P141 assigned</text>
@@ -35,7 +35,7 @@
 <path d="M1030.0 240.0 L1370.0 246.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="1072.3" y="226.0" width="255.3" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1200.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P33 used specific technique</text>
 <rect x="1370.0" y="308.0" width="330.0" height="84.0" rx="6" fill="#166534" stroke="#000" stroke-width="1.2"/>
-<text x="1382.0" y="338.3" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="500" fill="#fff">Editor KF</text>
+<text x="1382.0" y="338.3" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="500" fill="#fff">Editor</text>
 <text x="1382.0" y="362.3" text-anchor="start" dominant-baseline="central" font-size="18" fill="#fff">crm:E39 Actor</text>
 <path d="M1030.0 240.0 L1370.0 350.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="1112.4" y="278.0" width="175.2" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="1200.0" y="295.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P14 carried out by</text>
@@ -50,7 +50,7 @@
 <text x="742.0" y="673.0" text-anchor="start" dominant-baseline="central" font-size="19" fill="#fff">sample lies in the window?</text>
 <rect x="60.0" y="520.0" width="330.0" height="84.0" rx="6" fill="#166534" stroke="#000" stroke-width="1.2"/>
 <text x="72.0" y="550.3" text-anchor="start" dominant-baseline="central" font-size="19" font-weight="500" fill="#fff">Kilmore, sample at 112 cm</text>
-<text x="72.0" y="574.4" text-anchor="start" dominant-baseline="central" font-size="18" fill="#fff">crmsci:S13 Sample</text>
+<text x="72.0" y="574.4" text-anchor="start" dominant-baseline="central" font-size="18" fill="#fff">crm:E18 Physical Thing</text>
 <path d="M730.0 660.0 L390.0 562.0" fill="none" stroke="#111" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="439.1" y="594.0" width="241.8" height="34" rx="17.0" fill="#fbbf24" stroke="#000" stroke-width="1.4"/><text x="560.0" y="611.0" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#000">P140 assigned attribute to</text>
 <rect x="60.0" y="624.0" width="330.0" height="84.0" rx="6" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>

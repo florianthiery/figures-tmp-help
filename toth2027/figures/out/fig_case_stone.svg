@@ -467,5 +467,4 @@
 <text x="800.0" y="1543.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">P2 has type</text>
 <line x1="1100.0" y1="1474.0" x2="1100.0" y2="1596.0" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="1028.5" y="1513.0" width="143.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
-<text x="1100.0" y="1543.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geo:asWKT</text>
-<text x="1722.0" y="1722.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="end">Excerpt of out/places.crm.ttl, tei--epidoc-crosswalk</text></svg>
+<text x="1100.0" y="1543.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geo:asWKT</text></svg>
