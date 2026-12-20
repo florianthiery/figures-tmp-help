@@ -67,7 +67,7 @@ f.text(gb.W / 2, 6 + TH + PHH + 40, 'Photos: Florian Thiery, 3 August 2019, CC B
 
 # ---- A: map
 gb.pframe(f, 6, ROW, gb.W - 12, HA)
-title(f, 6 + PAD, ROW + 22, 'B', 'Findspots of Ogham stones in the barony of Corkaguiny and four proxy sites')
+title(f, 6 + PAD, ROW + 22, 'B', 'Findspots of Ogham stones in the barony of Corkaguiny and four record sites')
 mx, my = 6 + PAD, ROW + TH
 X, Y, mh = gb.basemap(f, mx, my, MW, LON0, LON1, LAT0, LAT1, latc, 'dm', 1.2, grid=None, labels=False, detail=(3, False), cities=None, landfile=LF)
 f.o.append('<g clip-path="url(#dm)">')
@@ -123,7 +123,7 @@ f.o.append(f'<path d="M{sxp:.1f},{syp:.1f}h{k10:.1f}M{sxp:.1f},{syp - 9:.1f}v18M
 f.o.append(f'<text x="{sxp + k10 / 2:.1f}" y="{syp - 16:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{gb.MIN_TYPE}" fill="{INK}" stroke="{gb.SEA}" stroke-width="5" paint-order="stroke">10 km</text>')
 # legend under the map, then the credit
 ly = my + mh + 40; lx = mx
-for kind, lab in (('dot', f'findspot (E53), {n_f} coordinates'), ('prx', 'proxy site, km from Dingle town'), ('bar', 'Corkaguiny barony'), ('osm', 'Kilmore townland (OSM)')):
+for kind, lab in (('dot', f'findspot (E53), {n_f} coordinates'), ('prx', 'record site, km from Dingle town'), ('bar', 'Corkaguiny barony'), ('osm', 'Kilmore townland (OSM)')):
     if kind == 'osm': f.o.append(f'<rect x="{lx}" y="{ly - 20}" width="32" height="24" rx="4" fill="none" stroke="{TERM}" stroke-width="3"/>')
     elif kind == 'dot': f.o.append(f'<circle cx="{lx + 10}" cy="{ly - 8}" r="7" fill="{GREEN}"/>')
     elif kind == 'prx': f.o.append(f'<circle cx="{lx + 10}" cy="{ly - 8}" r="11" fill="{TERM}" stroke="#000" stroke-width="1.5"/>')
