@@ -555,7 +555,7 @@
 <circle cx="1077.0" cy="899.5" r="12" fill="#4c1d95" stroke="#fff" stroke-width="3"/><circle cx="1077.0" cy="899.5" r="13.5" fill="none" stroke="#000" stroke-width="1.5"/>
 </g>
 <rect x="34" y="82" width="1692" height="905.6" fill="none" stroke="#000" stroke-width="2"/>
-<text x="381.7" y="214.1" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" stroke="#dce9f1" stroke-width="6" paint-order="stroke">Corkaguiny</text>
+<text x="961.1" y="491.4" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" stroke="#f3f0e7" stroke-width="6" paint-order="stroke">Corkaguiny</text>
 <rect x="52" y="100" width="162" height="215.0" fill="#fff"/>
 <clipPath id="dj"><rect x="58" y="106" width="150" height="203.0"/></clipPath>
 <rect x="58" y="106" width="150" height="203.0" fill="#dce9f1"/><g clip-path="url(#dj)">
@@ -609,8 +609,8 @@
 <rect x="50.0" y="1951.6" width="300.0" height="88.0" rx="14" fill="#166534" stroke="#000" stroke-width="2"/>
 <text x="200.0" y="1988.4" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">Location of</text>
 <text x="200.0" y="2019.1" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">Crag Cave</text>
-<rect x="630.0" y="1951.6" width="400.0" height="56.0" rx="14" fill="#1f1f1d" stroke="#000" stroke-width="2"/>
-<text x="830.0" y="1987.7" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">POINT(-9.445 52.247)</text>
+<rect x="630.0" y="1951.6" width="400.0" height="88.0" rx="14" fill="#1f1f1d" stroke="#000" stroke-width="2"/>
+<text x="830.0" y="2003.7" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">POINT(-9.445 52.247)</text>
 <line x1="560" y1="1291.5630389811386" x2="560" y2="1269.5630389811386" stroke="#000" stroke-width="2.5"/>
 <path d="M560,1248.5630389811386 L547,1271.5630389811386 L573,1271.5630389811386Z" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <line x1="560.0" y1="1481.6" x2="560.0" y2="1347.6" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
@@ -642,6 +642,6 @@
 <line x1="200.0" y1="1811.6" x2="200.0" y2="1951.6" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="129.5" y="1859.6" width="141.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
 <text x="200.0" y="1889.6" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">dct:spatial</text>
-<line x1="350.0" y1="1995.6" x2="630.0" y2="1979.6" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="418.5" y="1965.6" width="143.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
-<text x="490.0" y="1995.6" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geo:asWKT</text></svg>
+<line x1="350.0" y1="1995.6" x2="630.0" y2="1995.6" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="418.5" y="1973.6" width="143.0" height="44" rx="22" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+<text x="490.0" y="2003.6" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">geo:asWKT</text></svg>

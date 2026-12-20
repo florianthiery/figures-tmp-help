@@ -80,8 +80,8 @@ PRX = [('Kilmore, KLM 1 (pollen)', 52.2048, -10.1658, 'kilmore-pollen', (150, -8
 for nm, la, lo, k, off in PRX: callout(X(lo), Y(la), f'{nm} · {km(k)} km', off, 'p')
 f.o.append('</g>')
 f.o.append(f'<rect x="{mx}" y="{my}" width="{MW}" height="{mh:.1f}" fill="none" stroke="#000" stroke-width="2"/>')
-bx_, by_ = X(-10.50), Y(52.33)
-f.o.append(f'<text x="{bx_:.1f}" y="{by_:.1f}" font-family="Fira Sans" font-size="28" font-weight="500" fill="{INK}" stroke="{gb.SEA}" stroke-width="6" paint-order="stroke">Corkaguiny</text>')
+bx_, by_ = X(-10.0), Y(52.183)
+f.o.append(f'<text x="{bx_:.1f}" y="{by_:.1f}" font-family="Fira Sans" font-size="28" font-weight="500" fill="{INK}" stroke="{gb.LAND}" stroke-width="6" paint-order="stroke">Corkaguiny</text>')
 # Ireland overview, upper right
 jw = 150; jl0, jl1, jb0, jb1 = -11.0, -5.3, 50.9, 55.5
 jh = (jb1 - jb0) * (jw / (jl1 - jl0)) / math.cos(math.radians(53.4)); jx, jy = mx + 24, my + 24
@@ -113,7 +113,7 @@ AS = node(f, 560, y + 290, 1000, ['assertion ' + str(A).rsplit('/', 1)[-1]], GRE
 HB = node(f, 1440, y + 290, 300, ['Corkaguiny', 'barony'], GREEN, h=88); WD = node(f, 1440, y + 500, 300, ['wd:' + wd], GREY, tc=INK)
 DS = node(f, 200, y + 500, 300, [ds_title.split(' (')[0], '(' + ds_title.split(' (')[1]], GREEN, h=120)
 TY = node(f, 480, y + 500, 240, [str(next(g.objects(typ, SKOS.prefLabel)))], TERM); CF = node(f, 720, y + 500, 130, [conf], '#fff', tc=INK, r=0); DI = node(f, 990, y + 500, 150, [dist], '#fff', tc=INK, r=0)
-PL = node(f, 200, y + 760, 300, ['Location of', 'Crag Cave'], GREEN, h=88); PT = node(f, 830, y + 760, 400, [wkt.replace('POINT(', 'POINT(').strip()], '#1f1f1d')
+PL = node(f, 200, y + 760, 300, ['Location of', 'Crag Cave'], GREEN, h=88); PT = node(f, 830, y + 760, 400, [wkt], '#1f1f1d', h=88)
 subclass(f, PA, E13)
 edge(f, AS, PA, ['rdf:type'], 'up'); edge(f, HB, E53, ['rdf:type'], 'up')
 edge(f, AS, HB, ['P140 assigned', 'attribute to'])
