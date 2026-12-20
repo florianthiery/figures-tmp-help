@@ -28,6 +28,8 @@ A = ASS['crag-cave-cc3']
 ds = next(g.objects(A, CRM.P141_assigned)); hub = next(g.objects(A, CRM.P140_assigned_attribute_to)); typ = next(g.objects(A, CRM.P177_assigned_property_of_type))
 place = next(g.objects(ds, DCT.spatial)); wkt = lit(next(g.objects(place, GEO.hasGeometry)), GEO.asWKT)
 wd = str(next(g.objects(hub, SKOS.exactMatch))).rsplit('/', 1)[-1]
+site = next(g.subjects(CRM.P53_has_former_or_current_location, place)); site_lab = lit(site, RDFS.label)
+wd_site = 'wd:' + str(next(g.objects(site, SKOS.exactMatch))).rsplit('/', 1)[-1]; osm_site = 'osm:' + '/'.join(str(next(g.objects(site, SKOS.closeMatch))).split('/')[-2:])
 conf, dist = lit(A, GL.confidence), lit(A, GL.distanceKm)
 ds_title = lit(ds, DCT.title); ds_id = lit(ds, DCT.identifier).split(':')[-1].replace('=', ' ')
 lon_c, lat_c = (float(v) for v in wkt[wkt.index('(') + 1:-1].split())
@@ -41,7 +43,7 @@ latc = 52.1
 MW = gb.W - 12 - 2 * PAD
 MH = (LAT1 - LAT0) * (MW / (LON1 - LON0)) / math.cos(math.radians(latc))
 HA = TH + MH + 112
-CY = ROW + HA + 16; HC = 960
+CY = ROW + HA + 16; HC = 1100
 f = gb.Fig('fig_dingle_map', int(CY + HC + 12), gb.W)
 
 # ---- A: map
@@ -113,13 +115,18 @@ AS = node(f, 560, y + 290, 1000, ['assertion ' + str(A).rsplit('/', 1)[-1]], GRE
 HB = node(f, 1440, y + 290, 300, ['Corkaguiny', 'barony'], GREEN, h=88); WD = node(f, 1440, y + 500, 300, ['wd:' + wd], GREY, tc=INK)
 DS = node(f, 200, y + 500, 300, [ds_title.split(' (')[0], '(' + ds_title.split(' (')[1]], GREEN, h=120)
 TY = node(f, 480, y + 500, 240, [str(next(g.objects(typ, SKOS.prefLabel)))], TERM); CF = node(f, 720, y + 500, 130, [conf], '#fff', tc=INK, r=0); DI = node(f, 990, y + 500, 150, [dist], '#fff', tc=INK, r=0)
-PL = node(f, 200, y + 760, 300, ['Location of', 'Crag Cave'], GREEN, h=88); PT = node(f, 830, y + 760, 400, [wkt], '#1f1f1d', h=88)
+PL = node(f, 200, y + 700, 300, ['Location of', 'Crag Cave'], GREEN, h=88)
+ST = node(f, 830, y + 700, 400, ['Crag Cave', '(SISAL site 98)'], GREEN, h=88); ST['lab'] = site_lab
+WS = node(f, 1440, y + 700, 300, [wd_site], GREY, tc=INK, h=88)
+PT = node(f, 200, y + 900, 300, [wkt], '#1f1f1d', h=56); OS = node(f, 830, y + 900, 400, [osm_site], GREY, tc=INK, h=56)
 subclass(f, PA, E13)
 edge(f, AS, PA, ['rdf:type'], 'up'); edge(f, HB, E53, ['rdf:type'], 'up')
 edge(f, AS, HB, ['P140 assigned', 'attribute to'])
 edge(f, HB, WD, ['skos:exactMatch'], 'v')
+from fig_case_stone import chip2
 for src_x, dst, lines in ((200, DS, ['P141 assigned']), (480, TY, ['P177 assigned', 'property of type']), (720, CF, ['geolod:confidence']), (990, DI, ['geolod:distanceKm'])):
-    f.arrow(src_x, AS['y1'], dst['cx'], dst['y0']); gb_cx = (src_x + dst['cx']) / 2
-    from fig_case_stone import chip2; chip2(f, gb_cx, (AS['y1'] + dst['y0']) / 2, lines)
-edge(f, DS, PL, ['dct:spatial'], 'v'); edge(f, PL, PT, ['geo:asWKT'])
+    f.arrow(src_x, AS['y1'], dst['cx'], dst['y0']); chip2(f, (src_x + dst['cx']) / 2, (AS['y1'] + dst['y0']) / 2, lines)
+edge(f, DS, PL, ['dct:spatial'], 'v')
+f.arrow(ST['x0'], ST['cy'], PL['x1'], PL['cy']); chip2(f, (ST['x0'] + PL['x1']) / 2, ST['cy'], ['P53 has former or', 'current location'])
+edge(f, ST, WS, ['skos:exactMatch']); edge(f, ST, OS, ['skos:closeMatch'], 'v'); edge(f, PL, PT, ['geo:asWKT'], 'v')
 f.done()

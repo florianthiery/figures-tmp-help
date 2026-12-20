@@ -1806,6 +1806,7 @@
 <http://w3id.org/geo-lod/dingle/site/crag-cave> a crm:E27_Site ;
     rdfs:label "Crag Cave (SISAL site 98)"@en ;
     crm:P53_has_former_or_current_location <http://w3id.org/geo-lod/dingle/place/crag-cave> ;
+    skos:closeMatch <https://www.openstreetmap.org/node/475710521> ;
     skos:exactMatch wd:Q1138482 .
 
 <http://w3id.org/geo-lod/dingle/site/kilmore> a crm:E27_Site ;
