@@ -43,14 +43,15 @@ xA, xB = 6, 6 + wA + 16
 gb.pframe(f, xA, R1, wA, HA); title(f, xA + PAD, R1 + 22, 'A', 'What the class keeps')
 y = R1 + TH + 30
 for lab, key in (('Ogham classes', '1 Ogham ontology (classes)'), ('geo-lod instance types', '2a geo-lod CI (instance types)'), ('geo-lod spatial type values', '2b geo-lod CI (spatial type values)')):
-    r = ret[key]; bar(f, xA + PAD, y, 170, r['reach_crm'], r['terms'], CLS, lab, 380); y += 58
+    r = ret[key]; bar(f, xA + PAD, y, 170, r['reach_crm'], r['terms'], CLS, lab, 380); y += 50
 o = ret['1 Ogham ontology (classes)']
 e22 = len(o['groups']['E22_Human-Made_Object']); nd = o['distinct_crm_classes']
+bar(f, xA + PAD, y, 170, e22, o['terms'], TERM, 'Ogham classes sharing E22', 380); y += 50
 f.o.append(f'<rect x="{xA + PAD}" y="{y + 4}" width="26" height="26" rx="5" fill="{CLS}" stroke="#000" stroke-width="1.5"/>')
 f.text(xA + PAD + 40, y + 24, 'reaches a CIDOC CRM class', gb.MIN_TYPE, 400, INK, 'start')
 f.o.append(f'<rect x="{xA + PAD + 400}" y="{y + 4}" width="26" height="26" rx="5" fill="{GREY}" stroke="#000" stroke-width="1.5"/>')
 f.text(xA + PAD + 440, y + 24, 'stays a label', gb.MIN_TYPE, 400, INK, 'start')
-y += 74
+y += 62
 for ln in wrap(f"The {o['terms']} Ogham classes reach {nd} CRM classes; {e22} of the {o['terms']}, among them the stone and its collection, share E22 Human-Made Object, so only the label keeps the difference.", wA - 2 * PAD):
     f.text(xA + PAD, y, ln, gb.MIN_TYPE, 400, MUT, 'start'); y += 32
 
