@@ -5,6 +5,8 @@ polygons from data/baronies.geojson (OpenStreetMap, ODbL), the assertion from da
 Run (Windows cmd, one line):
   cd /d C:\\git\\ToTh2027_KnowledgeGraph\\figures && pip install resvg_py pillow rdflib shapely && python fig_dingle_map.py
 Output: out/fig_dingle_map.svg and .png (1760 px wide)."""
+import base64, io
+from PIL import Image
 import csv, json, math
 from rdflib import Graph, Namespace, RDF, RDFS, URIRef
 from shapely.geometry import shape
@@ -43,12 +45,29 @@ latc = 52.1
 MW = gb.W - 12 - 2 * PAD
 MH = (LAT1 - LAT0) * (MW / (LON1 - LON0)) / math.cos(math.radians(latc))
 HA = TH + MH + 112
+PHW = (gb.W - 12 - 2 * PAD - 2 * 10) / 3; PHH = PHW * 9 / 16
+HP = TH + PHH + 62                                                  # photo panel A
+ROW = 6 + HP + 16                                                   # map panel starts below it
 CY = ROW + HA + 16; HC = 1100
 f = gb.Fig('fig_dingle_map', int(CY + HC + 12), gb.W)
 
+# ---- A: photographs of Crag Cave
+PHOTOS = ['ireland2019_1191_20190803_113329.jpg', 'ireland2019_1204_20190803_122109.jpg', 'ireland2019_1251_20190803_125336.jpg']
+gb.pframe(f, 6, 6, gb.W - 12, HP)
+title(f, 6 + PAD, 6 + 22, 'A', 'Crag Cave, Castlemaine, Co. Kerry')
+for i, fn in enumerate(PHOTOS):
+    im = Image.open(f'{HERE}/data_dingle/photos/{fn}').convert('RGB').resize((int(PHW * 2), int(PHH * 2)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=86)
+    tx = 6 + PAD + i * (PHW + 10); ty = 6 + TH
+    f.o.append(f'<image x="{tx:.1f}" y="{ty:.1f}" width="{PHW:.1f}" height="{PHH:.1f}" preserveAspectRatio="none" href="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"/>')
+    f.o.append(f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{PHW:.1f}" height="{PHH:.1f}" fill="none" stroke="#000" stroke-width="2"/>')
+    f.o.append(f'<rect x="{tx + 8:.1f}" y="{ty + 8:.1f}" width="40" height="40" rx="6" fill="#000"/>')
+    f.text(tx + 28, ty + 38, ['i', 'ii', 'iii'][i], 28, 500, '#fff')
+f.text(gb.W / 2, 6 + TH + PHH + 40, 'Photos: Florian Thiery, 3 August 2019, CC BY 4.0', gb.MIN_TYPE, 400, MUT)
+
 # ---- A: map
 gb.pframe(f, 6, ROW, gb.W - 12, HA)
-title(f, 6 + PAD, ROW + 22, 'A', 'Findspots of Ogham stones in the barony of Corkaguiny and four proxy sites')
+title(f, 6 + PAD, ROW + 22, 'B', 'Findspots of Ogham stones in the barony of Corkaguiny and four proxy sites')
 mx, my = 6 + PAD, ROW + TH
 X, Y, mh = gb.basemap(f, mx, my, MW, LON0, LON1, LAT0, LAT1, latc, 'dm', 1.2, grid=None, labels=False, detail=(3, False), cities=None, landfile=LF)
 f.o.append('<g clip-path="url(#dm)">')
@@ -107,7 +126,7 @@ f.o.append(f'<text x="{mx}" y="{ly + 40}" font-family="Fira Sans" font-size="{gb
 
 # ---- B: the Crag Cave assertion
 gb.pframe(f, 6, CY, gb.W - 12, HC)
-title(f, 6 + PAD, CY + 22, 'B', 'One proxy in the graph: the Crag Cave stalagmite')
+title(f, 6 + PAD, CY + 22, 'C', 'One proxy in the graph: the Crag Cave stalagmite')
 y = CY + TH
 E13 = node(f, 560, y, 420, ['crm:E13_Attribute_Assignment'], CLS); PA = node(f, 560, y + 100, 420, ['geolod:ProxyAssertion'], CLS)
 E53 = node(f, 1440, y + 100, 300, ['crm:E53_Place'], CLS)
