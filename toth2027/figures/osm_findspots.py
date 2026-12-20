@@ -9,5 +9,6 @@ Q = '''[out:json][timeout:90];
 out tags center;'''
 Q2 = '''[out:json][timeout:60];(nwr["natural"="cave_entrance"](52.20,-9.52,52.30,-9.38);nwr["name"~"Crag Cave"](52.20,-9.52,52.30,-9.38););out tags center;'''
 for q, fn in ((Q, 'data/osm_ogham.json'), (Q2, 'data/osm_crag_cave.json')):
-    r = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, timeout=120); r.raise_for_status()
+    r = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, headers={'User-Agent': 'ToTh2027-figures/1.0 (florianthiery)', 'Accept': '*/*'}, timeout=120)
+    if not r.ok: raise SystemExit(f'{r.status_code}: {r.text[:500]}')
     els = r.json()['elements']; json.dump(els, open(fn, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(fn, len(els), 'elements')
