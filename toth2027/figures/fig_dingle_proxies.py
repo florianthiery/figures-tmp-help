@@ -76,15 +76,17 @@ def main():
     cards, y = [], top
     for p in DATA['proxies']:
         c = card(f, 1040, y, 700, p); cards.append(c); y = c['y1'] + 22
-    H = y - 22 + 20 + 100                                               # + legend rows
+    H = max(y - 22 + 20 + 100, top + 5 * 130 + 4 * (150 + 22) + 20 + 100)  # + legend rows; the chain has five nodes
     f.h = H
     # left: chain, from the window down to the hub
     n = DATA['chain']
     win = inst(f, CX, top, NW, 'E52 Time-Span', 'Ogham window AD 400\u2013700', 'working assumption')
-    stn = inst(f, CX, win['y1'] + GAP + 22, NW, 'E22 Human-Made Object', 'Ogham stones', f"{n['stones']} inside the hub", GREEN, '#fff')
+    prd = inst(f, CX, win['y1'] + GAP + 22, NW, 'E12 Production', 'Making of the stones', 'carries the window')
+    stn = inst(f, CX, prd['y1'] + GAP + 22, NW, 'E22 Human-Made Object', 'Ogham stones', f"{n['stones']} inside the hub", GREEN, '#fff')
     loc = inst(f, CX, stn['y1'] + GAP + 22, NW, 'E53 Place', 'Stone locations', f"{n['coordinates']} coordinates")
     hub = inst(f, CX, loc['y1'] + GAP + 22, NW, 'E53 Place', 'Corkaguiny barony', f"{n['hub_wikidata']} \u00b7 OSM {n['hub_osm']}")
-    link(f, (stn['cx'], stn['y0']), (win['cx'], win['y1']), ['P4 has time-span'])
+    link(f, (prd['cx'], prd['y0']), (win['cx'], win['y1']), ['P4 has time-span'])
+    link(f, (stn['cx'], stn['y0']), (prd['cx'], prd['y1']), ['P108i was', 'produced by'])
     link(f, (stn['cx'], stn['y1']), (loc['cx'], loc['y0']), ['P53 has former or', 'current location'])
     link(f, (loc['cx'], loc['y1']), (hub['cx'], hub['y0']), ['P89 falls within'])
     # middle: the assertion, one per proxy
@@ -98,7 +100,6 @@ def main():
     for fill, lab, kind in ((INST, 'instance', 'box'), (GREEN, 'real object', 'box'), (CLS, 'CIDOC class', 'box'), (TERM, 'term (value of P177)', 'box'), (AMB, 'CIDOC property', 'chip')):
         f.o.append(f'<rect x="{lx}" y="{ly - 20}" width="44" height="28" rx="{14 if kind == "chip" else 6}" fill="{fill}" stroke="#000" stroke-width="1.5"/>')
         f.text(lx + 56, ly + 2, lab, gb.MIN_TYPE, 400, INK, 'start'); lx += 56 + tw(lab, gb.MIN_TYPE) + 44
-    f.text(28, ly + 44, 'km: distance from Dingle town \u00b7 low, medium: confidence of the assertion', gb.MIN_TYPE, 400, MUT, 'start')
     f.done()
 
 
