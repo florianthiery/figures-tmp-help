@@ -167,7 +167,7 @@ def fig2():
     qs = [("Ogham stones inside the Corkaguiny hub?", "256"),
           ("Kilmore samples in AD 400-700: under every age model, under one only?", "6 | 1"),
           ("Window statements typed vagueness, fuzziness/wobbliness?", "12 | 2"),
-          ("Findspots whose coordinate is not asserted?", "29 of 506"),
+          ("Editions without a bare coordinate pair", "29 of 506"),
           ("Readings with no editor named?", "3 of 19")]
     qx = xs[1] + 24
     y = 118
