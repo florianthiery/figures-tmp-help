@@ -51,7 +51,7 @@ for name, lat, lon, km, dx, dy, an in prox:
     o.append(f'<text x="{bx+14:.1f}" y="{by+29:.1f}" font-size="24" fill="{INK}">{esc(t)}</text>')
 # barony label chip
 bx, by = P(52.13, -10.52)
-bx, by = P(52.04, -10.60)
+bx, by = P(52.02, -10.36)
 o.append(f'<text x="{bx:.1f}" y="{by:.1f}" font-size="26" font-weight="500" fill="{INK}">Corkaguiny barony</text>')
 # scale bar 10 km
 km10 = 10 / 111.32 * sx
