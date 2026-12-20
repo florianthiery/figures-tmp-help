@@ -51,7 +51,7 @@ f.text(xA + PAD + 40, y + 24, 'reaches a CIDOC CRM class', gb.MIN_TYPE, 400, INK
 f.o.append(f'<rect x="{xA + PAD + 400}" y="{y + 4}" width="26" height="26" rx="5" fill="{GREY}" stroke="#000" stroke-width="1.5"/>')
 f.text(xA + PAD + 440, y + 24, 'stays a label', gb.MIN_TYPE, 400, INK, 'start')
 y += 74
-for ln in wrap(f"The {o['terms']} Ogham classes reach {nd} CRM classes; {e22} of them, among them the stone and its collection, share E22 Human-Made Object, so only the label keeps the difference.", wA - 2 * PAD):
+for ln in wrap(f"The {o['terms']} Ogham classes reach {nd} CRM classes; {e22} of the {o['terms']}, among them the stone and its collection, share E22 Human-Made Object, so only the label keeps the difference.", wA - 2 * PAD):
     f.text(xA + PAD, y, ln, gb.MIN_TYPE, 400, MUT, 'start'); y += 32
 
 # ---- B: what the graphs answer

@@ -19,7 +19,7 @@
 <text x="74.0" y="310.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">reaches a CIDOC CRM class</text>
 <rect x="434" y="290" width="26" height="26" rx="5" fill="#e2e8f0" stroke="#000" stroke-width="1.5"/>
 <text x="474.0" y="310.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">stays a label</text>
-<text x="34.0" y="360.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">The 38 Ogham classes reach 9 CRM classes; 8 of them, among them the</text>
+<text x="34.0" y="360.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">The 38 Ogham classes reach 9 CRM classes; 8 of the 38, among them the</text>
 <text x="34.0" y="392.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">stone and its collection, share E22 Human-Made Object, so only the label</text>
 <text x="34.0" y="424.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">keeps the difference.</text>
 <rect x="916" y="28" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
