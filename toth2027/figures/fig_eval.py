@@ -66,7 +66,7 @@ for q, a in qs:
     mid = y + 12 + (len(lines) - 1) * 16
     for i, ln in enumerate(lines): f.text(xB + PAD, mid - (len(lines) - 1) * 16 + i * 32, ln, gb.MIN_TYPE, 400, INK, 'start')
     f.o.append(f'<rect x="{xB + wB - PAD - pw_}" y="{mid - 24}" width="{pw_}" height="48" rx="24" fill="{CLS}" stroke="#000" stroke-width="1.5"/>')
-    f.text(xB + wB - PAD - pw_ / 2, mid + 10, a, 28, 700, '#fff'); y += 36 + 32 * len(lines) + 24
+    f.text(xB + wB - PAD - pw_ / 2, mid + 10, a, 28, 700, '#fff'); y += 36 + 32 * len(lines) + 10
 f.text(xB + PAD, R1 + HA - 28, 'Each answer is a SPARQL count on the graphs.', gb.MIN_TYPE, 400, MUT, 'start')
 
 # ---- C: which doubt is typed

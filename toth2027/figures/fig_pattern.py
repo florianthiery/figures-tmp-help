@@ -10,16 +10,16 @@ def case(s, y0, title, tag, centre, left, right, note, letter=None):
     c = s.node(cx - 150, y0 + 170, 300, 100, centre[0], centre[1], ORANGE, 20)
     nodes = []
     for i, (h, ls, fill, lab) in enumerate(left):
-        y = y0 + 80 + i * 104 - (0 if len(left) == 3 else -52)
+        y = y0 + 80 + i * 98 - (0 if len(left) == 3 else -49)
         n = s.node(60, y, 330, 84, h, ls, fill, 19)
         s.arrow([c["l"], n["r"]], ends=(c["name"], n["name"]), sw=2.2)
         s.chip((c["l"][0] + n["r"][0]) / 2, (c["l"][1] + n["r"][1]) / 2, lab)
     for i, (h, ls, fill, lab) in enumerate(right):
-        y = y0 + 80 + i * 104 - (0 if len(right) == 3 else -52)
+        y = y0 + 80 + i * 98 - (0 if len(right) == 3 else -49)
         n = s.node(W - 60 - 330, y, 330, 84, h, ls, fill, 19)
         s.arrow([c["r"], n["l"]], ends=(c["name"], n["name"]), sw=2.2)
         s.chip((c["r"][0] + n["l"][0]) / 2, (c["r"][1] + n["l"][1]) / 2, lab)
-    s.text(60, y0 + ph - 18, note, 17, False, F.MUTED, maxw=W - 140)
+    s.text(60, y0 + ph - 10, note, 17, False, F.MUTED, maxw=W - 140)
 
 def fig_pattern():
     s = Fig(1760, 900)

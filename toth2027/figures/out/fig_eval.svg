@@ -28,16 +28,16 @@
 <text x="916.0" y="124.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Stones with a reading statement inside the hub?</text>
 <rect x="1616" y="100" width="110" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
 <text x="1671.0" y="134.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">1 of 7</text>
-<text x="916.0" y="216.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Kilmore samples in AD 400–700 under every age model, under</text>
-<text x="916.0" y="248.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">one only?</text>
-<rect x="1616" y="208" width="110" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
-<text x="1671.0" y="242.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">6 | 1</text>
-<text x="916.0" y="340.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Window statements typed vague, FW?</text>
-<rect x="1616" y="316" width="110" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
-<text x="1671.0" y="350.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">12 | 2</text>
-<text x="916.0" y="432.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Dataset statements typed FW?</text>
-<rect x="1592.0" y="408" width="134.0" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
-<text x="1659.0" y="442.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">10 of 10</text>
+<text x="916.0" y="202.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Kilmore samples in AD 400–700 under every age model, under</text>
+<text x="916.0" y="234.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">one only?</text>
+<rect x="1616" y="194" width="110" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
+<text x="1671.0" y="228.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">6 | 1</text>
+<text x="916.0" y="312.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Window statements typed vague, FW?</text>
+<rect x="1616" y="288" width="110" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
+<text x="1671.0" y="322.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">12 | 2</text>
+<text x="916.0" y="390.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">Dataset statements typed FW?</text>
+<rect x="1592.0" y="366" width="134.0" height="48" rx="24" fill="#9a3412" stroke="#000" stroke-width="1.5"/>
+<text x="1659.0" y="400.0" font-family="Fira Sans" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">10 of 10</text>
 <text x="916.0" y="448.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">Each answer is a SPARQL count on the graphs.</text>
 <rect x="34" y="514" width="40" height="40" rx="6" fill="#000" stroke="#000" stroke-width="1"/>
 <text x="54.0" y="542.8" font-family="Fira Sans" font-size="26" font-weight="500" fill="#fff" text-anchor="middle">C</text>
