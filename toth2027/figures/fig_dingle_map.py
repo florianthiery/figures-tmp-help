@@ -84,6 +84,12 @@ for nm, lo, la in labels:
     x, y = X(lo), Y(la)
     if mx + 90 < x < mx + MW - 90 and my + 40 < y < my + mh - 40:
         f.o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Fira Sans" font-size="{gb.MIN_TYPE}" font-style="italic" text-anchor="middle" fill="{MUT}" stroke="{gb.LAND}" stroke-width="5" paint-order="stroke">{esc(nm)}</text>')
+OSMS = json.load(open(f'{HERE}/data/osm_sites.geojson', encoding='utf8'))
+for ft in [q for q in OSMS['features'] if q['properties']['tags'].get('boundary')]:                                                       # OSM objects at the two inner proxy sites
+    gm = ft['geometry']; polys = gm['coordinates'] if gm['type'] == 'MultiPolygon' else [gm['coordinates']]
+    d = ''.join('M' + 'L'.join(f'{X(lo):.1f},{Y(la):.1f}' for lo, la in ring) + 'Z' for poly in polys for ring in poly)
+    lake = ft['properties']['tags'].get('natural') == 'water'
+    f.o.append(f'<path d="{d}" fill="{"#7fb3d5" if lake else "none"}" stroke="{"#1f4e79" if lake else TERM}" stroke-width="3" stroke-linejoin="round"/>')
 n_f = 0
 for r in rows:                                                                     # findspots inside the hub only
     if r['in_corkaguiny'] != '1': continue
@@ -117,8 +123,9 @@ f.o.append(f'<path d="M{sxp:.1f},{syp:.1f}h{k10:.1f}M{sxp:.1f},{syp - 9:.1f}v18M
 f.o.append(f'<text x="{sxp + k10 / 2:.1f}" y="{syp - 16:.1f}" text-anchor="middle" font-family="Fira Sans" font-size="{gb.MIN_TYPE}" fill="{INK}" stroke="{gb.SEA}" stroke-width="5" paint-order="stroke">10 km</text>')
 # legend under the map, then the credit
 ly = my + mh + 40; lx = mx
-for kind, lab in (('dot', f'findspot of an Ogham stone (E53), {n_f} coordinates'), ('prx', 'proxy site, km from Dingle town'), ('bar', 'Corkaguiny barony')):
-    if kind == 'dot': f.o.append(f'<circle cx="{lx + 10}" cy="{ly - 8}" r="7" fill="{GREEN}"/>')
+for kind, lab in (('dot', f'findspot (E53), {n_f} coordinates'), ('prx', 'proxy site, km from Dingle town'), ('bar', 'Corkaguiny barony'), ('osm', 'Kilmore townland (OSM)')):
+    if kind == 'osm': f.o.append(f'<rect x="{lx}" y="{ly - 20}" width="32" height="24" rx="4" fill="none" stroke="{TERM}" stroke-width="3"/>')
+    elif kind == 'dot': f.o.append(f'<circle cx="{lx + 10}" cy="{ly - 8}" r="7" fill="{GREEN}"/>')
     elif kind == 'prx': f.o.append(f'<circle cx="{lx + 10}" cy="{ly - 8}" r="11" fill="{TERM}" stroke="#000" stroke-width="1.5"/>')
     else: f.o.append(f'<rect x="{lx}" y="{ly - 20}" width="32" height="24" rx="4" fill="#fff" stroke="#000" stroke-width="3"/>')
     f.text(lx + 44, ly, lab, gb.MIN_TYPE, 400, INK, 'start'); lx += 44 + tw(lab, gb.MIN_TYPE) + 44
