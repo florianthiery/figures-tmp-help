@@ -4266,11 +4266,11 @@
 
 <http://w3id.org/geo-lod/dingle/type/regional-proxy-for> a crm:E55_Type,
         skos:Concept ;
-    skos:prefLabel "regional proxy for"@en .
+    skos:prefLabel "has regional proxy"@en .
 
 <http://w3id.org/geo-lod/dingle/type/regional-time-anchor-for> a crm:E55_Type,
         skos:Concept ;
-    skos:prefLabel "regional time anchor for"@en .
+    skos:prefLabel "has regional time anchor"@en .
 
 <http://w3id.org/geo-lod/dingle/place/ballin> a crm:E53_Place ;
     rdfs:label "Location of Ballinloghig Lake (Neotoma site 223)"@en ;
@@ -4291,7 +4291,7 @@
 
 <http://w3id.org/geo-lod/dingle/type/local-proxy-for> a crm:E55_Type,
         skos:Concept ;
-    skos:prefLabel "local proxy for"@en .
+    skos:prefLabel "has local proxy"@en .
 
 <http://w3id.org/geo-lod/dingle/dataset/tephrabase-1292> a crm:E73_Information_Object,
         dcat:Dataset ;

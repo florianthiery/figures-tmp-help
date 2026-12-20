@@ -618,7 +618,7 @@
 <text x="200.0" y="2211.9" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">SISAL v3 entity CC3</text>
 <text x="200.0" y="2242.6" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">(Crag Cave stalagmite)</text>
 <rect x="360.0" y="2159.1" width="240.0" height="56.0" rx="14" fill="#4c1d95" stroke="#000" stroke-width="2"/>
-<text x="480.0" y="2195.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">regional proxy for</text>
+<text x="480.0" y="2195.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#fff" text-anchor="middle">has regional proxy</text>
 <rect x="655.0" y="2159.1" width="130.0" height="56.0" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="720.0" y="2195.2" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="middle">low</text>
 <rect x="915.0" y="2159.1" width="150.0" height="56.0" rx="0" fill="#fff" stroke="#000" stroke-width="2"/>

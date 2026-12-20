@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1760" height="1478" viewBox="0 0 1760 1478"><rect width="1760" height="1478" fill="#ffffff"/><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#000"/></marker></defs><rect x="1040" y="20" width="700" height="316" rx="16" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="1064.0" y="66.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Kilmore, KLM 1 (pollen)</text>
-<rect x="1064.0" y="88.0" width="185.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
-<text x="1156.5" y="113.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">local proxy for</text>
-<text x="1263.0" y="114.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">inside the hub · 10.2 km · medium</text>
+<rect x="1064.0" y="88.0" width="191.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
+<text x="1159.5" y="113.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">has local proxy</text>
+<text x="1269.0" y="114.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">inside the hub · 10.2 km · medium</text>
 <text x="1064.0" y="170.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">In window</text>
 <text x="1232.0" y="170.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">6–7 pollen samples, by chronology</text>
 <text x="1064.0" y="212.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">Says</text>
@@ -13,9 +13,9 @@
 <text x="1232.0" y="322.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">(1259 BP) is in, Chron1 (1241 BP) out</text>
 <rect x="1040" y="358" width="700" height="282" rx="16" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="1064.0" y="404.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">BALLIN, Ballinloghig Lake (pollen)</text>
-<rect x="1064.0" y="426.0" width="185.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
-<text x="1156.5" y="451.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">local proxy for</text>
-<text x="1263.0" y="452.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">inside the hub · 6.7 km · low</text>
+<rect x="1064.0" y="426.0" width="191.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
+<text x="1159.5" y="451.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">has local proxy</text>
+<text x="1269.0" y="452.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">inside the hub · 6.7 km · low</text>
 <text x="1064.0" y="508.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">In window</text>
 <text x="1232.0" y="508.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">0–1 samples, by age model</text>
 <text x="1064.0" y="550.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">Says</text>
@@ -25,9 +25,9 @@
 <text x="1232.0" y="626.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">is younger than 4.1 ka BP</text>
 <rect x="1040" y="662" width="700" height="282" rx="16" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="1064.0" y="708.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Crag Cave, stalagmite CC3 (SISAL v3)</text>
-<rect x="1064.0" y="730.0" width="223.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
-<text x="1175.5" y="755.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">regional proxy for</text>
-<text x="1301.0" y="756.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">outside · 57.9 km · low</text>
+<rect x="1064.0" y="730.0" width="229.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
+<text x="1178.5" y="755.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">has regional proxy</text>
+<text x="1307.0" y="756.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">outside · 57.9 km · low</text>
 <text x="1064.0" y="812.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">In window</text>
 <text x="1232.0" y="812.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">3–7 samples, by age model</text>
 <text x="1064.0" y="854.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">Says</text>
@@ -37,9 +37,9 @@
 <text x="1232.0" y="930.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">outside the hub</text>
 <rect x="1040" y="966" width="700" height="282" rx="16" fill="#fff" stroke="#000" stroke-width="2"/>
 <text x="1064.0" y="1012.0" font-family="Fira Sans" font-size="28" font-weight="500" fill="#1f1f1d" text-anchor="start">Ballygisheen Bog (tephra)</text>
-<rect x="1064.0" y="1034.0" width="293.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
-<text x="1210.5" y="1059.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">regional time anchor for</text>
-<text x="1371.0" y="1060.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">outside · 32.4 km · medium</text>
+<rect x="1064.0" y="1034.0" width="299.0" height="34" rx="17.0" fill="#4c1d95" stroke="#000" stroke-width="1.5"/>
+<text x="1213.5" y="1059.2" font-family="Fira Sans" font-size="24" font-weight="500" fill="#fff" text-anchor="middle">has regional time anchor</text>
+<text x="1377.0" y="1060.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#55544f" text-anchor="start">outside · 32.4 km · medium</text>
 <text x="1064.0" y="1116.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">In window</text>
 <text x="1232.0" y="1116.0" font-family="Fira Sans" font-size="24" font-weight="400" fill="#1f1f1d" text-anchor="start">none: the layers are Hekla AD 1104, 1947</text>
 <text x="1064.0" y="1158.0" font-family="Fira Sans" font-size="24" font-weight="500" fill="#1f1f1d" text-anchor="start">Says</text>
