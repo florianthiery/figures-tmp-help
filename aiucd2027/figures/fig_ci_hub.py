@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Figure 1 (draft): one event, several statements, each with its source.
 
-Solid arrows: relations as modelled for the Campanian Ignimbrite graph.
-Dashed arrows: proposed statements about the findspots, not yet modelled.
+All statements shown are modelled in the CI graph (branch ci-statements).
 Writes SVG, PDF and PNG to ./out, byte-identical between runs.
 """
 import pathlib
@@ -52,16 +51,16 @@ def main():
         node(ax, x, 2.63, 1.35, 0.5, t, "real")
     for a, b in [((2.55, 3.77), (1.25, 2.88)), ((3.15, 3.77), (3.15, 2.88)), ((3.80, 3.77), (5.45, 2.88))]:
         edge(ax, a, b, "P12 occurred in the\npresence of")
-    for x, t in [(1.0, "proxy statement\nregional proxy for\nE13 Attr. Assignment"),
+    for x, t in [(1.0, "proxy statement\nregional proxy, 62 km\nE13 Attr. Assignment"),
                  (3.15, "interpretation\nFalcucci et al. 2024\nE13 Attr. Assignment"),
                  (5.75, "interpretation\nSchenk et al. 2024\nE13 Attr. Assignment")]:
         node(ax, x, 1.45, 1.45, 0.58, t, "info")
-        edge(ax, (x, 1.74), (x, 2.38), "P140 assigned\nattribute to", True)
+        edge(ax, (x, 1.74), (x, 2.38), "P140 assigned\nattribute to")
     for x, t, k in [(1.0, "Monticchio pollen record\nPANGAEA 872880", "info"),
                     (3.15, "techno-cultural shift\npredates the CI", "term"),
                     (5.75, "no direct effect on\nEifel vegetation", "term")]:
         node(ax, x, 0.33, 1.6, 0.46, t, k)
-        edge(ax, (x, 1.16), (x, 0.56), "P141 assigned", True)
+        edge(ax, (x, 1.16), (x, 0.56), "P141 assigned")
     fig.savefig(OUT / "fig1_ci_hub.svg", metadata={"Date": None})
     fig.savefig(OUT / "fig1_ci_hub.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / "fig1_ci_hub.png", dpi=400)
