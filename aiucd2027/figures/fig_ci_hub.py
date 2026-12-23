@@ -58,7 +58,7 @@ def main():
         edge(ax, (x, 1.74), (x, 2.38), "P140 assigned\nattribute to")
     for x, t, k in [(1.0, "Monticchio pollen record\nPANGAEA 872880", "info"),
                     (3.15, "techno-cultural shift\npredates the CI", "term"),
-                    (5.75, "no direct effect on\nEifel vegetation", "term")]:
+                    (5.75, "little direct effect on\nAuel vegetation", "term")]:
         node(ax, x, 0.33, 1.6, 0.46, t, k)
         edge(ax, (x, 1.16), (x, 0.56), "P141 assigned")
     fig.savefig(OUT / "fig1_ci_hub.svg", metadata={"Date": None})
