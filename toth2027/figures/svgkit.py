@@ -49,7 +49,7 @@ class Svg:
         if maxw is not None and tw(t, size, med) > maxw:
             raise ValueError(f"text too wide ({tw(t, size, med):.0f}>{maxw:.0f}): {t}")
         wt = ' font-weight="500"' if med else ""
-        self.o.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" dominant-baseline="central" font-size="{size}"{wt} fill="{fill}">{escape(t)}</text>')
+        self.o.append(f'<text x="{x:.1f}" y="{y + size * 0.34:.1f}" text-anchor="{anchor}" font-size="{size}"{wt} fill="{fill}">{escape(t)}</text>')
 
     def block(self, x, y, w, h, lines, fill, head=None, size=13, pad=10):
         """A statement box: optional bold head line, wrapped body lines; the text block is centred vertically, the content must fit."""
@@ -84,7 +84,7 @@ class Svg:
     def chip(self, cx, cy, t, size=12):
         w = chip_w(t, size)
         self.o.append(f'<rect x="{cx - w / 2:.1f}" y="{cy - 11:.1f}" width="{w}" height="22" rx="11" fill="{AMBER}" stroke="#000" stroke-width="1.2"/>'
-                      f'<text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central" font-size="{size}" fill="#000">{escape(t)}</text>')
+                      f'<text x="{cx:.1f}" y="{cy + size * 0.34:.1f}" text-anchor="middle" font-size="{size}" fill="#000">{escape(t)}</text>')
         self.chips.append((t, (cx - w / 2, cy - 11, w, 22)))
 
     def legend(self, items, x, y, size=13):

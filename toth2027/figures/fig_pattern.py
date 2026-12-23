@@ -15,7 +15,7 @@ def chip2(s, cx, cy, lines, size=CS):
     s.o.append(f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{min(h / 2, 22)}" fill="{AMBER}" stroke="#000" stroke-width="1.4"/>')
     for i, t in enumerate(lines):
         yy = cy + (i - (len(lines) - 1) / 2) * size * 1.25
-        s.o.append(f'<text x="{cx:.1f}" y="{yy:.1f}" text-anchor="middle" dominant-baseline="central" font-size="{size}" fill="#000">{svgkit.escape(t)}</text>')
+        s.o.append(f'<text x="{cx:.1f}" y="{yy + size * 0.34:.1f}" text-anchor="middle" font-size="{size}" fill="#000">{svgkit.escape(t)}</text>')
     s.chips.append((" ".join(lines), (cx - w / 2, cy - h / 2, w, h)))
 
 def panel(s, y, title, tag, letter):

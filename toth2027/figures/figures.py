@@ -28,7 +28,7 @@ class Fig(Svg):
     def chip(self, cx, cy, t, size=18):
         w, h = tw(t, size) + 28, round(size * 1.9)
         self.o.append(f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{AMBER}" stroke="#000" stroke-width="1.4"/>'
-                      f'<text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central" font-size="{size}" fill="#000">{svgkit.escape(t)}</text>')
+                      f'<text x="{cx:.1f}" y="{cy + size * 0.34:.1f}" text-anchor="middle" font-size="{size}" fill="#000">{svgkit.escape(t)}</text>')
         self.chips.append((t, (cx - w / 2, cy - h / 2, w, h)))
 
     def panel(self, x, y, w, h, title, tag, letter=None):
